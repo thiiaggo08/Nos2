@@ -252,7 +252,7 @@ function renderHome(){
   const cv=store.get("conversa",{}); const due=(cv.combinados||[]).filter(c=>c.ativo!==false&&c.revisao&&c.revisao<=today);
   if(due.length) out.push(`<div class="aviso">${due.length===1?"Um combinado chegou":"Combinados chegaram"} na data de revisão. <a href="conversa.html#revisao">Revisar agora</a></div>`);
   const ev=store.get("espero",{}); const p=ev.partida;
-  if(p&&p.mine&&p.mode==="S"){
+  if(false&&p&&p.mine&&p.mode==="S"){ // Semana sem janelas travadas: sem aviso de horário
     const w=p.mine.find(m=>now>=m.ws&&now<m.we);
     if(w) out.push(`<div class="aviso">Sua missão de hoje está na janela agora, até ${hhmm(w.we)}. <a href="espero.html">Abrir</a></div>`);
     else { const nx=p.mine.find(m=>m.ws>now&&new Date(m.ws).toDateString()===new Date().toDateString()); if(nx) out.push(`<div class="aviso">Hoje sua janela de missão abre às ${hhmm(nx.ws)}.</div>`); }
