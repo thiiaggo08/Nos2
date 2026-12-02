@@ -11,7 +11,8 @@ const store = {
   set(k, v){ try{ localStorage.setItem("nos2."+k, JSON.stringify(v)); return true; }catch(e){ return false; } },
   del(k){ try{ localStorage.removeItem("nos2."+k); }catch(e){} },
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("nos2.")) out.push(k); } }catch(e){} return out; },
-  wipe(){ store.keys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); try{ sessionStorage.clear(); }catch(e){} try{ indexedDB.deleteDatabase("nos2-fotos"); }catch(e){} } // AUD-002: fotos das posições também
+  wipe(){ store.keys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); try{ sessionStorage.clear(); }catch(e){} try{ indexedDB.deleteDatabase("nos2-fotos"); }catch(e){}
+    try{ const leg=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k==="nd2"||k==="missao-a-dois-v1"||(k&&k.startsWith("nd_img_"))) leg.push(k); } leg.forEach(k=>localStorage.removeItem(k)); }catch(e){} } // AUD-002 e AUD-013: fotos das posições e restos dos protótipos
 };
 function migrate(){
   const meta=store.get("meta",null);
@@ -35,7 +36,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;
 /* AUD-001: higiene de dados vindos de códigos ou arquivos (nunca confiar no conteúdo decifrado) */
 const limpa={
   txt(v,max){ return typeof v==="string"?v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").slice(0,max||500):""; },
-  nome(v){ return limpa.txt(v,40).replace(/[<>"'`&\\]/g,"").trim(); },
+  nome(v){ return limpa.txt(v,40).replace(/'/g,"\u2019").replace(/"/g,"\u201D").replace(/&/g," e ").replace(/[<>`\\]/g,"").replace(/\s+/g," ").trim(); }, // AUD-012: apóstrofo tipográfico em vez de sumir
   int(v,min,max,def){ return Number.isInteger(v)&&v>=min&&v<=max?v:def; },
   id(v,re){ return typeof v==="string"&&re.test(v)?v:null; },
   lista(v,max){ return Array.isArray(v)?v.slice(0,max||500):[]; },

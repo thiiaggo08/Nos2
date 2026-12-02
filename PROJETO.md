@@ -6,8 +6,8 @@ App privado, de uso interno de um casal, que junta os protótipos **Espero Você
 
 - `PROJETO.md` (este arquivo): arquitetura, regras e decisões.
 - `CONTEUDO-FASE2.md`: todo o texto novo. Cada seção indica se está **aprovada** ou **a escrever**. Implementar só o que estiver aprovado.
-- `espero-voce.html`: protótipo do Espero Você. Fonte das 70 cartas originais, das palavras da carta 17 e dos prêmios atuais.
-- `nos-dois.html`: protótipo do Nós Dois. Fonte de fantasias, Quem do casal, posições, mapa, recados, plano da noite, jogos, massagens e Esquenta.
+- `espero-voce.html` (fora do site desde 02/12/2026; está no histórico do Git, commit 756c853): protótipo do Espero Você. Fonte das 70 cartas originais, das palavras da carta 17 e dos prêmios atuais.
+- `nos-dois.html` (fora do site desde 02/12/2026; está no histórico do Git, commit 756c853): protótipo do Nós Dois. Fonte de fantasias, Quem do casal, posições, mapa, recados, plano da noite, jogos, massagens e Esquenta.
 
 Todo texto existente é migrado sem alteração, salvo onde este arquivo pede mudança. Texto novo só com aprovação do usuário.
 
@@ -175,4 +175,4 @@ Momentos guiados, com passos e cronômetro (conteúdo a escrever):
 - Nenhum baralho repete item antes de esgotar.
 - O código do placar importado no outro celular mostra o mesmo ranking.
 - Com o app instalado e em modo avião, tudo funciona, e não há nenhuma requisição de rede depois do primeiro carregamento.
-- Backup exportado e importado num navegador limpo restaura tudo.
+- Backup exportado e importado num navegador limpo restaura tudo, menos o PIN e as fotos das posições (estas voltam pelo pacote de fotos).

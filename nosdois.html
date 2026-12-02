@@ -786,9 +786,9 @@ function renderResp(){
   } else if(mResp==="sug"){
     $("respIntro").innerHTML=`<div class="note">Diferente do resto, os recados <b class="w">aparecem inteiros para seu par</b> no Plano da noite. Escreva só o que você quer que ele(a) leia.</div>`;
     L.innerHTML=`<label>Minhas sugestões para o encontro</label>
-      <textarea id="sugTxt" style="font-family:inherit;font-size:15px;min-height:130px;word-break:normal" placeholder="Ex.: chegar e já ir para o banho juntos; quero aquela lingerie; jantar leve antes…" oninput="st.sug=this.value;salvar();progresso()">${esc(st.sug)}</textarea>
+      <textarea id="sugTxt" maxlength="2000" style="font-family:inherit;font-size:15px;min-height:130px;word-break:normal" placeholder="Ex.: chegar e já ir para o banho juntos; quero aquela lingerie; jantar leve antes…" oninput="st.sug=this.value;salvar();progresso()">${esc(st.sug)}</textarea>
       <label>Hoje não (limites desta noite)</label>
-      <textarea id="limTxt" style="font-family:inherit;font-size:15px;min-height:90px;word-break:normal" placeholder="Ex.: sem pressa; nada de álcool; hoje sem anal…" oninput="st.lim=this.value;salvar();progresso()">${esc(st.lim)}</textarea>`;
+      <textarea id="limTxt" maxlength="2000" style="font-family:inherit;font-size:15px;min-height:90px;word-break:normal" placeholder="Ex.: sem pressa; nada de álcool; hoje sem anal…" oninput="st.lim=this.value;salvar();progresso()">${esc(st.lim)}</textarea>`;
   } else {
     $("respIntro").innerHTML=`<div class="note">Marque onde você gosta de ser tocado(a). Seu par vê <b class="w">só as marcações positivas</b>. Uma zona sem marca não aparece como “não”.</div>`;
     ZONAS.forEach(z=>L.appendChild(cardOpc(z.id,z.t,null,ZONA_OP,st.mapa,"mapa")));
@@ -985,7 +985,9 @@ const limiteTxt=`<details class="g"><summary>O que vai em cada código?</summary
   <p><b class="w">Só das coincidências</b> (códigos 3 e 4): os graus de vontade nas fantasias e no Mapa.</p>
   <p><b class="w">Para o par ler:</b> seu nome, suas ideias próprias, recados, “Hoje não”, a data do encontro e suas respostas do Quem do casal. O app mostra uma prévia antes.</p>
   <p><b class="w">Para o app organizar a troca:</b> um identificador do aparelho, um número de revisão e a data e hora.</p>
-  <p>As coincidências dependem do que cada pessoa marcou. Se alguém marcar todas as opções, poderá deduzir quais delas a outra pessoa também marcou.</p></div></details>`;
+  <p><b class="w">Trancado</b> também: posições marcadas como Topo ou Tentar e as que você repetiria. <b class="w">Para o par ler</b> também: as posições que vocês já fizeram.</p>
+  <p>As coincidências dependem do que cada pessoa marcou. Se alguém marcar todas as opções, poderá deduzir quais delas a outra pessoa também marcou.</p>
+  <p><b class="w">Limites:</b> o tamanho do código é arredondado, mas com muitas marcações (mais de cerca de 190) ele dá uma ideia aproximada de quantas foram. Quem começa a troca vê as coincidências no código 2, antes do outro; o par só vê ao receber o código 3. A senha do casal protege a parte “para o par ler”: quanto mais longa, melhor.</p></div></details>`;
 function renderTroca(){
   psiValida(); const A=$("trocaArea"); if(!A) return;
   if(!st.senha){ A.innerHTML=`<p>Defina a senha do casal em Configurações para trocar códigos.</p>`; return; }

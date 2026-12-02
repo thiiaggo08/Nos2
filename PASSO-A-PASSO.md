@@ -6,8 +6,8 @@
 |---|---|
 | `PROJETO.md` | O plano completo do app: estrutura, regras e decisões |
 | `CONTEUDO-FASE2.md` | Todo o texto novo, marcado como APROVADO ou PENDENTE |
-| `espero-voce.html` | Protótipo do jogo Espero Você |
-| `nos-dois.html` | Protótipo do Nós Dois |
+| `espero-voce.html` | Protótipo do jogo Espero Você (fora do site desde 02/12/2026; está no histórico do Git, commit 756c853) |
+| `nos-dois.html` | Protótipo do Nós Dois (fora do site desde 02/12/2026; está no histórico do Git, commit 756c853) |
 | `PASSO-A-PASSO.md` | Este guia |
 
 ## Passo 1: abrir o Claude Code

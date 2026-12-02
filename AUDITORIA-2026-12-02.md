@@ -55,3 +55,12 @@ Funções da v21 à v27 no iPhone (posições/fotos, modo cartas, catálogo 116,
 
 **Parecer: Favorável com ressalvas.** Ressalvas: tratar AUD-011 e AUD-013, atualizar PROJETO.md e PASSO-A-PASSO.md, e testar no iPhone (códigos maliciosos de exemplo, "Esqueci o PIN" com fotos, funcionamento com a CSP).
 
+## Correções das ressalvas (02/12/2026, v29) — autorizadas pelo usuário
+- **AUD-011:** histórico do Espero mantém partidas com código antigo ou fora do padrão (código só higienizado).
+- **AUD-012:** apóstrofo e aspas do nome viram versões tipográficas (’ ”) em vez de sumir; “&” vira “e”; campos de recado limitados a 2000 caracteres na digitação.
+- **AUD-013:** “Apagar tudo” e “Esqueci o PIN” removem também os restos dos protótipos (`nd2`, `nd_img_*`, `missao-a-dois-v1`).
+- **AUD-010:** limites explicados em “O que vai em cada código?” (tamanho aproximado acima de ~190 marcações, quem começa vê antes, senha protege a parte legível).
+- **Documentos:** PROJETO.md (backup sem PIN e fotos; protótipos fora do site) e PASSO-A-PASSO.md atualizados.
+- **Testes do executor (navegador, não iPhone):** histórico antigo mantido; nome “D'Ávila” exibido como “D’Ávila”; limite do recado; restos dos protótipos apagados; testes de segurança e regressão repetidos sem erro.
+- **Pendente para fechar as ressalvas:** teste no iPhone real.
+

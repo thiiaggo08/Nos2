@@ -480,9 +480,10 @@ async function finish(){
 const L_=Nos2.limpa;
 const cartasOk=v=>L_.lista(v,300).filter(i=>Number.isInteger(i)&&i>=0&&i<CARDS.length);
 const RES_OK=["ok","pego","no",""];
-function limparPlacar(e){ if(!e||typeof e!=="object"||typeof e.code!=="string"||!parseCode(e.code)) return null;
+function limparPlacar(e){ if(!e||typeof e!=="object"||typeof e.code!=="string") return null;
+  const cod=e.code.toUpperCase().replace(/[^0-9A-Z-]/g,"").slice(0,32); if(!cod) return null; // AUD-011: código antigo é mantido, só higienizado
   const n=v=>Number.isInteger(v)&&Math.abs(v)<1000?v:0, rs=v=>L_.lista(v,30).map(x=>RES_OK.includes(x)?x:"");
-  return {code:parseCode(e.code).code,mode:e.mode==="S"?"S":"R",date:isNaN(Date.parse(e.date))?new Date().toISOString():new Date(e.date).toISOString(),
+  return {code:cod,mode:e.mode==="S"?"S":"R",date:isNaN(Date.parse(e.date))?new Date().toISOString():new Date(e.date).toISOString(),
     nameA:L_.nome(e.nameA)||"Jogador A",nameB:L_.nome(e.nameB)||"Jogador B",a:n(e.a),b:n(e.b),lines:L_.int(e.lines,0,8,0),full:!!e.full,
     cardsA:cartasOk(e.cardsA),cardsB:cartasOk(e.cardsB),resA:rs(e.resA),resB:rs(e.resB),fav:cartasOk(e.fav),
     bingo:L_.lista(e.bingo,8).filter(i=>Number.isInteger(i)&&i>=0&&i<BINGO.length),marks:L_.lista(e.marks,9).map(Boolean)}; }
