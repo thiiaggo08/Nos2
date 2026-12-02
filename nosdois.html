@@ -38,12 +38,12 @@
   .btn:active{opacity:.8}
   .two{display:flex;gap:8px}.two .btn{flex:1}
   .tabs{position:fixed;left:0;right:0;bottom:0;background:#0f0c0df0;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-  .tabs button{flex:1;background:none;border:0;color:var(--mute);padding:11px 2px 13px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-family:inherit}
+  .tabs button{flex:1;background:none;border:0;color:var(--mute);padding:11px 2px 13px;font-size:11px;letter-spacing:.3px;min-height:52px;text-transform:uppercase;font-family:inherit}
   .tabs button b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
   .tabs button.on{color:var(--gold)}
   .screen{display:none}.screen.on{display:block}
   .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:12px 0 4px}
-  .seg button{flex:1;background:none;border:0;color:var(--mute);padding:10px 4px;border-radius:8px;font-size:13px;font-family:inherit}
+  .seg button{flex:1;background:none;border:0;color:var(--mute);padding:10px 4px;min-height:44px;border-radius:8px;font-size:13px;font-family:inherit}
   .seg button.on{background:#2a2015;color:var(--txt)}
   .cat-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:22px}
   .cat-h h2{margin:0}.cat-h span{font-size:12px;color:var(--mute)}
@@ -52,7 +52,7 @@
   .item .t{font-size:16px;line-height:1.35}
   .item .d{font-size:13px;color:var(--mute);margin-top:3px}
   .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-  .chip{flex:1;min-width:64px;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:9px 4px;font-size:13px;font-family:inherit}
+  .chip{flex:1;min-width:64px;min-height:44px;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:9px 4px;font-size:13px;font-family:inherit}
   .chip.on{border-color:var(--gold);color:var(--txt);background:#2a2015}
   .chip.pass.on{border-color:#555;background:#1d1d1d;color:#bbb}
   .role{display:none}.item.yes .role{display:flex}
@@ -73,7 +73,7 @@
   .muted{color:var(--mute);font-size:13px}
   .menu{display:grid;gap:10px;margin-top:14px}
   .menu button{text-align:left;background:linear-gradient(160deg,#1f1518,#141012);border:1px solid #3a2a2e;border-radius:14px;padding:16px;color:var(--txt);font-family:inherit}
-  .menu button small{display:block;color:var(--gold);letter-spacing:2px;font-size:10px;text-transform:uppercase;margin-bottom:5px}
+  .menu button small{display:block;color:var(--gold);letter-spacing:2px;font-size:11px;text-transform:uppercase;margin-bottom:5px}
   .menu button span{display:block;font-family:Georgia,serif;font-size:20px}
   .menu button em{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:4px}
   .game{background:var(--deep);border:1px solid #4a2a30;border-radius:16px;padding:18px;margin-top:12px}
@@ -82,7 +82,7 @@
   .gcard .v{font-family:Georgia,serif;font-size:22px;line-height:1.3}
   .dice{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
   .die{background:#120d0e;border:1px solid #5a3a3f;border-radius:12px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:3px}
-  .die small{color:var(--gold);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+  .die small{color:var(--gold);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
   .die b{font-family:Georgia,serif;font-weight:400;font-size:20px;line-height:1.25}
   .resp{width:120px;height:120px;margin:6px auto 2px;border-radius:50%;background:radial-gradient(circle,#b8955a55,#b8955a11);border:2px solid var(--gold);animation:resp 10s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--txt)}
   @keyframes resp{0%{transform:scale(.62)}40%{transform:scale(1)}100%{transform:scale(.62)}}
@@ -100,8 +100,8 @@
   .menu button.thumb svg{width:96px;height:auto;border-radius:8px;background:#0e0b0c}
   .timer{font-family:ui-monospace,Menlo,monospace;font-size:44px;text-align:center;color:var(--gold);margin:6px 0}
   .stat{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);letter-spacing:1px;text-transform:uppercase}
-  .back{background:none;border:0;color:var(--gold);font-size:14px;padding:4px 0;font-family:inherit}
-  .check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:var(--txt);font-size:14px;line-height:1.4}
+  .back{background:none;border:0;color:var(--gold);font-size:15px;padding:12px 12px 12px 0;min-height:44px;font-family:inherit}
+  .check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;min-height:44px;padding:4px 0;color:var(--txt);font-size:14px;line-height:1.4}
   .steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px -18px 0;padding:0 18px}
   .steps::-webkit-scrollbar{display:none}
   .step{flex:0 0 84%;min-width:0;scroll-snap-align:center;background:linear-gradient(170deg,#1d1417,#121011);border:1px solid #3a2a2e;border-radius:16px;padding:14px 14px 16px}
@@ -125,7 +125,10 @@
   .rotgrid span{display:block;font-family:Georgia,serif;font-size:20px}
   .rotgrid em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:4px}
   .jgrp{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:18px 0 -4px}
-  .check input{width:22px;height:22px;accent-color:var(--gold);flex:none;margin-top:1px}
+  .acoes-fixas{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:4;background:linear-gradient(to bottom,#0c0a0b00,#0c0a0bf2 22%);padding:10px 0 4px;margin-top:4px}
+  details.note summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--txt)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .check input{width:26px;height:26px;accent-color:var(--gold);flex:none;margin-top:1px}
 </style>
 </head>
 <body>
@@ -276,6 +279,7 @@
   <button data-t="jogar" onclick="go('jogar')"><b>♢</b>Jogar</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div id="srLive" class="sr" aria-live="polite"></div>
 
 <script>
 /* ======================= CONTEÚDO ======================= */
@@ -747,7 +751,7 @@ function modoResp(m){ mResp=m; setSeg("segResp",m); renderResp(); window.scrollT
 function renderResp(){
   const L=$("lista"); L.innerHTML="";
   if(mResp==="inter"&&fantVista==="cartas"){
-    $("respIntro").innerHTML=`<div class="note">Uma fantasia por vez. “Passo” nunca é revelado; Toparia, Quero e Quero muito contam como sim.</div>`;
+    $("respIntro").innerHTML=`<details class="note"><summary>Uma fantasia por vez · “Passo” nunca é revelado</summary>Toparia, Quero e Quero muito contam como sim. Deslize ou use os botões.</details>`;
     renderFantCartas(L);
   } else if(mResp==="quem"&&quemVista==="cartas"){
     $("respIntro").innerHTML=`<div class="note">Responda do seu ponto de vista: <b class="w">Eu</b> = você, <b class="w">${esc(parCurto())}</b> = seu par. Um toque e vem a próxima.</div>`;
@@ -781,7 +785,7 @@ function renderResp(){
       L.appendChild(d);
     });
   } else if(mResp==="pos"){
-    $("respIntro").innerHTML=`<div class="note">Deslize as cartas: <b class="w">♥ Topo</b>, <b class="w">↑ Tentar</b> ou <b class="w">✕ Agora não</b>. Seu par só vê as que os dois marcarem como Topo ou Tentar.</div>`;
+    $("respIntro").innerHTML=`<details class="note"><summary>Deslize: ♥ Topo · ↑ Tentar · ✕ Agora não</summary>Seu par só vê as que os dois marcarem como Topo ou Tentar. “Agora não” fica só com você.</details>`;
     renderPosLista(L);
   } else if(mResp==="sug"){
     $("respIntro").innerHTML=`<div class="note">Diferente do resto, os recados <b class="w">aparecem inteiros para seu par</b> no Plano da noite. Escreva só o que você quer que ele(a) leia.</div>`;
@@ -829,14 +833,14 @@ function renderFantCartas(L){
     ${it.d?`<div class="d" style="margin-top:8px">${it.d}</div>`:""}${it.de?`<div class="d" style="margin-top:6px">Ideia de ${esc(mine?eu():ele())}</div>`:""}
     ${it.r?`<div class="muted" style="margin-top:8px;font-size:12px">Depois você escolhe o papel: ${esc(it.r[0])} ou ${esc(it.r[1])}</div>`:""}
     ${cat&&cat.nota?`<details style="margin-top:10px;text-align:left"><summary class="muted">Cuidados desta categoria</summary><div class="d" style="margin-top:6px">${cat.nota}</div></details>`:""}</div>
-   <div class="row" style="margin-top:12px"><button class="chip pass" style="padding:12px 2px" onclick="fantMarcar('${it.id}',0)">✕ Passo</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',1)">↓ Toparia</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',2)">↑ Quero</button><button class="chip on" style="padding:12px 2px" onclick="fantMarcar('${it.id}',3)">♥ Quero muito</button></div>
+   <div class="acoes-fixas"><div class="row" style="margin-top:0"><button class="chip pass" style="padding:12px 2px" onclick="fantMarcar('${it.id}',0)">✕ Passo</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',1)">↓ Toparia</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',2)">↑ Quero</button><button class="chip on" style="padding:12px 2px" onclick="fantMarcar('${it.id}',3)">♥ Quero muito</button></div></div>
    <div class="row"><button class="chip" onclick="fantPular('${it.id}')">Pular por enquanto</button><button class="chip" ${fantHist.length?"":"disabled style='opacity:.4'"} onclick="fantDesfazer()">Desfazer</button></div>
    <p class="muted" style="font-size:13px">Deslize: <b class="w">→</b> Quero muito · <b class="w">↑</b> Quero · <b class="w">↓</b> Toparia · <b class="w">←</b> Passo. “Passo” nunca é revelado.</p>`;
   L.innerHTML=h; fantGestos(it.id);
 }
 function fantMarcar(id,n){ const it=porId(id); fantHist.push({id,ant:st.resp[id]?{...st.resp[id]}:null,pulo:[...(st.fantPulo||[])]}); if(fantHist.length>40) fantHist.shift();
   st.resp[id]={n,r:n===0?null:(it.r?2:null)}; st.fantPulo=(st.fantPulo||[]).filter(x=>x!==id); editou(); salvar();
-  fantPapelDe=(n>0&&it.r)?id:null; renderResp(); }
+  fantPapelDe=(n>0&&it.r)?id:null; renderResp(); anunciar("Marcado: "+NIVEIS[n]+(fantPapelDe?". Escolha o seu papel.":"")); }
 function fantPapel(i){ const id=fantPapelDe; if(id&&st.resp[id]){ st.resp[id].r=i; editou(); salvar(); } fantPapelDe=null; renderResp(); }
 function fantPular(id){ fantHist.push({id,ant:st.resp[id]?{...st.resp[id]}:null,pulo:[...(st.fantPulo||[])]}); st.fantPulo=(st.fantPulo||[]).filter(x=>x!==id).concat(id); salvar(); renderResp(); }
 function fantDesfazer(){ const h=fantHist.pop(); if(!h) return; if(h.ant) st.resp[h.id]=h.ant; else delete st.resp[h.id]; st.fantPulo=h.pulo; fantPapelDe=null; editou(); salvar(); renderResp(); }
@@ -860,7 +864,8 @@ function renderQuemCartas(L){
    <div class="two">${quemOps().slice(2).map((o,i)=>`<button class="btn ghost" onclick="quemMarcar('${q.id}',${i+2})">${esc(o)}</button>`).join("")}</div>
    <div class="row"><button class="chip" ${quemHist.length?"":"disabled style='opacity:.4'"} onclick="quemDesfazer()">Desfazer</button></div>`;
   L.innerHTML=h; }
-function quemMarcar(id,i){ quemHist.push({id,ant:st.quem[id]}); st.quem[id]=i; editou(); salvar(); renderResp(); }
+function quemMarcar(id,i){ quemHist.push({id,ant:st.quem[id]}); st.quem[id]=i; editou(); salvar(); renderResp(); anunciar("Respondido: "+quemOps()[i]); }
+function anunciar(t){ const el=$("srLive"); if(!el) return; el.textContent=""; setTimeout(()=>{ el.textContent=t; },60); }
 function quemDesfazer(){ const h=quemHist.pop(); if(!h) return; if(h.ant==null) delete st.quem[h.id]; else st.quem[h.id]=h.ant; editou(); salvar(); renderResp(); }
 
 function cardInter(it){
@@ -1730,7 +1735,7 @@ const POS=(window.POS_SITE||[]).map(p=>({id:"s"+p.n,n:p.n,nome:p.nome+(p.dup?` (
 const POS_BY=Object.fromEntries(POS.map(p=>[p.id,p]));
 const nivelTxt=l=>["","Leve","Quente","Ousada"][l];
 const posNivelTxt=l=>["","Fácil","Intermediário","Difícil"][l];
-const dots=l=>`<span style="letter-spacing:2px;color:var(--gold)">${"●".repeat(l)}<span style="color:#3a3134">${"●".repeat(3-l)}</span></span>`;
+const dots=l=>`<span role="img" aria-label="Nível ${l} de 3" style="letter-spacing:2px;color:var(--gold)">${"●".repeat(l)}<span style="color:#3a3134">${"●".repeat(3-l)}</span></span>`;
 const POS_OP={2:"♥ Topo",1:"↑ Tentar",0:"✕ Agora não"};
 /* migração: marcas do guia antigo (27 posições) para os nomes do site; o resto some */
 (function(){ const mapa={p1:"s67",p5:"s113",p9:"s13",p11:"s224",p12:"s140",p16:"s240",p24:"s85",p27:"s241"}; let mud=false;
@@ -1751,7 +1756,7 @@ async function fotoSalvar(id,url){ FOTO[id]=url; try{ await fotoTx("readwrite",s
 async function fotoApagar(id){ delete FOTO[id]; try{ await fotoTx("readwrite",s=>s.delete(id)); }catch(e){} }
 const nFotos=()=>Object.keys(FOTO).length;
 function posImg(id,w=110,h){ const u=Nos2.limpa.imagem(FOTO[id]), hh=h||Math.round(w*0.77);
-  if(u) return `<img src="${u}" alt="" style="width:${w}px;height:${hh}px;object-fit:contain;background:#fff;border-radius:10px;flex:none">`;
+  if(u) return `<img src="${u}" alt="${esc(POS_BY[id]?"Desenho: "+POS_BY[id].nome:"")}" style="width:${w}px;height:${hh}px;object-fit:contain;background:#fff;border-radius:10px;flex:none">`;
   const p=POS_BY[id]; return `<div style="width:${w}px;height:${hh}px;flex:none;border-radius:10px;background:#0e0b0c;border:1px dashed #3a3134;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center"><div style="font-family:Georgia,serif;font-size:${Math.max(18,w/6)}px;color:var(--gold)">${p?p.n:""}</div>sem foto</div>`; }
 function reduzirImg(file,max=480){ return new Promise((ok,err)=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",0.8)); }; im.onerror=err; im.src=r.result; }; r.onerror=err; r.readAsDataURL(file); }); }
 async function fotoDaGaleria(id,inp){ const f=inp.files&&inp.files[0]; if(!f) return; try{ const u=await reduzirImg(f); toast(await fotoSalvar(id,u)?"Foto salva neste celular":"Sem espaço para a foto"); }catch(e){ toast("Não consegui abrir essa imagem"); } reRenderPos(); }
@@ -1789,7 +1794,7 @@ function renderPosLista(L){
      <div class="d" style="color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div>
      <div style="margin-top:10px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="d" style="margin-top:6px"><b class="w">Dica:</b> ${esc(p.t)}</div>`:""}
      ${FOTO[p.id]?"":`<label class="chip" style="display:block;text-align:center;margin-top:10px;cursor:pointer">Adicionar foto<input type="file" accept="image/*" style="display:none" onchange="fotoDaGaleria('${p.id}',this)"></label>`}</div>
-   <div class="row" style="margin-top:12px"><button class="chip pass" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',0)">✕ Agora não</button><button class="chip" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',1)">↑ Tentar</button><button class="chip on" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',2)">♥ Topo</button></div>
+   <div class="acoes-fixas"><div class="row" style="margin-top:0"><button class="chip pass" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',0)">✕ Agora não</button><button class="chip" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',1)">↑ Tentar</button><button class="chip on" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',2)">♥ Topo</button></div></div>
    <div class="row"><button class="chip" onclick="posPular('${p.id}')">Pular por enquanto</button><button class="chip" ${posHist.length?"":"disabled style='opacity:.4'"} onclick="posDesfazer()">Desfazer</button></div>
    <p class="muted" style="font-size:13px">Deslize: <b class="w">direita</b> = Topo · <b class="w">para cima</b> = Tentar · <b class="w">esquerda</b> = Agora não. “Agora não” fica só com você: seu par nunca vê.</p>`;
   L.innerHTML=h+`</div>`; if(p) posGestos(p.id);
@@ -1810,7 +1815,7 @@ function verPos(lista){ return lista.slice(0,posLimite).map(p=>`<div class="item
    <div class="row"><label class="chip" style="margin:0;display:flex;align-items:center;justify-content:center;cursor:pointer">${FOTO[p.id]?"Trocar foto":"Adicionar foto"}<input type="file" accept="image/*" style="display:none" onchange="fotoDaGaleria('${p.id}',this)"></label>${FOTO[p.id]?`<button class="chip pass" style="flex:0 0 auto;padding:9px 12px" onclick="fotoRemover('${p.id}')">Remover foto</button>`:""}</div></div>`).join("")+
   (lista.length>posLimite?`<button class="btn ghost" onclick="posLimite+=40;const y=window.scrollY;reRenderPos();window.scrollTo(0,y)">Ver mais (${lista.length-posLimite})</button>`:""); }
 function posMarcar(id,v){ posHist.push({id,ant:st.pos[id],pulo:[...(st.posPulo||[])]}); if(posHist.length>30) posHist.shift();
-  st.pos[id]=v; st.posPulo=(st.posPulo||[]).filter(x=>x!==id); editou(); salvar(); reRenderPos(); if(mResp==="pos") progresso(); }
+  st.pos[id]=v; st.posPulo=(st.posPulo||[]).filter(x=>x!==id); editou(); salvar(); reRenderPos(); if(mResp==="pos") progresso(); anunciar("Marcado: "+["Agora não","Tentar","Topo"][v]); }
 function posMudar(id,v){ if(st.pos[id]===v) delete st.pos[id]; else st.pos[id]=v; editou(); salvar(); const y=window.scrollY; reRenderPos(); window.scrollTo(0,y); if(mResp==="pos") progresso(); }
 function posPular(id){ posHist.push({id,ant:st.pos[id],pulo:[...(st.posPulo||[])]}); st.posPulo=(st.posPulo||[]).filter(x=>x!==id).concat(id); salvar(); reRenderPos(); }
 function posDesfazer(){ const h=posHist.pop(); if(!h) return; if(h.ant==null) delete st.pos[h.id]; else st.pos[h.id]=h.ant; st.posPulo=h.pulo; editou(); salvar(); reRenderPos(); if(mResp==="pos") progresso(); }
@@ -1846,7 +1851,7 @@ function renderRoletaPos(){ const [pool,origem]=posPool();
 function girarRoleta(){ const [pool]=posPool(); if(!pool.length) return; const ok=new Set(pool.map(p=>p.id));
   const fim=Nos2.deck.draw("nd.pos2",POS.map(p=>p.id),i=>ok.has(i)); let t=0; const c=$("rolCard");
   const tick=()=>{ const q=pool[Nos2.randInt(pool.length)]; c.innerHTML=`<div style="display:flex;justify-content:center;margin-bottom:8px">${posImg(q.id,280,216)}</div><div class="v">${esc(q.nome)}</div>`;
-    t++; if(t<14) setTimeout(tick,60+t*14); else { rolSorte=fim; rolFase=null; renderRoletaPos(); } }; tick(); }
+    t++; if(t<14) setTimeout(tick,60+t*14); else { rolSorte=fim; rolFase=null; renderRoletaPos(); const q=POS_BY[fim]; if(q) anunciar("Sorteada: "+q.nome); } }; tick(); }
 
 /* ---- Baralhos ---- */
 let K=null;
