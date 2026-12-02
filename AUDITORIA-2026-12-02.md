@@ -39,3 +39,19 @@ Funções da v21 à v27 no iPhone (posições/fotos, modo cartas, catálogo 116,
 - **AUD-009:** protótipos removidos da branch publicada (continuam no histórico do Git, commit 756c853).
 - **AUD-010:** pendente de documentação (não autorizado ainda).
 - **Testes do executor (navegador simulando iPhone, não aparelho real):** códigos com HTML e JS maliciosos no nome, ideias, recados e placar não executaram nada e foram saneados; dados maliciosos já salvos foram limpos na abertura; pacote de fotos forjado recusado; banco de fotos apagado por "Apagar tudo"; esperas do PIN 30/60/300/900 s; regressão das posições, troca de 4 códigos, Fizemos, catálogo, Espero (24/48/7 dias, vetos) sem erros; páginas sem violação de CSP.
+
+## Reavaliação (02/12/2026, commit 8510de9, revisor interno)
+| ID | Novo resultado |
+|---|---|
+| AUD-001 | Conforme no código (CSP é segunda camada parcial: `unsafe-inline` e navegação para fora não bloqueadas) |
+| AUD-002 | Conforme no código; apagamento assíncrono não verificado no iPhone |
+| AUD-003 | Conforme na tela; PROJETO.md ainda diz "restaura tudo" (G1) |
+| AUD-004, AUD-005, AUD-007, AUD-008 | Conforme |
+| AUD-009 | Conforme no site; PROJETO.md e PASSO-A-PASSO.md ainda citam os arquivos (G1) |
+| AUD-006 | Risco aceito pelo usuário |
+| AUD-010 | Não tratado |
+
+**Novos:** AUD-011 (G2, hipótese) histórico do Espero descarta entradas com código fora do padrão atual; AUD-012 (G1) limpeza de nome remove apóstrofo e recados longos chegam cortados sem aviso; AUD-013 (G2, hipótese) "Apagar tudo" não remove restos dos protótipos (`nd2`, `nd_img_*`) se foram usados no mesmo endereço.
+
+**Parecer: Favorável com ressalvas.** Ressalvas: tratar AUD-011 e AUD-013, atualizar PROJETO.md e PASSO-A-PASSO.md, e testar no iPhone (códigos maliciosos de exemplo, "Esqueci o PIN" com fotos, funcionamento com a CSP).
+
