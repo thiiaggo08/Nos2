@@ -139,3 +139,10 @@ Regra: um item só muda para ✔ depois de conferido no iPhone, pelo ícone da T
 
 ## 14. Design (revisão 02/12/2026) — DSG-01/02/03 aplicados na versão 32
 Detalhes em DESIGN-REVISAO-2026-12-02.md. DSG-06 (Trancar igual em todas as telas, com cadeado) aplicado na versão 33. DSG-04 (ícones desenhados na barra do Nós Dois) aplicado na versão 34. DSG-05 (ícone e faixa na cor de cada módulo no Início) aplicado na versão 35. Revisão de design concluída.
+
+## 15. Comportamento (revisão 02/12/2026) — em stand by
+Detalhes em COMPORTAMENTO-REVISAO-2026-12-02.md. O usuário decidiu deixar em stand by (02/12/2026); nada foi alterado.
+- CMP-01: "O par preferiu não" no Espero Você, para que um não nunca tire pontos. Recomendado.
+- CMP-02: lembrar a palavra de segurança ao escolher o nível 5 e nas cartas +18. Recomendado.
+- CMP-03: ranking só da última partida, opcional. Sugestão: manter como está.
+- CMP-04: trocar "Com quem" por "Homem ou mulher? Sem dizer nomes." nas perguntas de Verdade. Opcional.

@@ -39,4 +39,4 @@ Gravidade: G1 impede o uso · G2 atrapalha muito · G3 incomoda · G4 detalhe.
 - **Deixou de usar:** volta sem cobrança; só o lembrete de backup, que é útil. Conforme.
 - **Um dos dois não quer:** protegido no Nós Dois e nos jogos; **no Espero Você, não** (CMP-01).
 
-Situação: **proposta, aguardando decisão do usuário.** Nada foi alterado no app. CMP-02 e CMP-04 mudam textos já aprovados, por isso também dependem de aprovação.
+Situação: **em stand by por decisão do usuário (02/12/2026).** Retomar quando ele pedir. Nada foi alterado no app. CMP-02 e CMP-04 mudam textos já aprovados, por isso também dependem de aprovação.
