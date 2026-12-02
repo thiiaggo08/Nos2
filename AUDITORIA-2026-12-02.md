@@ -64,3 +64,8 @@ Funções da v21 à v27 no iPhone (posições/fotos, modo cartas, catálogo 116,
 - **Testes do executor (navegador, não iPhone):** histórico antigo mantido; nome “D'Ávila” exibido como “D’Ávila”; limite do recado; restos dos protótipos apagados; testes de segurança e regressão repetidos sem erro.
 - **Pendente para fechar as ressalvas:** teste no iPhone real.
 
+## Validação no iPhone e encerramento (usuário, v29)
+O usuário confirmou no iPhone real: uso normal com a CSP (responder, trocar códigos, jogar, rituais), “Esqueci o PIN” apagando as fotos e espera do PIN crescendo — “funcionou”.
+
+**Situação final:** AUD-001 a AUD-005 e AUD-007 a AUD-013 corrigidos; AUD-006 (senha de 6 caracteres) com risco aceito pelo usuário; AUD-010 tratado com explicação no app. **Parecer final: Favorável com ressalvas** — ressalvas remanescentes: AUD-006 aceito, CSP com `unsafe-inline` (segunda camada parcial) e as demais funções novas (v21–v27) que dependem do uso do dia a dia para validação completa. Auditoria encerrada em 02/12/2026.
+
