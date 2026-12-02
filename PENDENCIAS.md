@@ -136,3 +136,6 @@ Regra: um item só muda para ✔ depois de conferido no iPhone, pelo ícone da T
 - **PWA-03** "Último backup: há X dias" em Configurações; aviso na tela inicial quando há dados e nenhum backup, ou backup com mais de 30 dias.
 - **PWA-04** Versão exibida em Configurações (Versão 31).
 - Teste automatizado (Chromium, perfis fictícios): aviso aparece, nova versão espera o toque, recarrega sem perder dados; lembrete de backup some após exportar e volta após 31 dias. Teste no iPhone: pendente do usuário.
+
+## 14. Design (revisão 02/12/2026) — DSG-01/02/03 aplicados na versão 32
+Detalhes em DESIGN-REVISAO-2026-12-02.md. Pendentes de decisão: DSG-04 (ícones da barra do Nós Dois), DSG-05 (ícone e cor por módulo no Início), DSG-06 (estilo único do botão Trancar).

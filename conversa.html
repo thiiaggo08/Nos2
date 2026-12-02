@@ -6,19 +6,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
-<meta name="theme-color" content="#1f3236">
+<meta name="theme-color" content="#0f0c0e">
 <meta name="robots" content="noindex,nofollow">
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="js/core.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3efe7,#141c1e);--card:light-dark(#fffdf8,#1d282b);--ink:light-dark(#1f2a2c,#ece6dc);--mute:light-dark(#62706f,#9fb0ad);--line:light-dark(#ded6c8,#2c3b3e);--acc:light-dark(#2f6f6a,#7cc0b6);--head:#1f3236;--warn:#b24a3a}
+:root{color-scheme:dark; /* sempre escuro (DSG-02); base comum (DSG-01); destaque do módulo: verde */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--ink:#efe7e1;--acc:#7cc0b6;--head:#13201f;--warn:#b24a3a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(70px + env(safe-area-inset-bottom));overflow-x:hidden}
-header{background:var(--head);color:#e9f1ef;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+header{background:linear-gradient(180deg,var(--head),var(--bg));color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
 .hbar{display:flex;justify-content:space-between;align-items:center}
-.hbar a,.hbar button{color:#e9f1ef;background:none;border:0;font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0;text-decoration:none;display:inline-flex;align-items:center}
+.hbar a,.hbar button{color:var(--acc);background:none;border:0;font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0;text-decoration:none;display:inline-flex;align-items:center}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.15}
 h1{font-size:32px;margin-top:4px}h2{font-size:24px;margin:4px 0 10px}h3{font-size:18px;margin:14px 0 6px}
 main{max-width:600px;margin:0 auto;padding:16px}
@@ -40,7 +40,7 @@ textarea{min-height:70px}
 .timer{font-family:ui-monospace,Menlo,monospace;font-size:46px;text-align:center;color:var(--acc);margin:6px 0}
 .model{border-left:4px solid var(--acc);padding:10px 12px;background:var(--bg);border-radius:6px;font-size:17px}
 .prog{display:flex;gap:4px;margin:0 0 12px}.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog i.d{background:var(--acc)}
-.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#0f0c0ef0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:5}
 .foot button{flex:1}
 .view{display:none}.view.on{display:block}
 .overlay{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 30px;display:none}

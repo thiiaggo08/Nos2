@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
-<meta name="theme-color" content="#0c0a0b">
+<meta name="theme-color" content="#0f0c0e">
 <meta name="robots" content="noindex,nofollow">
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 <script src="js/mcm-data.js"></script>
 <script src="js/posicoes-data.js"></script>
 <style>
-  :root{--bg:#0c0a0b;--card:#161214;--line:#2a2326;--txt:#efe6dc;--mute:#9d928a;--gold:#b8955a;--wine:#9e2a3c;--deep:#2b1015}
+  :root{/* base comum (DSG-01); destaque do módulo: dourado */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--txt:#efe7e1;--gold:#b8955a;--wine:#9e2a3c;--deep:#2b1015}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   body{padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom))}
@@ -126,6 +126,7 @@
   .rotgrid em{display:block;font-style:normal;color:var(--mute);font-size:12px;margin-top:4px}
   .jgrp{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:18px 0 -4px}
   .acoes-fixas{position:sticky;bottom:calc(60px + env(safe-area-inset-bottom));z-index:4;background:linear-gradient(to bottom,#0c0a0b00,#0c0a0bf2 22%);padding:10px 0 4px;margin-top:4px}
+  details.filtro{margin-top:8px}details.filtro summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--mute);font-size:13px}
   details.note summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--txt)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .check input{width:26px;height:26px;accent-color:var(--gold);flex:none;margin-top:1px}
@@ -1770,34 +1771,37 @@ async function importarPacote(inp){ const f=inp.files&&inp.files[0]; if(!f) retu
   catch(e){ toast("Esse arquivo não é o pacote de fotos"); }
   inp.value=""; reRenderPos(); }
 const pacoteHtml=()=>{ const inp=`<input type="file" accept=".json,application/json" style="display:none" onchange="importarPacote(this)">`;
+  if(posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 Sem fotos</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de fotos${inp}</label></div>`;
   return nFotos()>0 ? `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 ${nFotos()} de ${POS.length} com foto</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de novo${inp}</label></div>`
    : `<div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="pacoteStatus">📷 Nenhuma foto ainda. Importe o pacote de fotos (arquivo .json).</span><label class="chip" style="flex:none;margin:0;cursor:pointer;padding:9px 12px">Importar pacote de fotos${inp}</label></div>`; };
 
 /* Filtro de categoria e nível (vale no deslize, na lista e na roleta) */
-let posFiltro={k:"todas",l:0}, posVista="deslize", posHist=[];
+let posFiltro={k:"todas",l:0}, posVista="deslize", posHist=[], posFiltroAberto=false;
 const posFiltrar=lista=>lista.filter(p=>(posFiltro.k==="todas"||p.k.includes(posFiltro.k))&&(!posFiltro.l||p.l===posFiltro.l));
 function filtrosPosHtml(contaFn){ const base=POS.filter(p=>!posFiltro.l||p.l===posFiltro.l);
   const ks=[["todas","Todas"],...POS_DECKS].map(([k,t])=>{ const n=contaFn(base.filter(p=>k==="todas"||p.k.includes(k))); return `<button class="chip ${posFiltro.k===k?"on":""}" style="flex:none;min-width:0;padding:8px 12px" onclick="posFiltro.k='${k}';reRenderPos()">${t} (${n})</button>`; }).join("");
   const ls=[0,1,2,3].map(l=>`<button class="chip ${posFiltro.l===l?"on":""}" onclick="posFiltro.l=${l};reRenderPos()">${l?posNivelTxt(l):"Todos"}</button>`).join("");
-  return `<div class="row" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px">${ks}</div><div class="row">${ls}</div>`; }
+  const resumo=(posFiltro.k==="todas"?"Todas":DECK_NOME[posFiltro.k])+" · "+(posFiltro.l?posNivelTxt(posFiltro.l):"todos os níveis");
+  // DSG-03: filtros recolhidos para a carta ficar no alto da tela
+  return `<details class="filtro" ${posFiltroAberto?"open":""} ontoggle="posFiltroAberto=this.open"><summary>Filtrar: <b class="w">${esc(resumo)}</b></summary><div class="row" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px">${ks}</div><div class="row">${ls}</div></details>`; }
 function posFila(){ const pend=posFiltrar(POS).filter(p=>!marcouPos(p.id)); const pulo=st.posPulo||[];
   return pend.filter(p=>!pulo.includes(p.id)).concat(pulo.map(id=>pend.find(p=>p.id===id)).filter(Boolean)); }
 function renderPosLista(L){
   const abas=`<div class="row" style="margin-top:0"><button class="chip ${posVista==="deslize"?"on":""}" onclick="posVista='deslize';reRenderPos()">Deslizar</button><button class="chip ${posVista==="lista"?"on":""}" onclick="posVista='lista';reRenderPos()">Minhas escolhas</button></div>`;
   if(posVista==="lista"){ L.innerHTML=`<div id="posBox">${abas}${pacoteHtml()}${filtrosPosHtml(l=>l.filter(p=>marcouPos(p.id)).length)}${posListaHtml()}</div>`; return; }
   const fila=posFila(), p=fila[0], tot=posFiltrar(POS).length, feitas=tot-fila.length;
-  let h=`<div id="posBox">${abas}${pacoteHtml()}${filtrosPosHtml(l=>l.filter(p=>!marcouPos(p.id)).length)}<div class="muted" style="margin-top:10px">${feitas} de ${tot} respondidas${posFiltro.k!=="todas"?" em "+DECK_NOME[posFiltro.k]:""}</div>`;
+  let h=`<div id="posBox">${abas}${pacoteHtml()}${filtrosPosHtml(l=>l.filter(p=>!marcouPos(p.id)).length)}${(posFiltro.k!=="todas"||posFiltro.l)?`<div class="muted" style="font-size:13px">${feitas} de ${tot} respondidas neste filtro</div>`:""}`;
   if(!p) h+=`<div class="match" style="text-align:center"><div class="t">Acabou este baralho 🎉</div><p class="muted">Escolha outra categoria ou veja suas escolhas.</p><button class="btn ghost" onclick="posVista='lista';reRenderPos()">Ver minhas escolhas</button></div>`;
   else h+=`<div id="posCard" class="match" style="touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:transform .2s;padding:12px">
      <div id="posSelo" style="position:absolute;top:14px;left:14px;z-index:2;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:8px;opacity:0"></div>
-     <div style="display:flex;justify-content:center">${posImg(p.id,300,232)}</div>
+     <div style="display:flex;justify-content:center">${posImg(p.id,300,FOTO[p.id]?232:120)}</div>
      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:10px"><div class="t" style="font-family:Georgia,serif;font-size:22px">${esc(p.nome)}</div>${dots(p.l)}</div>
      <div class="d" style="color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div>
      <div style="margin-top:10px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="d" style="margin-top:6px"><b class="w">Dica:</b> ${esc(p.t)}</div>`:""}
      ${FOTO[p.id]?"":`<label class="chip" style="display:block;text-align:center;margin-top:10px;cursor:pointer">Adicionar foto<input type="file" accept="image/*" style="display:none" onchange="fotoDaGaleria('${p.id}',this)"></label>`}</div>
    <div class="acoes-fixas"><div class="row" style="margin-top:0"><button class="chip pass" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',0)">✕ Agora não</button><button class="chip" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',1)">↑ Tentar</button><button class="chip on" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',2)">♥ Topo</button></div></div>
    <div class="row"><button class="chip" onclick="posPular('${p.id}')">Pular por enquanto</button><button class="chip" ${posHist.length?"":"disabled style='opacity:.4'"} onclick="posDesfazer()">Desfazer</button></div>
-   <p class="muted" style="font-size:13px">Deslize: <b class="w">direita</b> = Topo · <b class="w">para cima</b> = Tentar · <b class="w">esquerda</b> = Agora não. “Agora não” fica só com você: seu par nunca vê.</p>`;
+`;
   L.innerHTML=h+`</div>`; if(p) posGestos(p.id);
 }
 function posListaHtml(){ const val=p=>st.pos[p.id]==null?"sem":String(st.pos[p.id]); const base=posFiltrar(POS);

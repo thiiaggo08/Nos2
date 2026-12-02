@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
-<meta name="theme-color" content="#5a0b1c">
+<meta name="theme-color" content="#0f0c0e">
 <meta name="robots" content="noindex,nofollow">
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,15 +15,15 @@
 <style>
 /* VOICE: íntimo, divertido, discreto — um jogo a dois, não um painel
    COLOUR/TYPE: vinho profundo dominante, rosa-blush de apoio, coral de acento; serifas do sistema */
-:root{color-scheme:light dark;
---bg:light-dark(#f7e4e6,#1d0a10);--card:light-dark(#fff,#2b111a);--ink:light-dark(#2a0a13,#f7e4e6);
---mute:light-dark(#7b5560,#c79aa6);--wine:#5a0b1c;--wine2:light-dark(#7d1430,#a31d40);--acc:#ff5a4e;--line:light-dark(#ecc9ce,#43202b);
+:root{color-scheme:dark; /* sempre escuro (DSG-02); base comum (DSG-01); destaque do módulo: vinho */
+--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--ink:#efe7e1;--mod:#e8909f;
+--wine:#5a0b1c;--wine2:#a31d40;--acc:#ff5a4e;
 --l1:#e6a23c;--l2:#e07a5f;--l3:#d1495b;--l4:#a4133c;--l5:#3d0613}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-header{background:var(--wine);color:#fde9ec;padding:calc(14px + env(safe-area-inset-top)) 18px 20px}
+header{background:linear-gradient(180deg,#2a0f17,var(--bg));color:var(--ink);padding:calc(14px + env(safe-area-inset-top)) 18px 20px}
 .hbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.hbar a,.hbar button{color:#fde9ec;background:none;border:0;font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0;text-decoration:none;display:inline-flex;align-items:center}
+.hbar a,.hbar button{color:var(--mod);background:none;border:0;font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0;text-decoration:none;display:inline-flex;align-items:center}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:34px}h2{font-size:26px;margin:4px 0 12px}
 h3{font-size:17px;margin:16px 0 6px}
@@ -58,9 +58,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,.btn:focus-visible
 .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}
 .score b{font-family:Georgia,serif;font-size:46px;font-weight:400;display:block;line-height:1}
 .score span{font-size:14px;color:var(--mute)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--wine);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{background:none;border:0;border-radius:0;color:#f3c9d0;font-size:12px;flex-direction:column;gap:2px;min-height:60px;padding:6px 2px}
-nav button.on{color:#fff;box-shadow:inset 0 3px 0 var(--acc)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0f0c0ef0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;border:0;border-radius:0;color:var(--mute);font-size:12px;flex-direction:column;gap:2px;min-height:60px;padding:6px 2px}
+nav button.on{color:var(--mod);box-shadow:inset 0 3px 0 var(--wine2)}
 nav svg{width:22px;height:22px}
 .rules ol,.rules ul{padding-left:20px;margin:0}.rules li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}

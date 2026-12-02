@@ -26,4 +26,6 @@ Gravidade: G1 impede o uso · G2 atrapalha muito · G3 incomoda · G4 detalhe.
 2. DSG-03 (carta das posições), que é a tela mais usada no encontro.
 3. DSG-04, DSG-05, DSG-06.
 
-Situação: **proposta, aguardando decisão do usuário.** Nada foi alterado no app.
+Situação:
+- **DSG-01, DSG-02 e DSG-03 aplicados na versão 32** ("pode atualizar", 02/12/2026). Base escura comum (fundo #0f0c0e, cartão #1a1518) em todas as páginas. Destaques por módulo: Espero = vinho/rosa, Nós Dois = dourado, Conversa = verde, Rituais = rosé. Espero Você e Conversa não ficam mais claros no modo claro do iPhone. Posições: filtros recolhidos em "Filtrar", aviso de fotos numa linha, contagem repetida removida e espaço vazio menor quando não há foto.
+- DSG-04, DSG-05 e DSG-06: propostas, aguardando decisão.
