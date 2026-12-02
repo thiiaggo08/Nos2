@@ -28,4 +28,5 @@ Gravidade: G1 impede o uso · G2 atrapalha muito · G3 incomoda · G4 detalhe.
 
 Situação:
 - **DSG-01, DSG-02 e DSG-03 aplicados na versão 32** ("pode atualizar", 02/12/2026). Base escura comum (fundo #0f0c0e, cartão #1a1518) em todas as páginas. Destaques por módulo: Espero = vinho/rosa, Nós Dois = dourado, Conversa = verde, Rituais = rosé. Espero Você e Conversa não ficam mais claros no modo claro do iPhone. Posições: filtros recolhidos em "Filtrar", aviso de fotos numa linha, contagem repetida removida e espaço vazio menor quando não há foto.
-- DSG-04, DSG-05 e DSG-06: propostas, aguardando decisão.
+- **DSG-06 aplicado na versão 33** ("pode atualizar", 02/12/2026). Trancar com o mesmo formato em todas as telas: texto à direita do topo, letra 15px peso 600, cadeado pequeno antes da palavra, cor do módulo (dourado na tela inicial) e área de toque com 44px de altura.
+- DSG-04 e DSG-05: propostas, aguardando decisão.
