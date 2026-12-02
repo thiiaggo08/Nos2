@@ -150,6 +150,7 @@ document.addEventListener("visibilitychange",()=>{
   else if(S.fase==="pausa") render();
 });
 window.addEventListener("pagehide",()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } });
+window.addEventListener("nos2:antesDeAtualizar",()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } });
 
 $("lockBtn").onclick=()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } lock.lock(); };
 if(voltaSegura(qs.get("volta"))) $("voltarTopo").href=voltaSegura(qs.get("volta"));

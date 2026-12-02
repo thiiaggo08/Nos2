@@ -235,6 +235,7 @@ function restaurarSessao(p){
   PAUSA=p;
   if(S.pausaT0) pausa(S.pausaT0); else telaPausaC();
 }
+window.addEventListener("nos2:antesDeAtualizar",()=>{ try{ salvarSessao(); }catch(e){} });
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) salvarSessao(); else if(PAUSA&&!(S&&S.pausaT0)) telaPausaC(); });
 window.addEventListener("pagehide",salvarSessao);
 /* ---------- revisão ---------- */

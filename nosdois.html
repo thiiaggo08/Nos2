@@ -1380,6 +1380,7 @@ function ouvirInstrucao(){
   else if(tipo==="prel"){ const p=s?s.P:P, quemC=p.conduz===0?eu():ele(); falar(`${quemC} conduz. ${p.carta.t} ${p.carta.d||""}`); }
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) pausarAtividade(); else if(PAUSADO) telaPausa(PAUSADO); });
+window.addEventListener("nos2:antesDeAtualizar",()=>{ try{ pausarAtividade(); salvar(); }catch(e){} });
 window.addEventListener("pagehide",pausarAtividade);
 
 /* ======================= JOGOS ======================= */

@@ -138,8 +138,25 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
+const VERSAO="31"; // mesma numeração do service worker (sw.js)
+/* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
+function avisoAtualizar(reg){
+  if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
+  const d=document.createElement("div"); d.id="nos2Upd"; d.setAttribute("role","status");
+  d.style.cssText="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:99;background:#2a2015;color:#efe6dc;border:1px solid #b8955a;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px/1.3 -apple-system,system-ui,sans-serif;box-shadow:0 6px 24px #0008";
+  const t=document.createElement("span"); t.textContent="Nova versão do app disponível.";
+  const b=document.createElement("button"); b.textContent="Atualizar"; b.style.cssText="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#b8955a;color:#1a1208;font:600 15px -apple-system,system-ui,sans-serif";
+  b.onclick=()=>{ try{ window.dispatchEvent(new Event("nos2:antesDeAtualizar")); }catch(e){} b.disabled=true; b.textContent="Atualizando…"; if(reg.waiting) reg.waiting.postMessage({tipo:"atualizar"}); };
+  d.append(t,b); document.body.appendChild(d);
+}
 if("serviceWorker" in navigator && location.protocol!=="file:"){
-  window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").catch(()=>{}); });
+  let recarregou=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(recarregou) return; if(document.getElementById("nos2Upd")){ recarregou=true; location.reload(); } });
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("./sw.js").then(reg=>{
+    avisoAtualizar(reg);
+    reg.addEventListener("updatefound",()=>{ const w=reg.installing; if(w) w.addEventListener("statechange",()=>{ if(w.state==="installed") avisoAtualizar(reg); }); });
+    document.addEventListener("visibilitychange",()=>{ if(!document.hidden) reg.update().catch(()=>{}); });
+  }).catch(()=>{}); });
 }
 
 /* ---------- tela acesa nas sessões guiadas (4.2) ----------
@@ -165,5 +182,7 @@ const tela={
 };
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) tela.soltar(); });
 
-window.Nos2={limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
+/* PWA-02: pede ao sistema para não apagar os dados (sem presumir que aceite) */
+async function pedirPersistencia(){ try{ if(!navigator.storage||!navigator.storage.persist) return "indisponivel"; if(await navigator.storage.persisted()) return "sim"; return (await navigator.storage.persist())?"sim":"nao"; }catch(e){ return "indisponivel"; } }
+window.Nos2={VERSAO,pedirPersistencia,limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
 })();

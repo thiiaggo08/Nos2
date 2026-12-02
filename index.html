@@ -125,11 +125,17 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
     <input id="bkPass" type="password" autocomplete="off" placeholder="Deixe vazio para usar a atual">
     <button class="full" id="bkImport">Importar</button>
     <div class="msg" id="bkMsg"></div>
+    <p class="hint" id="bkUltimo"></p>
   </div>
   <div class="box">
     <h3 style="margin-top:0">Apagar todos os dados</h3>
     <p class="hint">Apaga respostas, partidas, conversas, configurações, as fotos das posições e o PIN deste celular. Não tem volta.</p>
     <button class="warn full" id="wipeBtn">Apagar tudo</button>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Sobre este aparelho</h3>
+    <p class="hint" id="sobreDados"></p>
+    <p class="hint" id="sobreVersao"></p>
   </div>
 </section>
 
@@ -244,8 +250,18 @@ $("btnLock").onclick=()=>{ lock.lock(false); show("pin"); setPinMode("enter","Di
 /* ---------- HOME ---------- */
 function fmtD(iso){ return new Date(iso+"T12:00").toLocaleDateString("pt-BR"); }
 function hhmm(ms){ return new Date(ms).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+/* PWA-03: lembrete de backup (o backup é a única proteção real dos dados locais) */
+function marcarBackup(){ store.set("ultimoBackup",Date.now()); renderBackupInfo(); }
+function temDados(){ const nd=store.get("nd",null), ev=store.get("espero",null), cv=store.get("conversa",null);
+  return !!((nd&&(Object.keys(nd.resp||{}).length||Object.keys(nd.pos||{}).length||Object.keys(nd.quem||{}).length))||(ev&&((ev.history||[]).length||ev.partida))||(cv&&Object.keys(cv).length)); }
+function diasDesde(ts){ return Math.floor((Date.now()-ts)/86400000); }
+function renderBackupInfo(){ const u=store.get("ultimoBackup",0), el=$("bkUltimo"); if(!el) return; el.textContent=u?`Último backup: ${diasDesde(u)===0?"hoje":"há "+diasDesde(u)+(diasDesde(u)===1?" dia":" dias")}.`:"Nenhum backup feito neste aparelho ainda."; }
+async function renderSobre(){ $("sobreVersao").textContent="Versão "+Nos2.VERSAO+".";
+  const r=await Nos2.pedirPersistencia(); store.set("persist",r);
+  $("sobreDados").textContent=r==="sim"?"Dados protegidos pelo sistema: o iPhone não deve apagá-los sozinho. Mesmo assim, faça backup.":r==="nao"?"O sistema pode limpar os dados do app se ficar sem uso ou sem espaço. Faça backup de vez em quando.":"Este navegador não informa se os dados ficam protegidos. Faça backup de vez em quando."; }
 function renderHome(){
   const out=[], today=new Date().toISOString().slice(0,10), now=Date.now();
+  { const u=store.get("ultimoBackup",0); if(temDados()&&(!u||diasDesde(u)>=30)) out.push(`<div class="aviso">${u?"Faz mais de 30 dias desde o último backup.":"Você ainda não fez backup dos seus dados."} <a href="#" id="avisoBk">Fazer backup</a></div>`); }
   const rit=store.get("ritual.sessao",null);
   if(rit&&rit.savedAt&&Date.now()-rit.savedAt<12*3600*1000&&(rit.fase==="pausa"||rit.fase==="passo")) out.push(`<div class="aviso">Um ritual ficou pausado. <a href="rituais.html">Continuar</a></div>`);
   const pz=store.get("pausa",null);
@@ -262,7 +278,7 @@ $("btnCfg").onclick=()=>show("cfg");
 
 /* ---------- CONFIGURAÇÕES ---------- */
 let draft;
-function renderCfg(){
+function renderCfg(){ renderBackupInfo(); renderSobre();
   draft=settings.get();
   $("nA").value=draft.nameA; $("nB").value=draft.nameB; $("pass").value=draft.pass;
   paintCfg();
@@ -283,11 +299,12 @@ $("pinChange").onclick=()=>{ show("pin"); setPinMode("change-old","Digite o PIN 
 /* backup */
 function backupData(){ const data={}; store.keys().forEach(k=>{ if(k==="nos2.pin"||k==="nos2.pinfail") return; data[k]=localStorage.getItem(k); }); return {app:"nos2",v:Nos2.SCHEMA_VERSION,date:new Date().toISOString(),data}; }
 async function makeBackup(){ const s=settings.get(); if(!s.pass||s.pass.length<6) throw "Defina a senha do casal antes de exportar."; return encrypt(backupData(),s.pass,"NOS2BK-"); }
+$("avisos").addEventListener("click",e=>{ if(e.target&&e.target.id==="avisoBk"){ e.preventDefault(); show("cfg"); setTimeout(()=>{ const b=$("bkExport"); if(b) b.scrollIntoView({block:"center"}); },50); } });
 $("bkExport").onclick=async()=>{
-  try{ const txt=await makeBackup(); const blob=new Blob([txt],{type:"application/octet-stream"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="nos2-backup-"+new Date().toISOString().slice(0,10)+".nos2"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000); $("bkMsg").textContent="Backup gerado. Guarde o arquivo num lugar seguro."; }
+  try{ const txt=await makeBackup(); const blob=new Blob([txt],{type:"application/octet-stream"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="nos2-backup-"+new Date().toISOString().slice(0,10)+".nos2"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000); marcarBackup(); $("bkMsg").textContent="Backup gerado. Guarde o arquivo num lugar seguro."; }
   catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; }
 };
-$("bkCopy").onclick=async()=>{ try{ const txt=await makeBackup(); $("bkMsg").textContent=(await copyText(txt))?"Backup copiado. Cole num lugar seguro.":"Não foi possível copiar neste aparelho."; }catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; } };
+$("bkCopy").onclick=async()=>{ try{ const txt=await makeBackup(); const ok=await copyText(txt); if(ok) marcarBackup(); $("bkMsg").textContent=ok?"Backup copiado. Cole num lugar seguro.":"Não foi possível copiar neste aparelho."; }catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; } };
 $("bkFile").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(f) $("bkText").value=(await f.text()).trim(); };
 let impArm=0;
 $("bkImport").onclick=async()=>{

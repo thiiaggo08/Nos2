@@ -129,3 +129,10 @@ Regra: um item só muda para ✔ depois de conferido no iPhone, pelo ícone da T
 | 5.6 | Lote 2 parte 3: À distância (+6), Romance (+5), Quem (+10) | 🚀 aprovado e aplicado (28/11/2026, v26) · falta validar no iPhone | Total: 116 fantasias e 45 perguntas no Quem. |
 | 3.6 | Semana sem janelas travadas | 🚀 aplicado (29/11/2026, v27) · falta validar no iPhone | Pedido do usuário: todas as cartas da Semana ficam disponíveis desde o primeiro dia e o prazo é o fim do último dia; dia e período viram sugestão. Aplicado em todas as Semanas (3 a 7 dias). Sem avisos de "janela abre às…" na página principal. |
 | 6.3 | Auditoria multidisciplinar (APP STUDIO PRO) | ✔ encerrada (02/12/2026) | Parecer final: favorável com ressalvas. Detalhes em AUDITORIA-2026-12-02.md. |
+
+## 13. PWA (revisão /pwa — 02/12/2026) — aplicado na versão 31
+- **PWA-01** Aviso "Nova versão do app disponível — Atualizar". A nova versão só entra com o toque; antes, a atividade em andamento é pausada e salva (Nós Dois, Conversa, Rituais). O app procura atualização ao ser reaberto. Quem vem da v30 ou anterior recebe a v31 direto, uma única vez.
+- **PWA-02** O app pede ao sistema para proteger os dados (armazenamento persistente) e mostra o resultado em Configurações › Sobre este aparelho. No iPhone o pedido pode ser negado; o backup segue sendo a proteção real.
+- **PWA-03** "Último backup: há X dias" em Configurações; aviso na tela inicial quando há dados e nenhum backup, ou backup com mais de 30 dias.
+- **PWA-04** Versão exibida em Configurações (Versão 31).
+- Teste automatizado (Chromium, perfis fictícios): aviso aparece, nova versão espera o toque, recarrega sem perder dados; lembrete de backup some após exportar e volta após 31 dias. Teste no iPhone: pendente do usuário.
