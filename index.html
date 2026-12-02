@@ -2,6 +2,7 @@
 <html lang="pt-BR" data-page="index">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -113,7 +114,7 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
   </div>
   <div class="box">
     <h3 style="margin-top:0">Backup</h3>
-    <p class="hint">Um arquivo cifrado com a senha do casal, com todos os dados do app neste celular (menos o PIN).</p>
+    <p class="hint">Um arquivo cifrado com a senha do casal, com os dados do app neste celular, menos o PIN e as fotos das posições (guarde o pacote de fotos para importar de novo).</p>
     <button class="full" id="bkExport">Exportar backup</button>
     <button class="full" id="bkCopy">Copiar backup como texto</button>
     <label for="bkFile">Importar backup</label>
@@ -127,7 +128,7 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
   </div>
   <div class="box">
     <h3 style="margin-top:0">Apagar todos os dados</h3>
-    <p class="hint">Apaga respostas, partidas, conversas, configurações e o PIN deste celular. Não tem volta.</p>
+    <p class="hint">Apaga respostas, partidas, conversas, configurações, as fotos das posições e o PIN deste celular. Não tem volta.</p>
     <button class="warn full" id="wipeBtn">Apagar tudo</button>
   </div>
 </section>
@@ -195,7 +196,7 @@ document.addEventListener("keydown",e=>{ if(!$("v-pin").classList.contains("on")
 function waiting(){ const f=pin.fails(); return f.until>Date.now()?Math.ceil((f.until-Date.now())/1000):0; }
 function runWait(){
   clearInterval(tick);
-  const upd=()=>{ const w=waiting(); if(w>0){ $("pinMsg").textContent=`Muitas tentativas. Aguarde ${w} s.`; } else { $("pinMsg").textContent=""; clearInterval(tick); } };
+  const upd=()=>{ const w=waiting(); if(w>0){ $("pinMsg").textContent=`Muitas tentativas. Aguarde ${w>=120?Math.ceil(w/60)+" min":w+" s"}.`; } else { $("pinMsg").textContent=""; clearInterval(tick); } };
   upd(); tick=setInterval(upd,500);
 }
 async function press(k){
@@ -252,11 +253,7 @@ function renderHome(){
   const cv=store.get("conversa",{}); const due=(cv.combinados||[]).filter(c=>c.ativo!==false&&c.revisao&&c.revisao<=today);
   if(due.length) out.push(`<div class="aviso">${due.length===1?"Um combinado chegou":"Combinados chegaram"} na data de revisão. <a href="conversa.html#revisao">Revisar agora</a></div>`);
   const ev=store.get("espero",{}); const p=ev.partida;
-  if(false&&p&&p.mine&&p.mode==="S"){ // Semana sem janelas travadas: sem aviso de horário
-    const w=p.mine.find(m=>now>=m.ws&&now<m.we);
-    if(w) out.push(`<div class="aviso">Sua missão de hoje está na janela agora, até ${hhmm(w.we)}. <a href="espero.html">Abrir</a></div>`);
-    else { const nx=p.mine.find(m=>m.ws>now&&new Date(m.ws).toDateString()===new Date().toDateString()); if(nx) out.push(`<div class="aviso">Hoje sua janela de missão abre às ${hhmm(nx.ws)}.</div>`); }
-  }
+
   if(ev.proxima&&ev.proxima>=today&&!(p&&!p.done)) out.push(`<div class="aviso">Próxima partida do Espero Você sugerida para ${fmtD(ev.proxima)}.</div>`);
   $("avisos").innerHTML=out.join("");
 }

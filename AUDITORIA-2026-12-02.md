@@ -27,3 +27,15 @@ Funções da v21 à v27 no iPhone (posições/fotos, modo cartas, catálogo 116,
 - **Bloqueadores:** AUD-001 (G4) e AUD-002 (G3).
 - **Parecer: Desfavorável** para a v27. Pontos fortes confirmados: criptografia AES-GCM/PBKDF2, a troca privada (para participantes honestos), migrações, compatibilidade com códigos antigos e o service worker. Com AUD-001 a AUD-003 corrigidos e retestados e a validação das funções novas no iPhone, a expectativa é "Favorável com ressalvas".
 - Correções só com autorização do usuário.
+
+## Correções (02/12/2026, v28) — autorizadas pelo usuário (itens AUD-001 a AUD-005, AUD-007 a AUD-009; AUD-006 mantido por decisão do usuário)
+- **AUD-001:** dados decifrados do par validados (nome, ideias com id `c…`, recados, data, Quem, posições feitas, graus) em nosdois.html (`limparEnvio`, `limparGraus`, `limparParSalvo` na abertura); `esc` com aspas simples e crase; nomes sem caracteres de HTML; placar do Espero validado (`limparPlacar`) e histórico salvo saneado; CSP em todas as páginas (sem conexão externa).
+- **AUD-002:** `store.wipe()` apaga também o IndexedDB das fotos.
+- **AUD-003:** texto do backup declara que não leva o PIN nem as fotos; texto de "Apagar tudo" cita as fotos.
+- **AUD-004:** espera do PIN cresce: 30 s, 1 min, 5 min, 15 min, 30 min, 1 h.
+- **AUD-005:** imagens aceitas só como `data:image/(jpeg|png|webp);base64,…` (importação, carregamento e exibição).
+- **AUD-007:** Passo a passo (4 códigos, NDP) e Como jogar do Dado (passes sem limite) corrigidos.
+- **AUD-008:** código morto removido (parseCode, refreshMine, aviso de janela).
+- **AUD-009:** protótipos removidos da branch publicada (continuam no histórico do Git, commit 756c853).
+- **AUD-010:** pendente de documentação (não autorizado ainda).
+- **Testes do executor (navegador simulando iPhone, não aparelho real):** códigos com HTML e JS maliciosos no nome, ideias, recados e placar não executaram nada e foram saneados; dados maliciosos já salvos foram limpos na abertura; pacote de fotos forjado recusado; banco de fotos apagado por "Apagar tudo"; esperas do PIN 30/60/300/900 s; regressão das posições, troca de 4 códigos, Fizemos, catálogo, Espero (24/48/7 dias, vetos) sem erros; páginas sem violação de CSP.

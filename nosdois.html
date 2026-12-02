@@ -2,6 +2,7 @@
 <html lang="pt-BR" data-page="nosdois">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
@@ -708,16 +709,16 @@ const NOME_NIVEL = {1:"Pele com roupa",2:"Boca e tirando peças",3:"Sem roupa"};
 
 /* ======================= ESTADO ======================= */
 let st = {nome:"", parNome:"", senha:"", data:"", sug:"", lim:"", resp:{}, quem:{}, mapa:{}, av:{}, pos:{}, custom:[], parCustom:[], par:null, hora:null};
-const esc = s => String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = Nos2.esc; // AUD-001: escapa também aspas simples e crase
 try{ const s=localStorage.getItem("nos2.nd"); if(s) st=Object.assign(st, JSON.parse(s)); }catch(e){}
 function syncCfg(){ const c=Nos2.settings.get(); st.sou=c.me||"A"; st.nome=c.me==="B"?c.nameB:c.nameA; st.parNome=c.me==="B"?c.nameA:c.nameB; st.pron=c.pron||"Ela"; st.senha=c.pass||""; }
 syncCfg();
 function salvar(){ try{ const o=Object.assign({},st); delete o.senha; delete o.nome; delete o.parNome; delete o.sou; delete o.pron; localStorage.setItem("nos2.nd", JSON.stringify(o)); }catch(e){} }
 const $ = id => document.getElementById(id);
 const outro = () => st.sou==="B"?"A":"B";
-const eu = () => st.nome || "Jogador "+(st.sou||"A");
-const ele = () => st.parNome || (st.par && st.par.n) || "Jogador "+outro();
-function parCurto(){ return st.parNome || st.pron || "Ela"; }
+const eu = () => Nos2.limpa.nome(st.nome) || "Jogador "+(st.sou||"A"); // nomes sem caracteres de HTML (AUD-001)
+const ele = () => Nos2.limpa.nome(st.parNome) || Nos2.limpa.nome(st.par && st.par.n) || "Jogador "+outro();
+function parCurto(){ return Nos2.limpa.nome(st.parNome) || Nos2.limpa.nome(st.pron) || "Ela"; }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function aviso(m){ avisoTroca(m); }
@@ -1019,7 +1020,20 @@ async function gerarM2(){
   st.psi={papel:"resp",sid:msg.sid,ordem:prep.ordem,dupSet:dup.map(hexb),criado:Date.now(),snapRev:st.rev||0,envioPar:msg.sh||{},parS:msg.s,parRv:msg.rv,parT:msg.t,codigo:cod}; st.psiFim=null; st.psiM4=null;
   salvar(); renderTroca();
 }
+/* AUD-001: o que vem decifrado do par passa por aqui antes de ser guardado ou mostrado */
+const L_=Nos2.limpa, Q_ABS=["A","B","ambos","nenhum"];
+function limparEnvio(sh){ sh=sh&&typeof sh==="object"?sh:{}; const q={};
+  if(sh.q&&typeof sh.q==="object") Object.entries(sh.q).slice(0,200).forEach(([k,v])=>{ if(/^q\d{1,3}$/.test(k)&&Q_ABS.includes(v)) q[k]=v; });
+  return {n:L_.nome(sh.n), g:L_.txt(sh.g,2000), l:L_.txt(sh.l,2000), d:/^\d{4}-\d{2}-\d{2}$/.test(sh.d||"")?sh.d:"", q,
+    cu:L_.lista(sh.cu,60).map(c=>c&&typeof c==="object"?{id:L_.id(c.id,/^c[0-9a-z]{1,16}$/),t:L_.txt(c.t,120)}:null).filter(c=>c&&c.id&&c.t),
+    pf:L_.lista(sh.pf,600).filter(id=>typeof id==="string"&&/^s\d{1,3}$/.test(id))}; }
+function limparGraus(g){ const o={}; if(g&&typeof g==="object") Object.entries(g).slice(0,1500).forEach(([k,v])=>{ if(/^(f\|[a-z]{1,4}\d{1,3}|f\|c[0-9a-z]{1,16}|m\|z\d{1,2}|p\|s\d{1,3})$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=3) o[k]=v; }); return o; }
+function limparParSalvo(){ // dados de trocas anteriores já guardados neste aparelho
+  if(st.par){ const c=limparEnvio({n:st.par.n,g:st.par.g,l:st.par.l,d:st.par.d,q:st.par.qAll,cu:st.par.cu}); Object.assign(st.par,{n:c.n,g:c.g,l:c.l,d:c.d,cu:c.cu,qAll:st.par.qAll?c.q:null}); if(st.par.graus) st.par.graus=limparGraus(st.par.graus); }
+  st.parCustom=(st.parCustom||[]).filter(c=>c&&L_.id(c.id,/^c[0-9a-z]{1,16}$/)).map(c=>({id:c.id,t:L_.txt(c.t,120),de:L_.nome(c.de)||"par"}));
+  st.parNome=L_.nome(st.parNome); }
 function aplicarResultado(tokens,sh,meta,snapRev){
+  sh=limparEnvio(sh); meta=Object.assign({},meta,{graus:meta&&meta.graus?limparGraus(meta.graus):null});
   const par={modo:meta.modo||"privado",n:sh.n||"",cu:sh.cu||[],g:sh.g||"",l:sh.l||"",d:sh.d||"",f:[],papeis:{},po:[],hz:null,m:[],q:{},fav:[],qAll:sh.q||null,graus:meta.graus||null};
   tokens.forEach(t=>{ const p=t.split("|");
     if(p[0]==="f"){ par.f.push(p[1]); if(p.length===4) (par.papeis[p[1]]=par.papeis[p[1]]||[]).push([+p[2],+p[3]]); }
@@ -1082,7 +1096,7 @@ function tratarM3(msg){
 }
 function tratarM4(msg){
   if(!st.psiFim||!st.psiFim.aguardaM4||st.psiFim.sid!==msg.sid||!st.par) return avisoTroca(st.psiFim&&st.psiFim.sid===msg.sid?"Este código já foi usado. Nada mudou.":"Este código é de outra troca.");
-  st.par.graus=msg.gr||{}; st.psiFim.aguardaM4=false; salvar();
+  st.par.graus=limparGraus(msg.gr); st.psiFim.aguardaM4=false; salvar();
   toast("Graus e etiquetas recebidos"); go("matches");
 }
 /* ---- formato antigo (ND3): ainda lido, convertido para o resultado só com coincidências ---- */
@@ -1102,7 +1116,7 @@ async function cruzarND3(txt){
   const tipo=classificarTroca(obj);
   if(tipo==="antigo") return avisoTroca("Este código é de uma troca anterior. Peça um código novo.");
   if(tipo==="mesmo") return avisoTroca("Este código já foi usado. Nada mudou.");
-  st.parCustom=(obj.cu||[]).map(c=>({id:c.id,t:c.t,de:obj.n||"par"}));
+  { const c=limparEnvio({n:obj.n,cu:obj.cu}); st.parCustom=c.cu.map(x=>({id:x.id,t:x.t,de:c.n||"par"})); }
   const outro=meuLado()==="A"?"B":"A";
   const deles=new Set(tokensDe({resp:obj.a||{},pos:obj.po||[],hora:obj.hz,mapa:obj.m||{},quem:obj.q||{},av:obj.av||{}},outro));
   const tokens=tokensDe(meusDados(),meuLado()).filter(t=>deles.has(t));
@@ -1730,11 +1744,11 @@ const quer=id=>st.pos[id]>=1;
 const FOTO={};
 const fotoDB=()=>new Promise((ok,err)=>{ const r=indexedDB.open("nos2-fotos",1); r.onupgradeneeded=()=>r.result.createObjectStore("f"); r.onsuccess=()=>ok(r.result); r.onerror=()=>err(r.error); });
 async function fotoTx(modo,fn){ const db=await fotoDB(); return new Promise((ok,err)=>{ const tx=db.transaction("f",modo), s=tx.objectStore("f"); const res=fn(s); tx.oncomplete=()=>ok(res&&res.result); tx.onerror=()=>err(tx.error); }); }
-async function fotosCarregar(){ try{ const db=await fotoDB(); await new Promise(ok=>{ const c=db.transaction("f").objectStore("f").openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ FOTO[x.key]=x.value; x.continue(); } else ok(); }; c.onerror=()=>ok(); }); }catch(e){} }
+async function fotosCarregar(){ try{ const db=await fotoDB(); await new Promise(ok=>{ const c=db.transaction("f").objectStore("f").openCursor(); c.onsuccess=()=>{ const x=c.result; if(x){ if(Nos2.limpa.imagem(x.value)&&/^s\d{1,3}$/.test(x.key)) FOTO[x.key]=x.value; x.continue(); } else ok(); }; c.onerror=()=>ok(); }); }catch(e){} }
 async function fotoSalvar(id,url){ FOTO[id]=url; try{ await fotoTx("readwrite",s=>s.put(url,id)); return true; }catch(e){ delete FOTO[id]; return false; } }
 async function fotoApagar(id){ delete FOTO[id]; try{ await fotoTx("readwrite",s=>s.delete(id)); }catch(e){} }
 const nFotos=()=>Object.keys(FOTO).length;
-function posImg(id,w=110,h){ const u=FOTO[id], hh=h||Math.round(w*0.77);
+function posImg(id,w=110,h){ const u=Nos2.limpa.imagem(FOTO[id]), hh=h||Math.round(w*0.77);
   if(u) return `<img src="${u}" alt="" style="width:${w}px;height:${hh}px;object-fit:contain;background:#fff;border-radius:10px;flex:none">`;
   const p=POS_BY[id]; return `<div style="width:${w}px;height:${hh}px;flex:none;border-radius:10px;background:#0e0b0c;border:1px dashed #3a3134;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center"><div style="font-family:Georgia,serif;font-size:${Math.max(18,w/6)}px;color:var(--gold)">${p?p.n:""}</div>sem foto</div>`; }
 function reduzirImg(file,max=480){ return new Promise((ok,err)=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",0.8)); }; im.onerror=err; im.src=r.result; }; r.onerror=err; r.readAsDataURL(file); }); }
@@ -1742,7 +1756,7 @@ async function fotoDaGaleria(id,inp){ const f=inp.files&&inp.files[0]; if(!f) re
 async function fotoRemover(id){ await fotoApagar(id); reRenderPos(); }
 async function importarPacote(inp){ const f=inp.files&&inp.files[0]; if(!f) return; const st0=$("pacoteStatus"); if(st0) st0.textContent="Importando…";
   try{ const j=JSON.parse(await f.text()); if(!j||j.tipo!=="nos2-fotos-posicoes"||!j.fotos) throw 0;
-    const ents=Object.entries(j.fotos).filter(([n,u])=>POS_BY["s"+n]&&/^data:image\//.test(u));
+    const ents=Object.entries(j.fotos).filter(([n,u])=>POS_BY["s"+n]&&Nos2.limpa.imagem(u)); // AUD-005
     const db=await fotoDB(); await new Promise((ok,err)=>{ const tx=db.transaction("f","readwrite"), s=tx.objectStore("f"); ents.forEach(([n,u])=>s.put(u,"s"+n)); tx.oncomplete=ok; tx.onerror=()=>err(tx.error); });
     ents.forEach(([n,u])=>FOTO["s"+n]=u); toast(`${ents.length} fotos importadas`); }
   catch(e){ toast("Esse arquivo não é o pacote de fotos"); }
@@ -2047,10 +2061,10 @@ const PASSOS=[
    <g font-family="-apple-system,sans-serif" font-size="12"><rect x="176" y="40" width="92" height="26" rx="13" fill="none" stroke="${C_L}"/><text x="222" y="57" text-anchor="middle" fill="${C_M}">Passo</text>
    <rect x="176" y="74" width="92" height="26" rx="13" fill="#2a2015" stroke="${C_G}"/><text x="222" y="91" text-anchor="middle" fill="${C_T}">Quero</text>
    <rect x="176" y="108" width="92" height="26" rx="13" fill="${C_W}"/><text x="222" y="125" text-anchor="middle" fill="#fff">Quero muito</text></g>`},
- {h:"Troquem os códigos", x:"Em Trocar: um começa e vocês passam três códigos, um de cada vez.",
+ {h:"Troquem os códigos", x:"Em Trocar: um começa e vocês passam quatro códigos, um de cada vez.",
   svg:`${cel(52,84,0,linhas(3,-30),"A")}${cel(268,84,0,linhas(3,-30),"B")}
-   <g font-family="ui-monospace,Menlo,monospace" font-size="11"><rect x="112" y="40" width="96" height="28" rx="10" fill="#1f3a2c"/><text x="160" y="58" text-anchor="middle" fill="#cfe9d9">ND3-x8Kf…</text>
-   <rect x="112" y="100" width="96" height="28" rx="10" fill="#2a2a2a"/><text x="160" y="118" text-anchor="middle" fill="#ddd">ND3-p3Qa…</text></g>
+   <g font-family="ui-monospace,Menlo,monospace" font-size="11"><rect x="112" y="40" width="96" height="28" rx="10" fill="#1f3a2c"/><text x="160" y="58" text-anchor="middle" fill="#cfe9d9">NDP-x8Kf…</text>
+   <rect x="112" y="100" width="96" height="28" rx="10" fill="#2a2a2a"/><text x="160" y="118" text-anchor="middle" fill="#ddd">NDP-p3Qa…</text></g>
    <path d="M94,54 H108 M212,54 H222" stroke="${C_G}" stroke-width="2.5"/><path d="M222,48 l9,6 l-9,6z" fill="${C_G}"/>
    <path d="M226,114 H212 M108,114 H98" stroke="${C_G}" stroke-width="2.5"/><path d="M98,108 l-9,6 l9,6z" fill="${C_G}"/>
    <text x="160" y="160" text-anchor="middle" font-size="12" fill="${C_M}" font-family="-apple-system,sans-serif">pelo WhatsApp</text>`},
@@ -2082,7 +2096,7 @@ const COMO={
    <path d="M80,79 H104" stroke="${C_G}" stroke-width="2.5"/><path d="M104,73 l9,6 l-9,6z" fill="${C_G}"/>
    ${[["POSIÇÃO","Conchinha",28],["JEITO","Bem devagar",72],["LUGAR","Sofá",116]].map(([k,v,y])=>`<rect x="122" y="${y-16}" width="128" height="36" rx="8" fill="#1a1416" stroke="#5a3a3f"/><text x="132" y="${y-3}" font-size="8" letter-spacing="1" fill="${C_G}" ${fnt}>${k}</text><text x="132" y="${y+12}" font-size="13" fill="${C_T}" font-family="Georgia,serif">${v}</text>`).join("")}
    <circle cx="288" cy="79" r="24" fill="none" stroke="${C_L}" stroke-width="4"/><path d="M288,55 A24,24 0 1 1 264,79" fill="none" stroke="${C_G}" stroke-width="4"/><text x="288" y="84" text-anchor="middle" font-size="12" fill="${C_T}" ${fnt}>3:00</text>`,
-  ex:`<b class="w">Exemplo:</b> A toca, depois B toca. Só então aparece, por exemplo, <b class="w">Conchinha · Bem devagar · Sofá</b>, e vocês têm 3 minutos. Não curtiu? <b class="w">Passar</b> sorteia outra combinação (2 vezes por noite). <b class="w">Próxima rodada</b> volta para os dois toques.`},
+  ex:`<b class="w">Exemplo:</b> A toca, depois B toca. Só então aparece, por exemplo, <b class="w">Conchinha · Bem devagar · Sofá</b>, e vocês têm 3 minutos. Não curtiu? <b class="w">Passar</b> sorteia outra combinação, quantas vezes quiserem. <b class="w">Próxima rodada</b> volta para os dois toques.`},
  vd:{svg:`<g transform="translate(70,80) rotate(-6)"><rect x="-44" y="-56" width="88" height="112" rx="10" fill="#2a2015" stroke="${C_G}"/><text x="0" y="-30" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="${C_G}" ${fnt}>VERDADE</text><rect x="-30" y="-12" width="60" height="6" rx="3" fill="${C_T}" opacity=".7"/><rect x="-30" y="0" width="48" height="6" rx="3" fill="${C_T}" opacity=".5"/><rect x="-30" y="12" width="54" height="6" rx="3" fill="${C_T}" opacity=".5"/></g>
    <g transform="translate(160,80) rotate(5)"><rect x="-44" y="-56" width="88" height="112" rx="10" fill="${C_W}"/><text x="0" y="-30" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="#fff" ${fnt}>DESAFIO</text><rect x="-30" y="-12" width="60" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="-30" y="0" width="44" height="6" rx="3" fill="#fff" opacity=".6"/></g>
    ${[1,2,3].map(n=>`<rect x="236" y="${132-n*34}" width="34" height="28" rx="6" fill="${n<=2?C_G:"#241c1f"}"/><text x="253" y="${151-n*34}" text-anchor="middle" font-size="13" font-weight="700" fill="${n<=2?"#1a1208":C_M}" ${fnt}>${n}</text>`).join("")}
@@ -2117,6 +2131,7 @@ function comoHtml(k,aberto){ const c=COMO[k]; return `<details class="g como" ${
 function renderThumbs(){ document.querySelectorAll("[data-thumb]").forEach(b=>{ if(b.querySelector("svg")) return; b.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 320 160" aria-hidden="true">${COMO[b.dataset.thumb].svg}</svg>`); }); }
 
 /* ======================= INIT ======================= */
+try{ limparParSalvo(); salvar(); }catch(e){}
 $("data").value=st.data||"";
 renderResp();
 fotosCarregar().then(()=>{ reRenderPos(); });

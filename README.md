@@ -14,7 +14,7 @@ App privado do casal, instalável no iPhone (PWA), que funciona sem internet dep
 | `js/espero-data.js` | 100 cartas, palavras da carta 17, 40 situações do Bingo, perguntas de fechamento |
 | `js/conversa-data.js` | Conteúdo aprovado da Conversa |
 | `sw.js`, `manifest.webmanifest`, `icons/` | PWA |
-| `espero-voce.html`, `nos-dois.html` | Protótipos originais (referência) |
+| `espero-voce.html`, `nos-dois.html` | Protótipos originais: tirados do site em 02/12/2026 (auditoria AUD-009); continuam no histórico do Git, commit 756c853 |
 
 ## Publicar uma atualização
 

@@ -11,7 +11,7 @@ const store = {
   set(k, v){ try{ localStorage.setItem("nos2."+k, JSON.stringify(v)); return true; }catch(e){ return false; } },
   del(k){ try{ localStorage.removeItem("nos2."+k); }catch(e){} },
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("nos2.")) out.push(k); } }catch(e){} return out; },
-  wipe(){ store.keys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); try{ sessionStorage.clear(); }catch(e){} }
+  wipe(){ store.keys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); try{ sessionStorage.clear(); }catch(e){} try{ indexedDB.deleteDatabase("nos2-fotos"); }catch(e){} } // AUD-002: fotos das posições também
 };
 function migrate(){
   const meta=store.get("meta",null);
@@ -31,7 +31,16 @@ const settings={
 };
 
 /* ---------- utilidades ---------- */
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));
+/* AUD-001: higiene de dados vindos de códigos ou arquivos (nunca confiar no conteúdo decifrado) */
+const limpa={
+  txt(v,max){ return typeof v==="string"?v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").slice(0,max||500):""; },
+  nome(v){ return limpa.txt(v,40).replace(/[<>"'`&\\]/g,"").trim(); },
+  int(v,min,max,def){ return Number.isInteger(v)&&v>=min&&v<=max?v:def; },
+  id(v,re){ return typeof v==="string"&&re.test(v)?v:null; },
+  lista(v,max){ return Array.isArray(v)?v.slice(0,max||500):[]; },
+  imagem(v){ return typeof v==="string"&&v.length<3e6&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/.test(v)?v:null; }
+};
 function hash(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seededShuffle(arr,seed){const r=rng(hash(seed));const d=arr.slice();for(let i=d.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
@@ -101,7 +110,7 @@ const pin={
   async set(p){ const salt=crypto.getRandomValues(new Uint8Array(16)); const iter=150000; store.set("pin",{salt:b64u(salt),iter,hash:await pinDigest(p,salt,iter)}); store.del("pinfail"); },
   async check(p){ const r=store.get("pin",null); if(!r) return false; return (await pinDigest(p,unb64u(r.salt),r.iter))===r.hash; },
   fails(){ return store.get("pinfail",{n:0,until:0}); },
-  fail(){ const f=pin.fails(); f.n++; if(f.n>=5){ f.until=Date.now()+30000; f.n=0; } store.set("pinfail",f); return f; },
+  fail(){ const f=pin.fails(); f.n++; if(f.n>=5){ const esperas=[30,60,300,900,1800,3600]; f.lv=Math.min((f.lv||0),esperas.length-1); f.until=Date.now()+esperas[f.lv]*1000; f.lv++; f.n=0; } store.set("pinfail",f); return f; }, // AUD-004: espera cresce
   ok(){ store.del("pinfail"); }
 };
 
@@ -155,5 +164,5 @@ const tela={
 };
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) tela.soltar(); });
 
-window.Nos2={tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
+window.Nos2={limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
 })();

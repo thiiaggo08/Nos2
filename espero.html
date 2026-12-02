@@ -2,6 +2,7 @@
 <html lang="pt-BR" data-page="espero">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
@@ -133,7 +134,7 @@ function parseCode(c){
   c=String(c||"").trim().toUpperCase().replace(/\s+/g,"");
   const m=c.match(/^([RS])(\d{1,2})(?:N([1-4]))?(P)?-([0-9A-Z]+)-(\d{4})$/); if(!m) return null;
   const mode=m[1], dur=+m[2], max=m[3]?+m[3]:5, v2=!!m[4], seed=m[6]; let start; // sem "N": código anterior a esta regra, até o nível 5
-  if(mode==="R"){ if(dur!==24&&dur!==48) return null; start=parseInt(m[4],36)*60000; }
+  if(mode==="R"){ if(dur!==24&&dur!==48) return null; }
   else { if(dur<3||dur>7) return null; start=dayStart(parseInt(m[5],36)); }
   if(mode==="R") start=parseInt(m[5],36)*60000;
   if(!isFinite(start)) return null;
@@ -243,8 +244,7 @@ function windowFor(p,d,card,vetoed){
   return [ws,ws+len*3600000];
 }
 function windowsOf(p,veto){ const P=S.partida; if(P.slots) return P.slots.map((_,i)=>slotWindow(p,i)); const v=vetoArr(veto)[0]; return handOf(p,veto).map((c,d)=>windowFor(p,d,c,d===v)); }
-function refreshMine(){ const P=S.partida; if(P) P.mine=null; return; // janelas viraram sugestão: sem avisos de horário
-  if(!P||P.mode!=="S"){ if(P) P.mine=null; return; } const h=handOf(me(),P.my.veto), w=windowsOf(me(),P.my.veto); P.mine=h.map((c,d)=>({ws:w[d][0],we:w[d][1]})); }
+function refreshMine(){ const P=S.partida; if(P) P.mine=null; } // janelas viraram sugestão: sem avisos de horário
 
 const endT=()=>{ const P=S.partida; if(!P) return 0; return P.mode==="R"?P.start+P.dur*3600000:new Date(new Date(P.start).setDate(new Date(P.start).getDate()+P.dur)).getTime(); };
 const ended=()=>S.partida&&(Date.now()>=endT()||(S.partida.reveal&&S.partida.reveal.forced));
@@ -476,6 +476,16 @@ async function finish(){
   try{ P.placarCode=await encrypt({v:1,e,used:S.used,proxima:r.proxima||""},cfg().pass,"EVP-"); }catch(err){ P.placarCode=""; }
   save(); renderAll();
 }
+/* AUD-001: placar vindo do outro celular é validado antes de entrar no histórico */
+const L_=Nos2.limpa;
+const cartasOk=v=>L_.lista(v,300).filter(i=>Number.isInteger(i)&&i>=0&&i<CARDS.length);
+const RES_OK=["ok","pego","no",""];
+function limparPlacar(e){ if(!e||typeof e!=="object"||typeof e.code!=="string"||!parseCode(e.code)) return null;
+  const n=v=>Number.isInteger(v)&&Math.abs(v)<1000?v:0, rs=v=>L_.lista(v,30).map(x=>RES_OK.includes(x)?x:"");
+  return {code:parseCode(e.code).code,mode:e.mode==="S"?"S":"R",date:isNaN(Date.parse(e.date))?new Date().toISOString():new Date(e.date).toISOString(),
+    nameA:L_.nome(e.nameA)||"Jogador A",nameB:L_.nome(e.nameB)||"Jogador B",a:n(e.a),b:n(e.b),lines:L_.int(e.lines,0,8,0),full:!!e.full,
+    cardsA:cartasOk(e.cardsA),cardsB:cartasOk(e.cardsB),resA:rs(e.resA),resB:rs(e.resB),fav:cartasOk(e.fav),
+    bingo:L_.lista(e.bingo,8).filter(i=>Number.isInteger(i)&&i>=0&&i<BINGO.length),marks:L_.lista(e.marks,9).map(Boolean)}; }
 function upsertHistory(e){ const i=S.history.findIndex(x=>x.code===e.code); if(i>=0) S.history[i]=e; else S.history.unshift(e); }
 function placarBox(code){ const e=S.history.find(x=>x.code===S.partida.code);
   return `<div class="box"><h3 style="margin-top:0">Código do placar</h3><p class="hint" style="margin-top:0">Copie e cole no outro celular, na aba Ranking. Assim os dois veem o mesmo ranking.</p><textarea readonly id="plc">${esc(code)}</textarea>
@@ -496,7 +506,8 @@ function rRanking(){
   <div class="box"><label for="imp">Colar o código do placar do outro celular</label><textarea id="imp" placeholder="EVP-…"></textarea><button id="impBtn" class="pri full">Importar placar</button><div class="msg" id="rmsg"></div></div>
   ${rows.length?`<div class="row"><button id="cpr">Copiar texto do ranking</button><button id="clr">Apagar histórico</button></div>`:""}`;
   $("impBtn").onclick=async()=>{ try{ const o=await decrypt($("imp").value,cfg().pass,"EVP-"); if(!o||!o.e) throw "formato";
-      upsertHistory(o.e); if(o.used) S.used={cards:o.used.cards||[],bingo:o.used.bingo||[]}; S.favs=[...new Set([...S.favs,...(o.e.fav||[])])]; if(o.proxima) S.proxima=o.proxima;
+      const e=limparPlacar(o.e); if(!e) throw "formato";
+      upsertHistory(e); if(o.used&&typeof o.used==="object") S.used={cards:cartasOk(o.used.cards),bingo:L_.lista(o.used.bingo,200).filter(i=>Number.isInteger(i)&&i>=0&&i<BINGO.length)}; S.favs=[...new Set([...S.favs,...e.fav])]; if(/^\d{4}-\d{2}-\d{2}$/.test(o.proxima||"")) S.proxima=o.proxima;
       if(S.partida&&S.partida.code===o.e.code){ S.partida.done=true; S.partida.placarCode=$("imp").value.trim(); }
       save(); rRanking(); $("rmsg").textContent="Placar importado. Os dois celulares agora mostram o mesmo ranking."; }
     catch(e){ $("rmsg").textContent=e==="senha"?"Senha do casal diferente.":"Código inválido."; } };
@@ -551,6 +562,7 @@ function rNav(){$("nav").innerHTML=TABS.map(([k,l,p])=>`<button data-t="${k}" cl
 function renderTab(){ ({partida:rPartida,cartas:rCartas,revelar:rRevelar,ranking:rRanking,regras:rRegras})[S.tab](); }
 function renderAll(){rNav();document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id==="t-"+S.tab));renderTab();clock()}
 $("lockBtn").onclick=()=>lock.lock();
+try{ S.history=(S.history||[]).map(limparPlacar).filter(Boolean); S.favs=cartasOk(S.favs); }catch(err){}
 if(S.tab==="cartas")S.tab="partida";
 if(S.partida){ refreshMine(); save(); }
 renderAll();
