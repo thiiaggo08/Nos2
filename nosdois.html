@@ -39,7 +39,7 @@
   .two{display:flex;gap:8px}.two .btn{flex:1}
   .tabs{position:fixed;left:0;right:0;bottom:0;background:#0f0c0df0;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
   .tabs button{flex:1;background:none;border:0;color:var(--mute);padding:11px 2px 13px;font-size:11px;letter-spacing:.3px;min-height:52px;text-transform:uppercase;font-family:inherit}
-  .tabs button b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
+  .tabs button svg{display:block;width:22px;height:22px;margin:0 auto 4px} /* DSG-04: ícones desenhados */
   .tabs button.on{color:var(--gold)}
   .screen{display:none}.screen.on{display:block}
   .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:12px 0 4px}
@@ -273,11 +273,11 @@
 </div>
 
 <nav class="tabs">
-  <button data-t="inicio" class="on" onclick="go('inicio')"><b>◐</b>Início</button>
-  <button data-t="responder" onclick="go('responder')"><b>✎</b>Responder</button>
-  <button data-t="trocar" onclick="go('trocar')"><b>⇄</b>Trocar</button>
-  <button data-t="matches" onclick="go('matches')"><b>◉</b>Encontro</button>
-  <button data-t="jogar" onclick="go('jogar')"><b>♢</b>Jogar</button>
+  <button data-t="inicio" class="on" onclick="go('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+  <button data-t="responder" onclick="go('responder')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Responder</button>
+  <button data-t="trocar" onclick="go('trocar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Trocar</button>
+  <button data-t="matches" onclick="go('matches')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Encontro</button>
+  <button data-t="jogar" onclick="go('jogar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Jogar</button>
 </nav>
 <div class="toast" id="toast"></div>
 <div id="srLive" class="sr" aria-live="polite"></div>
