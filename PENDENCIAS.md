@@ -138,4 +138,4 @@ Regra: um item só muda para ✔ depois de conferido no iPhone, pelo ícone da T
 - Teste automatizado (Chromium, perfis fictícios): aviso aparece, nova versão espera o toque, recarrega sem perder dados; lembrete de backup some após exportar e volta após 31 dias. Teste no iPhone: pendente do usuário.
 
 ## 14. Design (revisão 02/12/2026) — DSG-01/02/03 aplicados na versão 32
-Detalhes em DESIGN-REVISAO-2026-12-02.md. DSG-06 (Trancar igual em todas as telas, com cadeado) aplicado na versão 33. DSG-04 (ícones desenhados na barra do Nós Dois) aplicado na versão 34. Pendente de decisão: DSG-05 (ícone e cor por módulo no Início).
+Detalhes em DESIGN-REVISAO-2026-12-02.md. DSG-06 (Trancar igual em todas as telas, com cadeado) aplicado na versão 33. DSG-04 (ícones desenhados na barra do Nós Dois) aplicado na versão 34. DSG-05 (ícone e faixa na cor de cada módulo no Início) aplicado na versão 35. Revisão de design concluída.

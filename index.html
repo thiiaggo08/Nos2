@@ -53,7 +53,10 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
 /* home */
 .top{display:flex;justify-content:space-between;align-items:center}
 .menu{display:grid;gap:10px;margin-top:16px}
-.menu a{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#221b20,#17141a);border:1px solid #3a2f36;border-radius:16px;padding:18px 16px;min-height:72px}
+.menu a{display:flex;gap:14px;align-items:center;border-left:4px solid var(--faixa,#3a2f36)!important;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#221b20,#17141a);border:1px solid #3a2f36;border-radius:16px;padding:18px 16px;min-height:72px}
+/* DSG-05: ícone e faixa na cor de cada módulo */
+.menu .ico{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--cor);background:color-mix(in srgb,var(--faixa) 18%,transparent)}
+.menu .ico svg{width:24px;height:24px}
 .menu a b{display:block;font-family:Georgia,serif;font-weight:400;font-size:22px}
 .menu a span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .small{display:flex;gap:8px;margin-top:18px}.small>*{flex:1}
@@ -83,11 +86,11 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
   <div class="top"><h1>Nós 2</h1><button id="btnLock" class="tranca"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
   <div id="avisos"></div>
   <nav class="menu">
-    <a href="espero.html"><b>Espero Você</b><span>missões secretas</span></a>
-    <a href="nosdois.html"><b>Nós Dois</b><span>desejos em comum e plano da noite</span></a>
-    <a href="nosdois.html#jogar"><b>Jogar agora</b><span>atalho para os jogos do Nós Dois</span></a>
-    <a href="conversa.html"><b>Conversa</b><span>para conversar com calma</span></a>
-    <a href="rituais.html"><b>Rituais</b><span>momentos guiados do casal</span></a>
+    <a href="espero.html" style="--faixa:#a31d40;--cor:#e8909f"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Espero Você</b><span>missões secretas</span></div></a>
+    <a href="nosdois.html" style="--faixa:#b8955a;--cor:#c9a26a"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><b>Nós Dois</b><span>desejos em comum e plano da noite</span></div></a>
+    <a href="nosdois.html#jogar" style="--faixa:#b8955a;--cor:#c9a26a"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></i><div><b>Jogar agora</b><span>atalho para os jogos do Nós Dois</span></div></a>
+    <a href="conversa.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg></i><div><b>Conversa</b><span>para conversar com calma</span></div></a>
+    <a href="rituais.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 2.5 3.8 1.6 5.2a1.9 1.9 0 0 1-3.2 0C9.5 6.8 10 5.2 12 3z"/><rect x="9" y="11" width="6" height="10" rx="1"/></svg></i><div><b>Rituais</b><span>momentos guiados do casal</span></div></a>
   </nav>
   <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
 </section>
