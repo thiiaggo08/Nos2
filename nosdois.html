@@ -41,6 +41,16 @@
   .tabs button{flex:1;background:none;border:0;color:var(--mute);padding:11px 2px 13px;font-size:11px;letter-spacing:.3px;min-height:52px;text-transform:uppercase;font-family:inherit}
   .tabs button svg{display:block;width:22px;height:22px;margin:0 auto 4px} /* DSG-04: ícones desenhados */
   .tabs button.on{color:var(--gold)}
+  /* Noite guiada e lista curta de jogos */
+  .noite{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:16px;margin-top:14px}
+  .noite .chip small{font-size:11px;color:var(--mute)}
+  .jlista{display:grid;gap:8px}
+  .jlista button{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px;color:var(--txt);font-family:inherit;cursor:pointer;width:100%}
+  .jlista i{flex:none;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);background:#2a2015}
+  .jlista svg{width:22px;height:22px}
+  .jlista span{display:block;font-family:Georgia,serif;font-size:17px}
+  .jlista em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:1px}
+  .nvl{background:#141012;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
   .screen{display:none}.screen.on{display:block}
   .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;margin:12px 0 4px}
   .seg button{flex:1;background:none;border:0;color:var(--mute);padding:10px 4px;min-height:44px;border-radius:8px;font-size:13px;font-family:inherit}
@@ -184,7 +194,7 @@
   </div></details>
   <details class="g"><summary>5 · No encontro e depois</summary><div>
     <p>A aba <b class="w">Encontro</b> mostra o Plano da noite: aquecimento, o que os dois querem, o que vale conversar antes e os recados.</p>
-    <p>Em <b class="w">Jogar</b>, num celular só: Dado da Noite, Verdade ou Desafio, Preliminares, Massagem guiada e a Roleta dos matches. Qualquer um pode passar, pausar ou encerrar.</p>
+    <p>Em <b class="w">Jogar</b>, num celular só: a <b class="w">Noite guiada</b>, que conduz em etapas, ou um jogo só (Cartas, Preliminares, Cartas quentes, Dado, Posições, Roleta dos matches e Massagem). Qualquer um pode passar, pausar ou encerrar.</p>
     <p>Depois, em <b class="w">Encontro › Depois</b>, cada um avalia em segredo. Troquem os códigos de novo: só vira favorita o que os dois marcarem “Repetiria”.</p>
     <p><b class="w">Match mostra desejo em comum. O consentimento continua sendo combinado na hora.</b></p>
   </div></details>
@@ -198,7 +208,7 @@
     <button onclick="go('responder')"><small>01 · Sozinho</small><span>Responder</span><em>Interseção, Quem do Casal e Mapa do Corpo</em></button>
     <button onclick="go('trocar')"><small>02 · Trocar</small><span>Trocar códigos</span><em>Um código só com tudo que você respondeu</em></button>
     <button onclick="go('matches')"><small>03 · Antes do encontro</small><span>Plano da noite</span><em>O que pode rolar, sugestões e limites de cada um</em></button>
-    <button onclick="go('jogar')"><small>04 · Juntos</small><span>Jogar</span><em>Dado da Noite, Verdade ou Desafio, Preliminares</em></button>
+    <button onclick="go('jogar')"><small>04 · Juntos</small><span>Jogar</span><em>Noite guiada, Preliminares, Dado, Massagem</em></button>
   </div>
 </section>
 
@@ -244,28 +254,20 @@
   <div id="jogoMenu">
     <div class="eyebrow">Juntos · um celular só</div>
     <h1>Jogar</h1>
-    <p>Esses jogos são para quando vocês estiverem juntos, num celular só. Qualquer um pode passar, pausar ou encerrar a qualquer momento.</p>
-    <h2>Quanto tempo vocês têm?</h2>
-    <div class="rotgrid">
-      <button onclick="rotIniciar('rap')"><span>Rapidinho</span><em>cerca de 10 min</em></button>
-      <button onclick="rotIniciar('nos')"><span>Nós 2</span><em>Cerca de 25 min</em></button>
-      <button onclick="rotIniciar('tempo')"><span>Temos tempo</span><em>sem hora para acabar</em></button>
-      <button onclick="rotIniciar('sorte')"><span>Sorte de hoje</span><em>o app escolhe por vocês</em></button>
+    <p>Num celular só. Qualquer um pode pular, pausar ou encerrar a qualquer momento.</p>
+    <div class="noite">
+      <h2 style="margin-top:0">Começar a noite</h2>
+      <p style="margin-top:0">O app conduz em etapas: entrada, esquentar, preliminares, posições e depois.</p>
+      <div class="muted">Quanto tempo</div>
+      <div class="row" id="noiteT"><button class="chip" data-v="curta">Curta<br><small>~15 min</small></button><button class="chip on" data-v="media">Média<br><small>~30 min</small></button><button class="chip" data-v="longa">Sem pressa</button></div>
+      <div class="muted" style="margin-top:12px">Até onde hoje (combinem juntos)</div>
+      <div class="row" id="noiteN"><button class="chip on" data-v="1">Leve</button><button class="chip" data-v="2">Quente</button><button class="chip" data-v="3">Ousada</button></div>
+      <button class="btn primary" onclick="noiteIniciar()">Começar a noite</button>
+      <button class="btn ghost" onclick="noiteIniciar(true)">Escolham por nós</button>
+      <p class="muted" style="font-size:13px;margin-bottom:0">“Escolham por nós” sorteia só o tempo. O nível é sempre o que vocês escolherem.</p>
     </div>
-    <div class="menu">
-      <div class="jgrp">Quebrar o gelo</div>
-      <button class="thumb" data-thumb="vd" onclick="abrirJogo('vd')"><div><small>Jogo 2</small><span>Verdade ou Desafio</span><em>Três níveis. Subir de nível exige os dois; passar não tem castigo.</em></div></button>
-      <button class="thumb" data-thumb="cartas" onclick="abrirJogo('cartas')"><div><small>Baralhos</small><span>Cartas</span><em>Me Conta Mais e Cartas íntimas (+18).</em></div></button>
-      <div class="jgrp">Esquentar</div>
-      <button class="thumb" data-thumb="prel" onclick="abrirJogo('prel')"><div><small>Jogo 3</small><span>Preliminares</span><em>48 cartas em 3 níveis, com voz e tempo. Um conduz, o outro só recebe.</em></div></button>
-      <button class="thumb" data-thumb="cartas" onclick="abrirJogo('quentes')"><div><small>Baralho</small><span>Cartas quentes</span><em>45 ações em 3 níveis: Leve, Quente e Ousado.</em></div></button>
-      <button class="thumb" data-thumb="dado" onclick="abrirJogo('dado')"><div><small>Jogo 1</small><span>Dado da Noite</span><em>Dois toques às cegas sorteiam posição, jeito e lugar. 3 min por rodada, 2 passes.</em></div></button>
-      <button class="thumb" data-thumb="pos" onclick="abrirJogo('pos')"><div><small>Guia</small><span>Posições</span><em>491 posições. Escolha o nível e gire a roleta.</em></div></button>
-      <div class="jgrp">Fantasias</div>
-      <button class="thumb" data-thumb="roleta" onclick="abrirJogo('roleta')"><div><small>Extra</small><span>Roleta dos matches</span><em>Sorteia uma fantasia da Interseção de vocês.</em></div></button>
-      <div class="jgrp">Relaxar</div>
-      <button class="thumb" data-thumb="mass" onclick="abrirJogo('mass')"><div><small>Jogo 4</small><span>Massagem guiada</span><em>4 tipos: relaxante, sensual, tântrica e erótica. Como fazer e roteiro com tempo.</em></div></button>
-    </div>
+    <h2>Jogar um jogo só</h2>
+    <div class="jlista"><button onclick="abrirJogo('cartas')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></i><div><span>Cartas</span><em>Me Conta Mais e Cartas íntimas (+18)</em></div></button><button onclick="abrirJogo('prel')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><span>Preliminares</span><em>Um conduz, o outro recebe; com voz e tempo</em></div></button><button onclick="abrirJogo('quentes')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.5 5 6.2 5 9.5A5 5 0 0 1 7 12.5c0-2 1-3.6 2.3-4.9.3 1.6 1 2.7 2.2 3.2C11.2 8.2 11.4 5.6 12 3z"/></svg></i><div><span>Cartas quentes</span><em>Ações em 3 níveis: Leve, Quente e Ousado</em></div></button><button onclick="abrirJogo('dado')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></i><div><span>Dado da Noite</span><em>Sorteia posição, jeito e lugar</em></div></button><button onclick="abrirJogo('pos')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><div><span>Posições</span><em>Roleta das posições que vocês marcaram</em></div></button><button onclick="abrirJogo('roleta')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><span>Roleta dos matches</span><em>Sorteia uma fantasia em comum</em></div></button><button onclick="abrirJogo('mass')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6.5 8S4 17 4 14.5V12a1.5 1.5 0 0 1 3 0"/></svg></i><div><span>Massagem guiada</span><em>Relaxante, sensual, tântrica e erótica</em></div></button></div>
   </div>
   <div id="jogoArea" style="display:none"></div>
 </section>
@@ -1314,8 +1316,7 @@ function renderPlano(){
   h+=`<h2>Na hora</h2><div class="menu">
     <button onclick="go('jogar');abrirJogo('roleta')"><small>Indecisos?</small><span>Sortear um match</span></button>
     <button onclick="go('jogar');abrirJogo('dado')"><small>Jogo</small><span>Dado da Noite</span></button>
-    <button onclick="go('jogar');abrirJogo('vd')"><small>Jogo</small><span>Verdade ou Desafio</span></button>
-    <button onclick="go('jogar');rotIniciar('nosPlano')"><small>Roteiro</small><span>Nós 2</span><em>Cerca de 40 min, incluindo os rituais</em></button></div>
+    <button onclick="go('jogar')"><small>Em etapas</small><span>Noite guiada</span><em>Escolham o tempo e até onde ir hoje</em></button></div>
     <div class="note">O match mostra o que os dois querem. O consentimento continua sendo combinado na hora.</div>`;
   h+=`<h2>Fechamento</h2><div class="menu"><a class="ritlink" href="rituais.html?r=depois&volta=nosdois.html%23matches"><small>Ritual · 5 min</small><span>Ritual de depois</span><em>Para ficar mais um pouquinho juntos no fim.</em></a></div><p class="muted">Se vocês encerrarem antes, tudo bem.</p>`;
   return h;
@@ -1407,7 +1408,7 @@ function sairJogo(){ Nos2.tela.encerrar(); ATIVO=null; PAUSADO=null; Nos2.store.
 
 /* ---- Rapidinho, Nós 2, Temos tempo, Sorte de hoje: roteiros montados com os jogos existentes ---- */
 let ROT=null;
-const ROT_NOME={rap:"Rapidinho",nos:"Nós 2",nosPlano:"Nós 2",tempo:"Temos tempo",sorte:"Sorte de hoje"};
+const ROT_NOME={rap:"Rapidinho",nos:"Nós 2",nosPlano:"Nós 2",tempo:"Temos tempo",sorte:"Sorte de hoje",noite:"Noite guiada"};
 function rotPasso(k){ return {ritEntrada:{k:"ritual",r:"entrada",t:"Ritual de entrada"},ritDepois:{k:"ritual",r:"depois",t:"Ritual de depois"},prel6:{k:"prel",n:6,t:"Preliminares · curta"},prel10:{k:"prel",n:10,t:"Preliminares · média"},prel15:{k:"prel",n:15,t:"Preliminares · longa"},
   dado:{k:"dado",t:"Dado da Noite"},roleta:{k:"roleta",t:"Roleta dos matches"},sensual:{k:"mass",tipo:"sensual",t:"Massagem sensual"},tantrica:{k:"mass",tipo:"tantrica",t:"Massagem tântrica"}}[k]; }
 function rotMontar(tipo){
@@ -1418,6 +1419,31 @@ function rotMontar(tipo){
   if(tipo==="nos") return ["prel10","dado","roleta"].map(rotPasso);
   return [rotPasso(Nos2.deck.draw("nd.rot.mass",["sensual","tantrica"])),rotPasso("prel15")];
 }
+/* Noite guiada: tempo escolhe as etapas; o nível de hoje limita Cartas quentes e Preliminares */
+const NOITE_NOME={curta:"Curta",media:"Média",longa:"Sem pressa"};
+function noiteEsq(n){ return {k:"esq",n,t:`Esquentar · ${n} cartas`}; }
+function noiteMass(nv){ const tipo=["","relax","sensual","erotica"][nv]; return {k:"mass",tipo,t:"Massagem "+MASSAGENS[tipo].nome.toLowerCase()}; }
+function noiteMontar(t,nv){
+  if(t==="curta") return [noiteEsq(3),rotPasso("prel6"),rotPasso("dado")];
+  if(t==="media") return [rotPasso("ritEntrada"),noiteEsq(5),rotPasso("prel10"),rotPasso("dado"),rotPasso("ritDepois")];
+  return [rotPasso("ritEntrada"),noiteEsq(8),noiteMass(nv),rotPasso("prel15"),rotPasso("dado"),rotPasso("roleta"),rotPasso("ritDepois")];
+}
+document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest("#noiteT .chip,#noiteN .chip"); if(!c) return; c.parentNode.querySelectorAll(".chip").forEach(x=>{ x.classList.toggle("on",x===c); x.setAttribute("aria-pressed",x===c); }); });
+const chipVal=id=>{ const c=document.querySelector("#"+id+" .chip.on"); return c&&c.dataset.v; };
+function noiteIniciar(sortear){
+  lerInicio(); const t=sortear?Nos2.deck.draw("nd.noite.t",["curta","media","longa"]):(chipVal("noiteT")||"media"), nv=+(chipVal("noiteN")||1);
+  ROT={tipo:"noite",dur:t,nivel:nv,subir:[false,false],passos:noiteMontar(t,nv),i:0};
+  if(sortear) toast("Sorteado: "+NOITE_NOME[t]);
+  $("jogoMenu").style.display="none"; $("jogoArea").style.display=""; rotTela();
+}
+const nivelHoje=()=>ROT&&ROT.tipo==="noite"?ROT.nivel:3;
+function noiteBaixar(){ if(ROT.nivel>1){ ROT.nivel--; ROT.subir=[false,false]; toast("Nível de hoje: "+nivelTxt(ROT.nivel)); } rotTela(); }
+function noiteSubir(i){ ROT.subir[i]=!ROT.subir[i]; if(ROT.subir[0]&&ROT.subir[1]&&ROT.nivel<3){ ROT.nivel++; ROT.subir=[false,false]; toast("Os dois toparam: "+nivelTxt(ROT.nivel)); } rotTela(); }
+function noiteNivelHtml(){ const n=ROT.nivel;
+  return `<div class="nvl"><div class="stat"><span>Até onde hoje: <b class="w">${nivelTxt(n)}</b></span></div>
+  ${n<3?`<p class="muted" style="margin:8px 0 4px">Subir para ${nivelTxt(n+1)} (os dois precisam topar):</p><div class="two"><button class="btn ${ROT.subir[0]?"gold":"ghost"}" onclick="noiteSubir(0)">${esc(eu())} topa</button><button class="btn ${ROT.subir[1]?"gold":"ghost"}" onclick="noiteSubir(1)">${esc(ele())} topa</button></div>`:""}
+  ${n>1?`<button class="btn ghost" onclick="noiteBaixar()">Baixar para ${nivelTxt(n-1)}</button>`:""}</div>`; }
+function rotEsq(){ const p=ROT.passos[ROT.i]; mcmFechar(); cartasComecar("q",ROT.nivel); K.lim=p.n; cartasRender(); window.scrollTo(0,0); }
 function rotIniciar(tipo){
   lerInicio(); const real=tipo==="sorte"?Nos2.deck.draw("nd.rot.sorte",["rap","nos","tempo"]):tipo;
   ROT={tipo,passos:rotMontar(real),i:0};
@@ -1425,17 +1451,18 @@ function rotIniciar(tipo){
 }
 function rotTela(){
   const A=$("jogoArea"), sorte=ROT.tipo==="sorte", n=ROT.passos.length;
-  if(ROT.i>=n){ A.innerHTML=`<div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}</div><h1>Fim do roteiro</h1><p>Daqui pra frente é com vocês.</p><button class="btn primary" onclick="rotSair()">Voltar aos jogos</button>`; window.scrollTo(0,0); return; }
+  if(ROT.i>=n){ A.innerHTML=`<div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}</div><h1>${ROT.tipo==="noite"?"Fim da noite guiada":"Fim do roteiro"}</h1><p>Daqui pra frente é com vocês.</p><button class="btn primary" onclick="rotSair()">Voltar aos jogos</button>`; window.scrollTo(0,0); return; }
   const p=ROT.passos[ROT.i];
   if(p.k==="roleta"&&!calcMatches().length){ ROT.i++; toast("Roleta pulada: ainda não há matches"); return rotTela(); } // 4.9
   let acao;
   if(p.k==="prel") acao=`<div class="muted" style="margin-top:6px">Primeiro a conduzir:</div><div class="two"><button class="btn gold" onclick="rotPrel(0)">${esc(eu())}</button><button class="btn gold" onclick="rotPrel(1)">${esc(ele())}</button></div>`;
   else if(p.k==="mass") acao=`<div class="muted" style="margin-top:6px">Quem recebe primeiro:</div><div class="two"><button class="btn gold" onclick="rotMass(0)">${esc(eu())}</button><button class="btn gold" onclick="rotMass(1)">${esc(ele())}</button></div>`;
   else if(p.k==="ritual") acao=`<button class="btn primary" onclick="rotRitual()">Começar</button>`;
+  else if(p.k==="esq") acao=`<button class="btn primary" onclick="rotEsq()">Começar</button>`;
   else acao=`<button class="btn primary" onclick="rotJogo()">Começar</button>`;
-  A.innerHTML=`<button class="back" onclick="rotSair()">‹ Jogos</button><div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}${sorte?"":` · etapa ${ROT.i+1} de ${n}`}</div><h1>${p.t}</h1>
+  A.innerHTML=`<button class="back" onclick="rotSair()">‹ Jogos</button><div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}${ROT.tipo==="noite"?" · "+NOITE_NOME[ROT.dur]:""}${sorte?"":` · etapa ${ROT.i+1} de ${n}`}</div><h1>${p.t}</h1>
   ${sorte||n===1?"":`<div class="mbar">${ROT.passos.map((_,k)=>`<i class="${k<ROT.i?"d":k===ROT.i?"c":""}"></i>`).join("")}</div><p>${ROT.passos.map((x,k)=>k===ROT.i?`<b class="w">${x.t}</b>`:x.t).join(" → ")}</p>`}
-  <div class="game">${acao}<button class="btn ghost" onclick="ROT.i++;rotTela()">Pular esta etapa</button></div>`;
+  <div class="game">${acao}<button class="btn ghost" onclick="ROT.i++;rotTela()">Pular esta etapa</button>${ROT.tipo==="noite"?`<button class="btn ghost" onclick="rotSair()">Encerrar a noite</button>`:""}</div>${ROT.tipo==="noite"?noiteNivelHtml():""}`;
   window.scrollTo(0,0);
 }
 function rotRitual(){ const p=ROT.passos[ROT.i]; Nos2.store.set("rot",ROT); location.href=`rituais.html?r=${p.r}&volta=nosdois.html%23rot`; }
@@ -1529,7 +1556,7 @@ function prelComecar(quem){
   sino(); Nos2.tela.iniciarSessao(); prelProxima(true);
 }
 function prelCarta(){ const L=PREL[P.nivel]; return Object.assign({},L[+Nos2.deck.draw("nd.prel."+P.nivel,idx(L),i=>P.sol||!L[+i].v)]); }
-function prelNivelAuto(){ if(!P.auto) return; const alvo=Math.min(3,1+Math.floor(P.n*3/P.max)); if(alvo>P.nivel){ P.nivel=alvo; toast("Esquentando: nível "+alvo); } }
+function prelNivelAuto(){ if(!P.auto) return; const alvo=Math.min(3,nivelHoje(),1+Math.floor(P.n*3/P.max)); if(alvo>P.nivel){ P.nivel=alvo; toast("Esquentando: nível "+alvo); } }
 function prelProxima(primeira){
   calar();
   if(!primeira){ P.conduz=1-P.conduz; }
@@ -1546,7 +1573,7 @@ function prelTempo(){
   if(P.avanca) iniciarTimer(8,()=>prelProxima());
 }
 function prelTrocar(){ P.feitas.pop(); P.carta=prelCarta(); P.carta.nivel=P.nivel; P.feitas.push(P.carta); P.fase="carta"; prelRender(); prelFalar(); iniciarTimer(P.carta.s,prelTempo); }
-function prelSubir(i){ P.subir[i]=!P.subir[i]; if(P.subir[0]&&P.subir[1]&&P.nivel<3){ P.nivel++; P.subir=[false,false]; toast("Nível "+P.nivel+" na próxima carta"); } prelRender(); }
+function prelSubir(i){ P.subir[i]=!P.subir[i]; if(P.subir[0]&&P.subir[1]&&P.nivel<Math.min(3,nivelHoje())){ P.nivel++; P.subir=[false,false]; toast("Nível "+P.nivel+" na próxima carta"); } prelRender(); }
 function prelBaixar(){ P.nivel--; P.auto=false; P.subir=[false,false]; toast("Nível "+P.nivel+" · esquentar sozinho desligado"); prelRender(); }
 function prelFav(){ const c=P.carta, i=P.fav.indexOf(c); if(i>=0) P.fav.splice(i,1); else P.fav.push(c); prelRender(); }
 function prelRender(){
@@ -1571,7 +1598,7 @@ function prelRender(){
     <button class="btn primary" onclick="pararTimer();prelTempo()">Terminamos esta</button>
     ${st.voz!==false?`<button class="btn ghost" onclick="ouvirInstrucao()">Ouvir instrução</button>`:""}`;
   }
-  if(P.nivel<3) h+=`<p style="margin-top:14px">Subir para o nível ${P.nivel+1}:</p><div class="two"><button class="btn ${P.subir[0]?"gold":"ghost"}" onclick="prelSubir(0)">${P.subir[0]?"✓ ":""}${esc(eu())}</button><button class="btn ${P.subir[1]?"gold":"ghost"}" onclick="prelSubir(1)">${P.subir[1]?"✓ ":""}${esc(ele())}</button></div>`;
+  if(P.nivel<Math.min(3,nivelHoje())) h+=`<p style="margin-top:14px">Subir para o nível ${P.nivel+1}:</p><div class="two"><button class="btn ${P.subir[0]?"gold":"ghost"}" onclick="prelSubir(0)">${P.subir[0]?"✓ ":""}${esc(eu())}</button><button class="btn ${P.subir[1]?"gold":"ghost"}" onclick="prelSubir(1)">${P.subir[1]?"✓ ":""}${esc(ele())}</button></div>`;
   if(P.nivel>1) h+=`<button class="btn ghost" onclick="prelBaixar()">Baixar nível</button>`;
   h+=`${Nos2.tela.html()}<button class="btn ghost" onclick="calar();prelFim()">Encerrar</button></div>`;
   $("jogoArea").innerHTML=h;
@@ -1952,6 +1979,7 @@ function cartasTirar(){
 function cartasRender(){
   if(K.deck==="conv") return mcmRender();
   const int=K.deck==="int", volta=int?"cartasInit()":"quentesInit()";
+  if(ROT&&K.lim&&(K.fim||K.i>K.lim)){ $("jogoArea").innerHTML=`${voltar}<h1 style="margin-top:12px">Esquentou?</h1><p>${K.lim} cartas feitas. Sigam quando os dois quiserem.</p>${proxEtapa()}`; return; }
   if(K.fim){ $("jogoArea").innerHTML=`${voltar}<h1 style="margin-top:12px">Acabaram as cartas</h1><p>Vocês passaram por todas. Na próxima vez, o baralho recomeça embaralhado.</p><button class="btn primary" onclick="${volta}">Jogar de novo</button>`; return; }
   const c=K.c, quem=K.vez===0?eu():ele(), outro=K.vez===0?ele():eu();
   const txt = int ? c.t : c.t.replace(/seu par/g, esc(outro));
@@ -1962,7 +1990,7 @@ function cartasRender(){
     ${!int?`<div style="position:absolute;right:14px;bottom:12px">${dots(c.l)}</div>`:""}</div>
    <div class="two"><button class="btn gold" onclick="cartasProx()">${int?"Respondi":"Feito"}</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
    <p class="muted" style="text-align:center">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
-   <button class="btn ghost" onclick="${volta}">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button></div>`;
+   ${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="${volta}">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>`;
 }
 /* ---- Me Conta Mais: partida cooperativa (pontos juntos, vez, pular, tempo) ---- */
 /* Baralho do Me Conta Mais: as 40 cartas aprovadas (js/mcm-data.js), no formato {id, cat, titulo, texto, ordem}. */

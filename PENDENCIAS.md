@@ -158,3 +158,7 @@ Detalhes em COMPORTAMENTO-REVISAO-2026-12-02.md. O usuário decidiu deixar em st
 - Código da partida: botão **Enviar código** (tela de compartilhar) e, para quem entra, **Colar e entrar** (acha o código dentro da mensagem copiada). Digitar continua possível.
 - Código do placar: **Enviar código do placar** e, na aba Ranking, **Colar e importar**. Colar à mão continua possível.
 - Teste automatizado (Chromium, perfis fictícios, compartilhar simulado): os dois celulares entraram na mesma partida (mesma conferência); placar importado a partir de mensagem com texto em volta; mensagem sem código mostra aviso. No iPhone: pendente.
+
+## 18. Noite guiada e lista curta de jogos — aplicado na versão 38 (03/12/2026)
+Detalhes em JOGAR-PROPOSTA-2026-12-03.md. Os quatro roteiros por tempo deram lugar a "Começar a noite" (tempo e nível). Os jogos avulsos estão em lista curta, sem Verdade ou Desafio, e o cartão "Jogar agora" saiu do Início.
+Teste automatizado (Chromium, perfis fictícios): noite Curta completa (Esquentar com 3 cartas, Preliminares sem subir além do nível de hoje, Dado e fim); subir exige os dois, baixar exige um; pausa e retomada no meio das Preliminares mantêm a etapa e o nível; os 7 jogos da lista abrem. No iPhone: pendente.

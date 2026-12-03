@@ -41,4 +41,9 @@ Sai o cartão "Jogar agora". Ficam Espero Você, Nós Dois, Conversa e Rituais.
 ## O que não muda
 Conteúdo das cartas, troca de códigos, privacidade (só aparecem coincidências), dados salvos e as regras de consentimento.
 
-Situação: **proposta, aguardando a lista de jogos pouco usados e o "pode atualizar".**
+Situação: **aplicado na versão 38** ("pode atualizar", 03/12/2026). Ajustes na implementação:
+- **Verdade ou Desafio** saiu da lista de jogos e do Plano da noite, a pedido do usuário. A etapa Esquentar usa **Cartas quentes**, no nível de hoje.
+- A etapa Posições usa o **Dado da Noite**, que só sorteia posições que os dois marcaram. Na Sem pressa, entra também a **Roleta dos matches**, pulada sozinha se ainda não houver matches.
+- Na Sem pressa, a massagem segue o nível: Leve = relaxante, Quente = sensual, Ousada = erótica.
+- O nível de hoje limita as Cartas quentes e as Preliminares (não sobem além dele). Baixar: qualquer um. Subir: os dois tocam em "topa".
+- No Plano da noite, o atalho "Roteiro Nós 2" virou "Noite guiada".

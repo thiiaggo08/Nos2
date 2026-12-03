@@ -138,7 +138,7 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
-const VERSAO="37"; // mesma numeração do service worker (sw.js)
+const VERSAO="38"; // mesma numeração do service worker (sw.js)
 /* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
 function avisoAtualizar(reg){
   if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
