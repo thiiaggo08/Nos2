@@ -138,7 +138,7 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
-const VERSAO="36"; // mesma numeração do service worker (sw.js)
+const VERSAO="37"; // mesma numeração do service worker (sw.js)
 /* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
 function avisoAtualizar(reg){
   if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
@@ -184,5 +184,9 @@ document.addEventListener("visibilitychange",()=>{ if(document.hidden) tela.solt
 
 /* PWA-02: pede ao sistema para não apagar os dados (sem presumir que aceite) */
 async function pedirPersistencia(){ try{ if(!navigator.storage||!navigator.storage.persist) return "indisponivel"; if(await navigator.storage.persisted()) return "sim"; return (await navigator.storage.persist())?"sim":"nao"; }catch(e){ return "indisponivel"; } }
-window.Nos2={VERSAO,pedirPersistencia,limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
+/* Códigos: compartilhar e ler o que foi copiado (iPhone pede "Colar" na primeira vez) */
+const podeEnviar=()=>!!navigator.share;
+async function compartilhar(texto){ try{ await navigator.share({text:texto}); return "ok"; }catch(e){ return e&&e.name==="AbortError"?"cancelou":"erro"; } }
+async function lerCopiado(){ try{ return (navigator.clipboard&&navigator.clipboard.readText)?String(await navigator.clipboard.readText()||""):""; }catch(e){ return ""; } }
+window.Nos2={VERSAO,podeEnviar,compartilhar,lerCopiado,pedirPersistencia,limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
 })();

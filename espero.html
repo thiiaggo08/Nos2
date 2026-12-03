@@ -292,7 +292,7 @@ function rPartida(){
     const lab=(P.mode==="R"?`Partida rápida · ${P.dur} horas`:`Semana · ${P.dur} dias`)+` · até o nível ${P.max||5}: ${NIVEL_NOMES[P.max||5]}`;
     el.innerHTML=`<h2>Partida</h2><div class="box"><div class="tag">${lab}</div>
       <label>Código da partida</label><div class="code">${esc(P.code)}</div>
-      <div class="row"><button id="cpCode">Copiar código</button></div>
+      <div class="row">${Nos2.podeEnviar()?`<button id="shCode" class="pri">Enviar código</button>`:""}<button id="cpCode">Copiar código</button></div>
       <p class="hint">Início: <b>${dtl(P.start)}</b> · Fim: <b>${dtl(endT())}</b></p>
       <p style="margin:12px 0 0">Conferência: <span class="conf">${esc(P.conf)}</span></p>
       <p class="hint">Os dois celulares devem mostrar a mesma conferência. Se for diferente, confiram a senha do casal, troquem de novo os códigos do Nós Dois ou importem o último código do placar (aba Ranking) e entrem de novo na partida.</p>
@@ -301,6 +301,7 @@ function rPartida(){
       <div class="box"><p style="margin:0">Neste celular: <b>${esc(name(me()))}</b> (Jogador ${me()}). Par: <b>${esc(name(settings.other()))}</b>.</p></div>
       <button id="cancel" class="full">${P.done?"Fechar esta partida":"Cancelar partida"}</button>
       <p class="hint">${P.done?"Libera para criar uma nova partida.":"Cancelem nos dois celulares. As cartas sorteadas voltam para o baralho."}</p>`;
+    if($("shCode")) $("shCode").onclick=async()=>{ if(await Nos2.compartilhar(P.code)==="erro") $("cpCode").click(); };
     $("cpCode").onclick=async()=>{ $("pmsg").textContent=(await copyText(P.code))?"Código copiado.":"Não foi possível copiar."; };
     $("cancel").onclick=e=>confirm2(e.target,()=>{ if(!P.done){ S.used.cards=S.used.cards.filter(i=>!P.added.includes(i)); S.used.bingo=S.used.bingo.filter(i=>!(P.addedBingo||[]).includes(i)); } S.partida=null; shown={}; timers={}; save(); renderAll(); });
     return;
@@ -318,7 +319,7 @@ function rPartida(){
   <div class="row" style="flex-direction:column">${[1,2,3,4,5].map(n=>`<button data-max="${n}" class="${f.max===n?"sel":""}" style="justify-content:flex-start"><span class="lv" style="background:var(--l${n});margin-right:8px">${n}</span>${NIVEL_NOMES[n]}</button>`).join("")}</div>
   <p class="hint">As missões são sorteadas até o nível escolhido, inclusive no veto.</p>
   <button id="create" class="pri full" ${f.max?"":"disabled"}>Criar partida</button></div>
-  <div class="box"><label for="jc">Ou entre com o código que seu par criou</label><input id="jc" autocapitalize="characters" autocomplete="off" placeholder="ex.: R24-K3P9QX-4827"><button id="join" class="full">Entrar na partida</button><div class="msg" id="pmsg"></div></div>`;
+  <div class="box"><label for="jc">Ou entre com o código que seu par criou</label><button id="colJoin" class="pri full">Colar e entrar</button><p class="hint">Copie a mensagem com o código e toque acima. Ou digite:</p><input id="jc" autocapitalize="characters" autocomplete="off" placeholder="ex.: R24-K3P9QX-4827"><button id="join" class="full">Entrar na partida</button><div class="msg" id="pmsg"></div></div>`;
   $("mR").onclick=()=>{f.mode="R";f.dur=24;rPartida()}; $("mS").onclick=()=>{f.mode="S";f.dur=7;rPartida()};
   $("dur").onchange=e=>{f.dur=+e.target.value; rPartida();};
   document.querySelectorAll("[data-max]").forEach(b=>b.onclick=()=>{ f.max=+b.dataset.max; rPartida(); });
@@ -329,6 +330,9 @@ function rPartida(){
     if(!f.max){ $("pmsg").textContent="Escolham até que nível querem jogar."; return; }
     join(makeCode(f.mode,f.dur,st,String(1000+randInt(9000)),f.max)); };
   $("join").onclick=()=>join($("jc").value);
+$("colJoin").onclick=async()=>{ const t=await Nos2.lerCopiado(), m=t.toUpperCase().match(/[RS]\d{1,2}(?:N[1-4])?P?-[0-9A-Z]+-\d{4}/);
+  if(!m){ $("pmsg").textContent=t?"Não achei um código de partida no que foi copiado. Digite abaixo.":"Não deu para ler o que foi copiado. Digite abaixo."; $("jc").focus(); return; }
+  $("jc").value=m[0]; join(m[0]); };
 }
 function join(code){
   const pc=parseCode(code); if(!pc){ $("pmsg").textContent="Código inválido. Ele tem o formato R24-XXXXXX-1234 ou S7-XXX-1234."; return; }
@@ -491,8 +495,9 @@ function limparPlacar(e){ if(!e||typeof e!=="object"||typeof e.code!=="string") 
 function upsertHistory(e){ const i=S.history.findIndex(x=>x.code===e.code); if(i>=0) S.history[i]=e; else S.history.unshift(e); }
 function placarBox(code){ const e=S.history.find(x=>x.code===S.partida.code);
   return `<div class="box"><h3 style="margin-top:0">Código do placar</h3><p class="hint" style="margin-top:0">Copie e cole no outro celular, na aba Ranking. Assim os dois veem o mesmo ranking.</p><textarea readonly id="plc">${esc(code)}</textarea>
-  <div class="row"><button id="cpPlc" class="pri">Copiar código do placar</button>${e?`<button id="cpTxt">Copiar texto</button>`:""}</div><div class="msg" id="plcMsg"></div></div>`; }
-function bindPlacar(el,code){ if($("cpPlc")) $("cpPlc").onclick=async()=>{$("plcMsg").textContent=(await copyText(code))?"Código copiado.":"Não foi possível copiar."};
+  <div class="row">${Nos2.podeEnviar()?`<button id="shPlc" class="pri">Enviar código do placar</button>`:""}<button id="cpPlc" class="${Nos2.podeEnviar()?"":"pri"}">Copiar código do placar</button>${e?`<button id="cpTxt">Copiar texto</button>`:""}</div><div class="msg" id="plcMsg"></div></div>`; }
+function bindPlacar(el,code){ if($("shPlc")) $("shPlc").onclick=async()=>{ if(await Nos2.compartilhar(code)==="erro") $("cpPlc").click(); };
+  if($("cpPlc")) $("cpPlc").onclick=async()=>{$("plcMsg").textContent=(await copyText(code))?"Código copiado.":"Não foi possível copiar."};
   if($("cpTxt")) $("cpTxt").onclick=async()=>{const e=S.history.find(x=>x.code===S.partida.code);$("plcMsg").textContent=(await copyText(summary(e)))?"Texto copiado. Cole onde quiser.":"Não foi possível copiar."}; }
 
 /* ---------- aba Ranking ---------- */
@@ -505,8 +510,11 @@ function rRanking(){
   <div class="box"><label>Partidas</label><table><tbody>${S.history.map(h=>`<tr><td>${new Date(h.date).toLocaleDateString("pt-BR")} · ${h.mode==="S"?"Semana":"Rápida"}</td><td class="n">${esc(h.nameA)} ${h.a} x ${h.b} ${esc(h.nameB)}${h.full?" · bingo cheio":""}</td></tr>`).join("")}</tbody></table></div>`
   :`<div class="box">Nenhuma partida salva ainda. Depois da revelação, concluam o fechamento ou colem aqui o código do placar.</div>`}
   ${S.favs.length?`<div class="box"><h3 style="margin-top:0">Favoritas do casal</h3>${S.favs.map(i=>cardHTML(i,true)+"</div>").join("")}</div>`:""}
-  <div class="box"><label for="imp">Colar o código do placar do outro celular</label><textarea id="imp" placeholder="EVP-…"></textarea><button id="impBtn" class="pri full">Importar placar</button><div class="msg" id="rmsg"></div></div>
+  <div class="box"><label for="imp">Placar do outro celular</label><button id="colImp" class="pri full">Colar e importar</button><p class="hint">Copie a mensagem com o código do placar e toque acima. Ou cole à mão:</p><textarea id="imp" placeholder="EVP-…"></textarea><button id="impBtn" class="full">Importar placar</button><div class="msg" id="rmsg"></div></div>
   ${rows.length?`<div class="row"><button id="cpr">Copiar texto do ranking</button><button id="clr">Apagar histórico</button></div>`:""}`;
+  $("colImp").onclick=async()=>{ const t=await Nos2.lerCopiado(), m=t.match(/EVP-[A-Za-z0-9_-]+/);
+    if(!m){ $("rmsg").textContent=t?"Não achei um código de placar no que foi copiado. Cole abaixo.":"Não deu para ler o que foi copiado. Cole abaixo."; $("imp").focus(); return; }
+    $("imp").value=m[0]; $("impBtn").click(); };
   $("impBtn").onclick=async()=>{ try{ const o=await decrypt($("imp").value,cfg().pass,"EVP-"); if(!o||!o.e) throw "formato";
       const e=limparPlacar(o.e); if(!e) throw "formato";
       upsertHistory(e); if(o.used&&typeof o.used==="object") S.used={cards:cartasOk(o.used.cards),bingo:L_.lista(o.used.bingo,200).filter(i=>Number.isInteger(i)&&i>=0&&i<BINGO.length)}; S.favs=[...new Set([...S.favs,...e.fav])]; if(/^\d{4}-\d{2}-\d{2}$/.test(o.proxima||"")) S.proxima=o.proxima;
