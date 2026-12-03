@@ -162,3 +162,6 @@ Detalhes em COMPORTAMENTO-REVISAO-2026-12-02.md. O usuário decidiu deixar em st
 ## 18. Noite guiada e lista curta de jogos — aplicado na versão 38 (03/12/2026)
 Detalhes em JOGAR-PROPOSTA-2026-12-03.md. Os quatro roteiros por tempo deram lugar a "Começar a noite" (tempo e nível). Os jogos avulsos estão em lista curta, sem Verdade ou Desafio, e o cartão "Jogar agora" saiu do Início.
 Teste automatizado (Chromium, perfis fictícios): noite Curta completa (Esquentar com 3 cartas, Preliminares sem subir além do nível de hoje, Dado e fim); subir exige os dois, baixar exige um; pausa e retomada no meio das Preliminares mantêm a etapa e o nível; os 7 jogos da lista abrem. No iPhone: pendente.
+
+## 19. Aba Início do Nós Dois — mantida (03/12/2026)
+Proposta: tirar a aba Início, mover a data do encontro para Encontro e deixar o guia como link. Decisão do usuário: **manter como está**.
