@@ -146,3 +146,10 @@ Detalhes em COMPORTAMENTO-REVISAO-2026-12-02.md. O usuário decidiu deixar em st
 - CMP-02: lembrar a palavra de segurança ao escolher o nível 5 e nas cartas +18. Recomendado.
 - CMP-03: ranking só da última partida, opcional. Sugestão: manter como está.
 - CMP-04: trocar "Com quem" por "Homem ou mulher? Sem dizer nomes." nas perguntas de Verdade. Opcional.
+
+## 16. Troca de códigos mais fácil — aplicado na versão 36 (03/12/2026)
+- **Enviar:** botão que abre a tela de compartilhar do iPhone (WhatsApp, Mensagens, AirDrop) com o código pronto. "Copiar" continua como alternativa; a caixa com o código fica em "Ver o código".
+- **Colar e continuar:** um toque lê o que foi copiado, acha o código mesmo dentro de uma mensagem com outros textos e segue. Se não achar, abre "Colar à mão" com a caixa de texto.
+- **Código 4 opcional:** os textos agora dizem que, com o código 3, as coincidências aparecem para os dois; o 4 só traz graus e etiquetas (conferido no código e no teste).
+- Não feito: reduzir para 3 códigos (mexe na privacidade dos graus) e QR code (código grande demais).
+- Teste automatizado (Chromium, perfis fictícios, compartilhar simulado): troca completa dos 4 códigos colando a mensagem inteira; mensagem sem código abre o modo manual. No iPhone: pendente.
