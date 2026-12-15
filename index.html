@@ -68,31 +68,7 @@ textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px
 .como li{margin-bottom:6px;color:var(--mute)}
 .como b{color:var(--ink)}
 </style>
-<link rel="stylesheet" href="css/acessibilidade-comum.css">
-<style>
-body{background:#101012}
-#v-home{padding-bottom:calc(74px + env(safe-area-inset-bottom));color:#fff4e9}
-#v-home .top{border-bottom:1px solid #493c39;padding-bottom:12px}
-#v-home h1{font:24px Georgia;color:#d6ba85;margin:0}
-#v-home h1:before{content:"◯◯";letter-spacing:-8px;margin-right:20px}
-#v-home h2{font:clamp(26px,7vw,34px) Georgia;margin:12px 0}
-#v-home p{color:#e2d7d2;line-height:1.45;margin:12px 0}
-.n2tag{display:block;text-transform:uppercase;color:#dfbf84;font-size:11px;letter-spacing:1.7px;margin-top:20px}
-.n2panel{border:1px solid #493938;background:#231c20;border-radius:20px;padding:16px;margin:10px 0}
-.n2panel h3{font:23px Georgia;margin:0}
-.n2panel a,.n2dock a,.n2dock button{display:flex;align-items:center;min-height:48px;border:1px solid #755c55;border-radius:13px;padding:10px;color:inherit;text-decoration:none;font:inherit;box-sizing:border-box}
-#n2play{background:linear-gradient(140deg,#4a2637,#251b24);border-color:#c5a370;padding:19px}
-#n2play h3{font-size:29px}
-#n2play .n2tag{margin:0 0 12px}
-#n2play a{background:#d6ba85;color:#170f10;font-weight:bold;justify-content:center;margin-top:20px}
-#v-home .menu{margin-top:10px}
-#v-home .menu a{background:#231c20;border-radius:18px}
-#v-home .n2dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;background:#151215;border-top:1px solid #503f3a;padding:7px 7px calc(7px + env(safe-area-inset-bottom));z-index:5}
-#v-home .n2dock>*{background:none;justify-content:center;border:none;flex-direction:column;font:13px system-ui;gap:3px;padding:5px}
-#v-home .n2dock [aria-current]{background:#2d2427;color:#e1c38d}
-#v-home .n2dock span{font-size:18px}
-#v-home :focus{scroll-margin-bottom:110px}
-</style></head>
+</head>
 <body>
 
 <!-- PIN: tela neutra -->
@@ -109,20 +85,13 @@ body{background:#101012}
 <section class="view" id="v-home">
   <div class="top"><h1>Nós 2</h1><button id="btnLock" class="tranca"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
   <div id="avisos"></div>
-  <span class="n2tag">Nós 2</span>
-  <h2>Nosso mundo particular</h2><p>Um espaço só de vocês.</p>
-  <div class="n2panel" id="n2play"><span class="n2tag">Um momento a dois</span><h3>Jogar agora</h3><p>Escolham o ritmo de hoje.</p><a href="nosdois.html#jogar">Explorar jogos</a></div>
-  <div class="n2panel"><h3>Nosso próximo encontro</h3><p>Combinem o que faz sentido para os dois.</p><a href="nosdois.html#matches">Planejar encontro</a></div>
-  <nav class="menu" aria-label="Experiências">
+  <nav class="menu">
     <a href="espero.html" style="--faixa:#a31d40;--cor:#e8909f"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Espero Você</b><span>missões secretas</span></div></a>
     <a href="nosdois.html" style="--faixa:#b8955a;--cor:#c9a26a"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><b>Nós Dois</b><span>desejos em comum e plano da noite</span></div></a>
     <a href="conversa.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg></i><div><b>Conversa</b><span>para conversar com calma</span></div></a>
     <a href="rituais.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 2.5 3.8 1.6 5.2a1.9 1.9 0 0 1-3.2 0C9.5 6.8 10 5.2 12 3z"/><rect x="9" y="11" width="6" height="10" rx="1"/></svg></i><div><b>Rituais</b><span>momentos guiados do casal</span></div></a>
-    <a href="cartas.html" style="--faixa:#b8955a;--cor:#d6ba85"><i class="ico" aria-hidden="true">◇</i><span>Cartas · orientações de áudio</span></a>
-    <a href="massagens.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><span>Massagens · bem-estar</span></a>
   </nav>
   <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
-  <nav class="n2dock" aria-label="Principal"><button data-go="home" aria-current="page"><span aria-hidden="true">⌂</span>Início</button><a href="nosdois.html#jogar"><span aria-hidden="true">◇</span>Jogos</a><a href="nosdois.html#responder"><span aria-hidden="true">♡</span>Conexão</a><button data-go="cfg"><span aria-hidden="true">•••</span>Mais</button></nav>
 </section>
 
 <!-- CONFIGURAÇÕES -->
@@ -263,8 +232,7 @@ function afterUnlock(){
   if(!settings.ready()){ show("cfg"); $("cfgMsg").textContent="Configure o app para começar."; return; }
   let r=null; try{ r=sessionStorage.getItem("nos2.retorno"); sessionStorage.removeItem("nos2.retorno"); }catch(e){}
   if(r&&/^[a-z]+\.html(\?[\w=&%.#-]*)?(#[a-z]+)?$/i.test(r)&&!/^index\.html/.test(r)){ location.replace("./"+r); return; } // volta para onde estava
-  const h=location.hash.slice(1);
-  show(["cfg","como"].includes(h)?h:"home");
+  show("home");
 }
 let wipeArm=0;
 function forgot(){
@@ -342,24 +310,19 @@ $("bkExport").onclick=async()=>{
 $("bkCopy").onclick=async()=>{ try{ const txt=await makeBackup(); const ok=await copyText(txt); if(ok) marcarBackup(); $("bkMsg").textContent=ok?"Backup copiado. Cole num lugar seguro.":"Não foi possível copiar neste aparelho."; }catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; } };
 $("bkFile").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(f) $("bkText").value=(await f.text()).trim(); };
 let impArm=0;
-for(const id of ["bkText","bkPass","bkFile"])$(id).addEventListener("input",()=>{impArm=0;});
 $("bkImport").onclick=async()=>{
   const txt=$("bkText").value.trim(); if(!txt){ $("bkMsg").textContent="Escolha o arquivo ou cole o texto do backup."; return; }
   const pass=$("bkPass").value||settings.get().pass;
   if(!pass){ $("bkMsg").textContent="Digite a senha do casal usada no backup."; return; }
   if(Date.now()-impArm>4000){ impArm=Date.now(); $("bkMsg").textContent="Importar substitui os dados deste celular (o PIN continua o mesmo). Toque de novo em Importar para confirmar."; return; }
-  $("bkImport").disabled=true; $("bkMsg").textContent="Abrindo…";
+  $("bkMsg").textContent="Abrindo…";
   try{
     const obj=await decrypt(txt,pass,"NOS2BK-");
-    await Nos2.restoreBackup(obj);
-    $("bkText").value=$("bkPass").value="";
-    $("bkMsg").textContent="Backup restaurado."; setTimeout(()=>{ if(lock.isUnlocked()){renderCfg(); show("home");} },800);
-  }catch(e){
-    $("bkMsg").textContent=e==="journal"?"Recuperação pendente. Libere espaço sem apagar os dados do app e abra novamente.":
-      e?.name==="QuotaExceededError"?"Espaço insuficiente. Os dados anteriores foram preservados.":
-      e==="senha"?"Não foi possível abrir o backup. Confira a senha e se o arquivo está completo.":
-      e==="locked"?"Desbloqueie o aplicativo para restaurar.":"Backup inválido ou incompatível. Os dados anteriores foram preservados.";
-  }finally{ $("bkImport").disabled=false; impArm=0; }
+    if(!obj||obj.app!=="nos2"||!obj.data) throw "formato";
+    store.keys().forEach(k=>{ if(k!=="nos2.pin"&&k!=="nos2.pinfail") localStorage.removeItem(k); });
+    Object.entries(obj.data).forEach(([k,v])=>{ if(k.startsWith("nos2.")&&k!=="nos2.pin"&&k!=="nos2.pinfail") localStorage.setItem(k,v); });
+    $("bkMsg").textContent="Backup restaurado."; setTimeout(()=>{ renderCfg(); show("home"); },800);
+  }catch(e){ $("bkMsg").textContent=e==="senha"?"Senha do casal diferente da usada no backup.":"Backup inválido."; }
 };
 let wipeTs=0;
 $("wipeBtn").onclick=()=>{

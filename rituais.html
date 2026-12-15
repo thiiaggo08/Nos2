@@ -11,7 +11,7 @@
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script src="js/core.js"></script><script src="js/media-local.js"></script>
+<script src="js/core.js"></script>
 <style>
 :root{/* base comum (DSG-01); destaque do módulo: rosé */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--ink:#efe7e1;--acc:#d9a873;--rose:#b5526a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -36,7 +36,6 @@ button.btn,a.btn{display:flex;width:100%;min-height:48px;align-items:center;just
 .fim{border-left:3px solid var(--acc);background:#2a2018;border-radius:10px;padding:12px;margin-top:12px;font-size:16px}
 .obs{font-size:14px;color:var(--mute);margin-top:10px}
 </style>
-<link rel="stylesheet" href="css/acessibilidade-comum.css">
 </head>
 <body>
 <div class="wrap">
@@ -60,7 +59,7 @@ const fmt=s=>{ s=Math.max(0,Math.ceil(s)); return s<60&&S&&porId(S.id).passos[S.
 function salvar(){ if(!S) return store.del("ritual.sessao"); S.savedAt=Date.now(); store.set("ritual.sessao",S); }
 function restante(){ return endAt?Math.max(0,(endAt-Date.now())/1000):S.left; }
 function parar(){ Nos2.tela.pausar(); if(tick){ clearInterval(tick); tick=null; } if(S&&endAt){ S.left=restante(); } endAt=0; }
-function sino(){ if(!Nos2.lock.isUnlocked()||document.hidden)return; Nos2Media.tone(); try{navigator.vibrate&&navigator.vibrate(300)}catch(e){} }
+function sino(){ try{ const AC=new (window.AudioContext||window.webkitAudioContext)(), o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=660; g.gain.setValueAtTime(.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(.15,AC.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.4); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+1.5); }catch(e){} try{navigator.vibrate&&navigator.vibrate(300)}catch(e){} }
 function correr(){
   parar(); endAt=Date.now()+S.left*1000; salvar(); Nos2.tela.continuar();
   tick=setInterval(()=>{ const l=restante(), e=$("tmr"); if(e) e.textContent=fmt(l);
@@ -127,7 +126,7 @@ function render(){
     const p=r.passos[S.i];
     $("area").innerHTML=`<h1>${esc(r.nome)}</h1><div class="card"><div class="meta">Passo ${S.i+1} de ${r.passos.length} · pausado</div><div class="passo">${esc(p.t)}</div><div class="timer">${fmt(S.left)}</div></div>
     <div class="card"><h2>Querem continuar de onde pararam?</h2><button class="btn pri" id="ret">Retomar</button><button class="btn" id="enc">Encerrar por hoje</button></div>`;
-    $("ret").onclick=()=>{ S.fase="passo"; render(); if(!S.acabou) correr(); else salvar(); }; // retomada em silêncio
+    $("ret").onclick=()=>{ S.fase="passo"; render(); if(!S.acabou) correr(); }; // retomada em silêncio
     $("enc").onclick=sair; return;
   }
   const p=r.passos[S.i], ultimo=S.i===r.passos.length-1;
@@ -151,7 +150,6 @@ document.addEventListener("visibilitychange",()=>{
   else if(S.fase==="pausa") render();
 });
 window.addEventListener("pagehide",()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } });
-window.addEventListener("nos2:bloqueio",()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } });
 window.addEventListener("nos2:antesDeAtualizar",()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } });
 
 $("lockBtn").onclick=()=>{ if(S&&S.fase==="passo"){ parar(); S.fase="pausa"; salvar(); } lock.lock(); };
@@ -159,13 +157,7 @@ if(voltaSegura(qs.get("volta"))) $("voltarTopo").href=voltaSegura(qs.get("volta"
 
 /* ---------- início: sessão salva (até 12 h) ---------- */
 const salva=store.get("ritual.sessao",null), pedido=qs.get("r");
-function sessaoValida(s,pedido,agora=Date.now()){
-  if(!s||typeof s!=="object"||typeof s.id!=="string"||!Number.isFinite(s.savedAt)||s.savedAt>agora||agora-s.savedAt>=VALIDADE|| (pedido&&pedido!==s.id)) return false;
-  const r=porId(s.id);
-  if(!r||!Number.isInteger(s.i)||s.i<0||s.i>=r.passos.length||!["intro","passo","pausa"].includes(s.fase)) return false;
-  return Number.isFinite(s.left)&&s.left>=0&&s.left<=r.passos[s.i].s&&typeof s.acabou==="boolean"&&(!s.acabou||s.left===0);
-}
-if(sessaoValida(salva,pedido)){
+if(salva&&salva.savedAt&&Date.now()-salva.savedAt<VALIDADE&&porId(salva.id)&&(!pedido||pedido===salva.id)&&salva.fase!=="fim"){
   S=salva; if(S.fase==="passo") S.fase="pausa"; if(S.fase==="pausa"){ salvar(); } render();
 } else {
   store.del("ritual.sessao");
