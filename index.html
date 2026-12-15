@@ -13,7 +13,7 @@
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <script src="js/core.js"></script>
 <style>
 :root{/* base comum (DSG-01) */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--ink:#efe7e1;--acc:#c9a26a;--wine:#8e2a3e;--ok:#5f9f7a}
@@ -272,7 +272,7 @@ function forgot(){
   L.innerHTML=`<p style="max-width:300px;margin:0 auto 10px">Não há como recuperar o PIN. A única saída é apagar tudo deste celular e recomeçar.</p><button id="w1" class="warn" style="color:#ffb4b4;font-weight:600">Apagar tudo e recomeçar</button><br><button id="wc">Cancelar</button>`;
   $("wc").onclick=drawLinks;
   $("w1").onclick=()=>{ L.innerHTML=`<p style="max-width:300px;margin:0 auto 10px"><b style="color:var(--ink)">Tem certeza?</b> Respostas, partidas, conversas e configurações deste celular serão apagadas.</p><button id="w2" class="warn" style="color:#ffb4b4;font-weight:600">Sim, apagar tudo</button><br><button id="wc2">Cancelar</button>`;
-    $("wc2").onclick=drawLinks; $("w2").onclick=()=>{ store.wipe(); try{ caches&&0; }catch(e){} location.replace("./index.html"); }; };
+    $("wc2").onclick=drawLinks; $("w2").onclick=()=>apagarDados($("w2")); };
 }
 function start(){
   if(!pin.exists()){ show("pin"); setPinMode("create","Crie um PIN de 4 dígitos"); return; }
@@ -358,14 +358,25 @@ $("bkImport").onclick=async()=>{
     $("bkMsg").textContent=e==="journal"?"Recuperação pendente. Libere espaço sem apagar os dados do app e abra novamente.":
       e?.name==="QuotaExceededError"?"Espaço insuficiente. Os dados anteriores foram preservados.":
       e==="senha"?"Não foi possível abrir o backup. Confira a senha e se o arquivo está completo.":
-      e==="locked"?"Desbloqueie o aplicativo para restaurar.":"Backup inválido ou incompatível. Os dados anteriores foram preservados.";
+      e==="locked"?"Desbloqueie o aplicativo para restaurar.":
+      e?.name==="TimeoutError"?"Outra aba está usando os dados. Feche a outra aba e tente novamente.":
+      e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para restaurar com segurança.":"Backup inválido ou incompatível. Os dados anteriores foram preservados.";
   }finally{ $("bkImport").disabled=false; impArm=0; }
 };
+async function apagarDados(botao){
+  botao.disabled=true;
+  try{ await store.wipe(); location.replace("./index.html"); }
+  catch(e){
+    botao.disabled=false;
+    botao.textContent="Tentar apagar novamente";
+    alert(e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para apagar com segurança.":"A exclusão está pendente. Feche as outras abas do app e tente novamente.");
+  }
+}
 let wipeTs=0;
 $("wipeBtn").onclick=()=>{
   if(Date.now()-wipeTs>4000){ wipeTs=Date.now(); $("wipeBtn").textContent="Toque de novo para apagar tudo"; setTimeout(()=>$("wipeBtn").textContent="Apagar tudo",4000); return; }
   if(!confirm("Apagar todos os dados deste celular? Não tem volta.")) return;
-  store.wipe(); location.replace("./index.html");
+  apagarDados($("wipeBtn"));
 };
 
 start();

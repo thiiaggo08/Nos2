@@ -23,7 +23,7 @@ const apagarInterno=k=>comInterno(()=>localStorage.removeItem(k));
 const novaEpoca=()=>{ const a=new Uint32Array(2); crypto.getRandomValues(a); return Date.now().toString(36)+"-"+a[0].toString(36)+a[1].toString(36); };
 let epocaAba=lerBruto(EPOCA);
 if(!epocaAba){ epocaAba=novaEpoca(); try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,epocaAba)); }catch(e){} }
-function gravarEpoca(v){ epocaAba=v; try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,v)); }catch(e){} }
+function gravarEpoca(v){ gravarInterno(EPOCA,v); epocaAba=v; }
 function trocarEpoca(sufixo){ gravarEpoca(novaEpoca()+(sufixo||"")); base.clear(); }
 /* BUILD-024 (DR-W5-04): a época sempre muda (as abas antigas continuam invalidadas), mas uma reversão íntegra
    registra de quais épocas veio. Uma aba cuja época está nessa lista viu exatamente os mesmos dados e retoma sem aviso. */
@@ -51,7 +51,7 @@ function avisoConflito(){
   if(document.body) mostrar(); else document.addEventListener("DOMContentLoaded",mostrar);
 }
 // Sem época gravada (armazenamento limpo por fora do app), a aba retoma a sua; só uma época diferente marca a aba como obsoleta.
-function obsoleta(){ const e=lerBruto(EPOCA); if(e===null){ try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,epocaAba)); }catch(_){} return false; }
+function obsoleta(){ if(restauracaoPendente()) return true; const e=lerBruto(EPOCA); if(e===null){ try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,epocaAba)); }catch(_){} return false; }
   if(e===epocaAba) return false;
   if(origens(e).includes(idEpoca(epocaAba))){ epocaAba=e; return false; } // reversão íntegra: mesmos dados que esta aba conhecia
   return true; }
@@ -86,19 +86,38 @@ P.removeItem=function(k){
 };
 // Restauração em andamento (";r"): espera o desfecho (concluída → aviso; revertida íntegra → retoma sem aviso). Limite de 5 s.
 const emRestauracao=e=>/;r$/.test(e||"");
+const restauracaoPendente=()=>lerBruto(recoveryKey)!==null||emRestauracao(lerBruto(EPOCA));
+function comTravaDados(operacao){
+  return navigator.locks?.request
+    ? navigator.locks.request(recoveryKey,{signal:AbortSignal.timeout(15000)},operacao)
+    : Promise.reject(Error("trava-indisponivel"));
+}
 function conferirEpoca(n){ if(!obsoleta()) return; const e=lerBruto(EPOCA);
-  if(emRestauracao(e)&&n<20){ setTimeout(()=>conferirEpoca(n+1),250); return; }
+  if(restauracaoPendente()&&n<20){ setTimeout(()=>conferirEpoca(n+1),250); return; }
   if(excluida(e)) descartarConflitos(); avisoConflito(); }
-window.addEventListener("storage",e=>{ if(e.key!==EPOCA&&e.key!==null) return; conferirEpoca(0); });
+window.addEventListener("storage",e=>{ if(e.key!==EPOCA&&e.key!==recoveryKey&&e.key!==null) return; conferirEpoca(0); });
 const store = {
   get(k, def){ try{ const v=localStorage.getItem("nos2."+k); return v==null?def:JSON.parse(v); }catch(e){ return def; } },
   set(k, v){ try{ localStorage.setItem("nos2."+k, JSON.stringify(v)); return true; }catch(e){ return false; } },
   del(k){ try{ localStorage.removeItem("nos2."+k); }catch(e){} },
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("nos2.")) out.push(k); } }catch(e){} return out; },
   // D10: a cópia de recuperação sai antes de tudo e a época muda, para nenhuma carga ou aba antiga repovoar o perfil
-  wipe(){ try{ apagarInterno(recoveryKey); apagarInterno(QUARENTENA); }catch(e){} trocarEpoca(";x");
-    store.keys().forEach(k=>{ try{ apagarInterno(k); }catch(e){} }); descartarConflitos(); try{ sessionStorage.clear(); }catch(e){} try{ indexedDB.deleteDatabase("nos2-fotos"); }catch(e){}
-    try{ const leg=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k==="nd2"||k==="missao-a-dois-v1"||(k&&k.startsWith("nd_img_"))) leg.push(k); } leg.forEach(k=>apagarInterno(k)); }catch(e){} } // AUD-002 e AUD-013: fotos das posições e restos dos protótipos
+  wipe(){ return comTravaDados(async()=>{
+    trocarEpoca(";x");
+    apagarInterno(recoveryKey);
+    apagarInterno(QUARENTENA);
+    for(const k of store.keys()) apagarInterno(k);
+    const legados=Object.keys(localStorage).filter(k=>k==="nd2"||k==="missao-a-dois-v1"||k.startsWith("nd_img_"));
+    for(const k of legados) apagarInterno(k);
+    descartarConflitos();
+    sessionStorage.clear();
+    await new Promise((resolve,reject)=>{
+      const request=indexedDB.deleteDatabase("nos2-fotos");
+      request.onsuccess=()=>resolve();
+      request.onerror=()=>reject(request.error);
+      request.onblocked=()=>reject(Error("fotos-bloqueadas"));
+    });
+  }); }
 };
 // Restore only the same local records as backupData. Never journal the PIN.
 const restorable=k=>k.startsWith("nos2.")&&k.length>5&&k!=="nos2.pin"&&k!=="nos2.pinfail";
@@ -156,12 +175,6 @@ function applySnapshot(data){
    Só é aplicada se estiver íntegra; o formato antigo (objeto simples da v48) só vale se passar pela mesma validação de um backup.
    Cópia ilegível, vazia, incompleta ou adulterada é posta de lado e o estado atual fica como está. */
 function embrulhar(dados,ep){ const corpo=JSON.stringify(dados); return JSON.stringify({nos2Recuperacao:2,n:Object.keys(dados).length,h:hash(corpo),corpo,ep:typeof ep==="string"?ep:undefined,t:Date.now()}); }
-// AUD-006: idade da cópia (sem carimbo = antiga). Fora do formato 2 ou sem t, a cópia é tratada como de uma restauração já encerrada.
-// AUD-006: a própria aba registra (sessionStorage) que a sua restauração terminou em falha dupla; ao reabrir, não espera trava.
-const hDiario=raw=>{ try{ return String(JSON.parse(raw).h||""); }catch(e){ return ""; } };
-function marcarDiarioEncerrado(){ try{ const h=hDiario(lerBruto(recoveryKey)); if(h) sessionStorage.setItem("nos2c.diario",h); }catch(e){} }
-const diarioEncerradoAqui=raw=>{ try{ const h=hDiario(raw); return !!h&&sessionStorage.getItem("nos2c.diario")===h; }catch(e){ return false; } };
-function idadeDoDiario(raw){ try{ const o=JSON.parse(raw); return o&&o.nos2Recuperacao===2&&typeof o.t==="number"?Date.now()-o.t:Infinity; }catch(e){ return Infinity; } }
 function epocaDoDiario(raw){ try{ const o=JSON.parse(raw); return o&&o.nos2Recuperacao===2&&typeof o.ep==="string"?o.ep:null; }catch(e){ return null; } }
 function lerRecuperacao(raw){
   let o; try{ o=JSON.parse(raw); }catch(e){ return null; }
@@ -180,7 +193,8 @@ function recoverBackup(){
   if(!data){ try{ gravarInterno(QUARENTENA,raw); }catch(e){} apagarInterno(recoveryKey); return; }
   applySnapshot(data); // falha aqui (ex.: falta de espaço) mantém a cópia e bloqueia a abertura (applySnapshot confere byte a byte)
   const ep=epocaDoDiario(raw);
-  apagarInterno(recoveryKey); if(ep){ gravarEpoca(epocaRevertida(ep)); base.clear(); } else trocarEpoca();
+  if(ep){ gravarEpoca(epocaRevertida(ep)); base.clear(); } else trocarEpoca();
+  apagarInterno(recoveryKey);
 }
 function commitBackup(obj){
   const next=validateBackup(obj);
@@ -192,10 +206,10 @@ function commitBackup(obj){
     if(lerBruto(recoveryKey)!==raw)throw Error("journal");
     trocarEpoca(";r");
     applySnapshot(next);
-    apagarInterno(recoveryKey);
     trocarEpoca();
+    apagarInterno(recoveryKey);
   }catch(e){
-    try{recoverBackup();}catch(_){ marcarDiarioEncerrado(); throw "journal";}
+    try{recoverBackup();}catch(_){ throw "journal";}
     throw e;
   }
 }
@@ -203,7 +217,7 @@ function commitBackup(obj){
    (cópia de recuperação ou época ";r" visíveis por alguns milissegundos). Espera até 1 s antes de recusar por "journal". */
 async function aguardarOutraRestauracao(){ for(let i=0;i<20&&(lerBruto(recoveryKey)!==null||/;r$/.test(lerBruto(EPOCA)||""));i++) await new Promise(r=>setTimeout(r,50)); }
 async function restoreBackup(obj){
-  return navigator.locks?.request? navigator.locks.request(recoveryKey,async()=>{ await aguardarOutraRestauracao(); return commitBackup(obj); }):commitBackup(obj);
+  return comTravaDados(async()=>{ await aguardarOutraRestauracao(); return commitBackup(obj); });
 }
 function migrate(){
   const meta=store.get("meta",null);
@@ -215,26 +229,15 @@ function avisarRestauracaoPendente(){
   const m=()=>{ document.body.textContent="Restauração interrompida. Libere espaço sem apagar os dados do app e abra novamente."; document.documentElement.style.visibility=""; };
   if(document.body&&document.readyState!=="loading") m(); else document.addEventListener("DOMContentLoaded",m);
 }
-/* AUD-006 (DR-A6-01): uma aba aberta enquanto outra restaurava via a cópia de recuperação e a aplicava sem a trava,
-   misturando dados antigos e novos numa restauração dada como concluída. Limite de 15 s para obter a trava
-   (aba travada noutra janela): depois disso, avisa em vez de recuperar. Cópia recente (menos de 10 s): pode haver
-   restauração em curso (ou recém-concluída, ainda não propagada). A aba espera a trava e o desfecho, só recupera se a
-   cópia continuar lá (a aba que restaurava caiu) e recarrega. Cópia antiga, sem carimbo ou de falha dupla desta mesma aba:
-   recuperação imediata, como antes. */
-const diarioNaAbertura=lerBruto(recoveryKey);
-/* FINAL-CLAUDE-001 (DR-F1-01): a idade da cópia não prova que a aba que restaura caiu. Uma aba viva e travada por mais de
-   10 s (ainda com a trava) tinha a restauração revertida aqui sem trava e, ao destravar, terminava a gravação em curso,
-   misturando dados. Agora toda cópia passa pela trava: se a aba que restaurava caiu, a trava já está livre e a recuperação
-   é imediata; se ela está viva, esta aba espera (até 15 s) e depois avisa, sem gravar nada. */
-if(diarioNaAbertura!==null&&navigator.locks?.request&&!diarioEncerradoAqui(diarioNaAbertura)){
+// Uma cópia de recuperação pode pertencer a uma aba suspensa. A mesma trava
+// protege a restauração, a recuperação e a exclusão, independentemente da idade.
+if(restauracaoPendente()){
   document.documentElement.style.visibility="hidden";
-  navigator.locks.request(recoveryKey,{signal:AbortSignal.timeout(15000)},async()=>{ await aguardarOutraRestauracao(); if(lerBruto(recoveryKey)!==null) recoverBackup(); })
-    .then(()=>location.reload(),()=>avisarRestauracaoPendente());
-  throw Error("Restauração em andamento noutra aba");
-}
-try{recoverBackup();}catch(e){
-  avisarRestauracaoPendente();
-  throw Error("Restauração pendente");
+  comTravaDados(()=>{
+    if(lerBruto(recoveryKey)!==null) recoverBackup();
+    if(emRestauracao(lerBruto(EPOCA))) trocarEpoca();
+  }).then(()=>location.reload(),()=>avisarRestauracaoPendente());
+  throw Error("Recuperação pendente");
 }
 migrate();
 
@@ -354,7 +357,7 @@ const pin={
     const r=store.get("pin",null); if(!r) return false; return (await pinDigest(p,unb64u(r.salt),r.iter))===r.hash; },
   fails(){ return store.get("pinfail",{n:0,until:0}); },
   // contador gravado fora da guarda de época: nunca é descartado por conflito entre abas
-  fail(){ const f=pin.fails(); f.n++; if(f.n>=5){ const esperas=[30,60,300,900,1800,3600]; f.lv=Math.min((f.lv||0),esperas.length-1); f.until=Date.now()+esperas[f.lv]*1000; f.lv++; f.n=0; } try{ gravarInterno("nos2.pinfail",JSON.stringify(f)); }catch(e){} return f; }, // AUD-004: espera cresce
+  fail(){ const f=pin.fails(); if(obsoleta()) return f; f.n++; if(f.n>=5){ const esperas=[30,60,300,900,1800,3600]; f.lv=Math.min((f.lv||0),esperas.length-1); f.until=Date.now()+esperas[f.lv]*1000; f.lv++; f.n=0; } try{ gravarInterno("nos2.pinfail",JSON.stringify(f)); }catch(e){} return f; }, // AUD-004: espera cresce
   ok(){ if(obsoleta()) return; try{ apagarInterno("nos2.pinfail"); }catch(e){} }
 };
 
@@ -389,7 +392,7 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
-const VERSAO="59"; // mesma numeração do service worker (sw.js)
+const VERSAO="61"; // mesma numeração do service worker (sw.js)
 /* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
 function avisoAtualizar(reg){
   if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
