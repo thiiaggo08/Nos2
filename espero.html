@@ -78,6 +78,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 @media (prefers-reduced-motion:no-preference){.mbody{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
+<link rel="stylesheet" href="css/acessibilidade-comum.css">
 </head>
 <body>
 <header>
@@ -121,6 +122,12 @@ const cfg=()=>settings.get();
 const me=()=>cfg().me;
 const name=p=>settings.name(p);
 let shown={}, timers={};
+window.addEventListener("nos2:bloqueio",()=>{
+  shown={};
+  Object.values(timers).forEach(t=>{ if(t.run){ t.left=Math.max(0,t.left-(Date.now()-t.t0)/1000); t.run=false; } });
+  // Não alterar prazo da partida, pontuação ou histórico.
+  if(S.tab==="cartas") rCartas();
+});
 
 /* ---------- código da partida ---------- */
 const EPOCH=new Date(2020,0,1);
