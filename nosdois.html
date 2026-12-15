@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Nós 2">
 <meta name="theme-color" content="#0f0c0e">
 <meta name="robots" content="noindex,nofollow">
-<title>Nós 2</title><link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="js/core.js"></script><script src="js/media-local.js"></script>
@@ -702,20 +702,13 @@ function facesPosicao(so){ const C=coincidencias(), out=DADO.posicao.map((p,i)=>
 function nomeDado(t){ return t.replace("Oral em A","Oral em "+eu()).replace("Oral em B","Oral em "+ele()); }
 const idx=a=>a.map((_,i)=>i);
 function sortearDado(){
-  const so=!D||D.so!==false, C=coincidencias();
-  const opcoes=facesPosicao(so).map(p=>({p,jeitos:DADO.jeito.flatMap((j,i)=>{
-    if(j.semCostas&&p.costas||j.semOral&&p.oral||j.precisaPapel&&p.semPapel||
-      so&&!liberado(DADO_REQ.jeito[j.n],C)) return [];
-    const lugares=p.l.filter(l=>!(j.semLugar||[]).includes(l)&&(!so||liberado(DADO_REQ.lugar[l],C)));
-    return lugares.length?[{i,j,lugares}]:[];
-  })})).filter(item=>item.jeitos.length);
-  if(!opcoes.length) return null;
-  const pid=Nos2.deck.draw("nd.dado.pos2",opcoes.map(({p})=>p.id));
-  const {p,jeitos}=opcoes.find(x=>x.p.id===pid);
-  const ji=+Nos2.deck.draw("nd.dado.jeito",jeitos.map(x=>x.i));
-  const {j,lugares}=jeitos.find(x=>x.i===ji);
-  const ni=+Nos2.deck.draw("nd.dado.lugar",idx(TODOS_LUG),i=>lugares.includes(TODOS_LUG[+i]));
-  return [nomeDado(p.n)+(p.site?` <span class="muted" style="font-size:12px">(nº ${p.site})</span>`:""),j.n,TODOS_LUG[ni]];
+  const so=!D||D.so!==false, C=coincidencias(), faces=facesPosicao(so);
+  const pid=Nos2.deck.draw("nd.dado.pos2",faces.map(f=>f.id)), p=faces.find(f=>f.id===pid)||faces[0];
+  const jOk=i=>{ const x=DADO.jeito[+i]; return !(x.semCostas&&p.costas)&&!(x.semOral&&p.oral)&&!(x.precisaPapel&&p.semPapel)&&(!so||liberado(DADO_REQ.jeito[x.n],C)); };
+  const j=DADO.jeito[+Nos2.deck.draw("nd.dado.jeito",idx(DADO.jeito),jOk)];
+  let ls=p.l.filter(l=>!(j.semLugar||[]).includes(l)); const lsSo=ls.filter(l=>!so||liberado(DADO_REQ.lugar[l],C)); if(lsSo.length) ls=lsSo;
+  const l=TODOS_LUG[+Nos2.deck.draw("nd.dado.lugar",idx(TODOS_LUG),i=>ls.includes(TODOS_LUG[+i]))];
+  return [nomeDado(p.n)+(p.site?` <span class="muted" style="font-size:12px">(nº ${p.site})</span>`:""), j.n, l];
 }
 
 const VD = {
@@ -1187,25 +1180,15 @@ let mRes="plano";
 function modoRes(m){ mRes=m; setSeg("segRes",m); renderRes(); }
 /* Resultado da troca privada: st.par.f (fantasias em comum), st.par.papeis (combinações válidas de papéis),
    st.par.po, st.par.hz, st.par.m, st.par.q (concordâncias), st.par.fav. Marcar "Passo" ou mudar de papel tira a coincidência na hora. */
-function papelVale(it,combo,d=st){ const r=d.resp?.[it.id]; if(!r||r.n<1) return false; const mine=r.r==null?2:r.r; return mine===2||(meuLado()==="A"?combo[0]:combo[1])===mine; }
+function papelVale(it,combo){ const r=st.resp[it.id]; if(!r||r.n<1) return false; const mine=r.r==null?2:r.r; return mine===2||(meuLado()==="A"?combo[0]:combo[1])===mine; }
 function descrCombo(it,cs){ if(cs.length>1) return "Os dois toparam qualquer papel"; const [x,y]=cs[0]; return `${esc(Nos2.settings.name("A"))}: ${it.r[x]} · ${esc(Nos2.settings.name("B"))}: ${it.r[y]}`; }
-function calcMatches(d=st){
-  if(!d.par||!Array.isArray(d.par.f)) return [];
-  const f=new Set(d.par.f), out=[];
-  BASE.concat(d.custom||[],d.parCustom||[]).forEach(it=>{
-    if(it.hora||!f.has(it.id)) return;
-    const m=d.resp?.[it.id]; if(!m||m.n<1) return;
-    if(it.r){
-      const cs=((d.par.papeis||{})[it.id]||[]).filter(c=>papelVale(it,c,d));
-      if(!cs.length)return;
-      out.push({it,papel:descrCombo(it,cs)});
-    }else out.push({it});
-  });
-  const graus=d.par.graus;
-  for(const match of out){
-    match.ele=graus?.["f|"+match.it.id]??null;
-    match.eu=match.ele===null?null:d.resp[match.it.id].n;
-  }
+function calcMatches(){
+  if(!st.par||!st.par.f) return [];
+  const f=new Set(st.par.f), out=[];
+  todos().forEach(it=>{ if(it.hora||!f.has(it.id)) return; const m=st.resp[it.id]; if(!m||m.n<1) return;
+    if(it.r){ const cs=((st.par.papeis||{})[it.id]||[]).filter(c=>papelVale(it,c)); if(!cs.length) return; out.push({it,papel:descrCombo(it,cs)}); }
+    else out.push({it}); });
+  const g=st.par.graus; out.forEach(m=>{ m.eu=st.resp[m.it.id].n; m.ele=g?g["f|"+m.it.id]:null; if(m.ele==null) m.eu=null; });
   return out;
 }
 function renderRes(){
@@ -1536,16 +1519,8 @@ function dadoRender(){
   A.innerHTML=h;
 }
 function dadoToque(i){ D.toques[i]=true; if(D.toques[0]&&D.toques[1]) dadoRolar(); else dadoRender(); }
-function dadoRolar(){
-  D.res=sortearDado();
-  if(!D.res){ pararTimer();D.toques=[false,false];dadoRender();toast("Nenhuma combinação disponível com as escolhas atuais.");return; }
-  D.rodada++; dadoRender(); iniciarTimer(180,()=>toast("Tempo! Próxima rodada quando quiserem"));
-}
-function dadoPassar(){
-  D.res=sortearDado();
-  if(!D.res){ pararTimer();D.toques=[false,false];dadoRender();toast("Nenhuma combinação disponível com as escolhas atuais.");return; }
-  dadoRender(); iniciarTimer(180,()=>toast("Tempo!"));
-}
+function dadoRolar(){ D.res=sortearDado(); D.rodada++; dadoRender(); iniciarTimer(180,()=>toast("Tempo! Próxima rodada quando quiserem")); }
+function dadoPassar(){ D.res=sortearDado(); dadoRender(); iniciarTimer(180,()=>toast("Tempo!")); }
 function dadoProxima(){ pararTimer(); D.res=null; D.toques=[false,false]; dadoRender(); }
 
 /* ---- Verdade ou Desafio ---- */
@@ -2188,9 +2163,9 @@ function mcmSortear(){
   // nível: abre com as mais leves; o modo "3 cartas" e "Continuar de boa" ficam só nas leves; "Pode aprofundar" intercala
   const niveis=[];
   if(!K.cats.length) niveis.push(mcmLeve);
-  if(K.clima==="fundo"&&K.modo!=="rap"){ if(ultC&&mcmPessoal(ultC)) niveis.push(c=>!mcmPessoal(c)); else { niveis.push(mcmPessoal); niveis.push(()=>true); } }
+  if(K.clima==="fundo"){ if(ultC&&mcmPessoal(ultC)) niveis.push(c=>!mcmPessoal(c)); else { niveis.push(mcmPessoal); niveis.push(()=>true); } }
   else niveis.push(c=>!mcmPessoal(c));
-  if(K.clima==="fundo"&&K.modo!=="rap") niveis.push(()=>true);
+  niveis.push(()=>true); // reserva: só se as leves acabarem dentro desta partida
   const cats=[];
   if(K.cats.length){ if(K.modo==="rap") cats.push(c=>c.cat!==ult); else { cats.push(c=>!K.cats.includes(c.cat)); cats.push(c=>c.cat!==ult); } }
   cats.push(()=>true);
@@ -2265,44 +2240,18 @@ function mcmFim(acabou){
 function cartasProx(){ cartasTirar(); K.vez=1-K.vez; cartasRender(); window.scrollTo(0,0); }
 
 /* ---- Roleta ---- */
-let giroAtivo=null;
-function matchesAtuais(){ return Nos2.sync.obsoleta()?[]:calcMatches(Nos2.store.get("nd",null)||st); }
 function roletaInit(){
-  giroAtivo=null;
-  const ms=matchesAtuais();
+  const ms=calcMatches();
   let h=`${voltar}<div class="eyebrow" style="margin-top:8px">Extra</div><h1>Roleta dos matches</h1>${comoHtml("roleta",true)}`;
-  if(!ms.length){ h+=`<p role="status">Ainda não há matches disponíveis.</p>`; $("jogoArea").innerHTML=h; return; }
-  h+=`<p>Sorteia uma das ${ms.length} fantasias que os dois querem.</p><div class="wheel" id="wheel" role="status">?</div><button id="girarMatches" class="btn primary" onclick="girar()">Sortear a noite</button>`;
-  $("jogoArea").innerHTML=h;
+  if(!ms.length){ h+=`<p>Ainda não há matches. Respondam a Interseção e troquem os códigos.</p>`; $("jogoArea").innerHTML=h; return; }
+  h+=`<p>Sorteia uma das ${ms.length} fantasias que os dois querem.</p><div class="wheel" id="wheel">?</div><button class="btn primary" onclick="girar()">Sortear a noite</button>`;
+  $("jogoArea").innerHTML=h; window._ms=ms;
 }
 function girar(){
-  const wheel=$("wheel"), button=$("girarMatches");
-  if(giroAtivo||!wheel||!button) return;
-  const ciclo={}; giroAtivo=ciclo; button.disabled=true;
-  let passos=matchMedia("(prefers-reduced-motion: reduce)").matches?0:14;
-  const terminar=()=>{ if(giroAtivo===ciclo) giroAtivo=null; button.disabled=false; };
-  function tick(){
-    if(giroAtivo!==ciclo||!wheel.isConnected||!wheel.getClientRects().length||document.hidden||!Nos2.lock.isUnlocked()){
-      terminar(); return;
-    }
-    const ms=matchesAtuais();
-    if(!ms.length){ roletaInit(); return; }
-    if(passos--){
-      wheel.textContent=pick(ms).it.t;
-      setTimeout(tick,70+(14-passos)*12);
-      return;
-    }
-    const id=Nos2.deck.draw("nd.roleta",ms.map(x=>x.it.id));
-    const f=ms.find(x=>x.it.id===id);
-    wheel.innerHTML=esc(f.it.t)+(f.papel?`<div class="muted" style="font-family:inherit;margin-top:6px">${f.papel}</div>`:"");
-    terminar();
-  }
-  tick();
+  const ms=window._ms, w=$("wheel"); let k=0, n=14+Math.floor(Math.random()*8);
+  (function tick(){ const m=pick(ms); w.textContent=m.it.t;
+    if(++k<n) setTimeout(tick,60+k*12); else { const id=Nos2.deck.draw("nd.roleta",ms.map(x=>x.it.id)); const f=ms.find(x=>x.it.id===id)||m; w.innerHTML=esc(f.it.t)+(f.papel?`<div class="muted" style="font-family:inherit;margin-top:6px">${f.papel}</div>`:""); } })();
 }
-addEventListener("nos2:bloqueio",()=>{ giroAtivo=null; });
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden&&giroAtivo){ giroAtivo=null; }
-});
 
 /* ======================= PASSO A PASSO ILUSTRADO ======================= */
 const C_G="#b8955a",C_W="#9e2a3c",C_L="#5a4e48",C_T="#efe6dc",C_M="#9d928a";

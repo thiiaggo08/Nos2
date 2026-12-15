@@ -1,7 +1,6 @@
 /* Nós 2 — service worker: põe tudo em cache na primeira abertura; depois funciona sem internet. */
-const VERSION = "nos2-v61"; // ao mudar, atualize também VERSAO em js/core.js
+const VERSION = "nos2-v59"; // ao mudar, atualize também VERSAO em js/core.js
 const FILES = [
-  "./favicon.ico",
   "./css/acessibilidade-comum.css",
   "./js/media-local.js", "./css/modulos-premium.css",
   "./", "./index.html", "./espero.html", "./nosdois.html", "./conversa.html", "./rituais.html",
