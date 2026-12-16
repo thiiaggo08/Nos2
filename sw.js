@@ -1,6 +1,8 @@
 /* Nós 2 — service worker: põe tudo em cache na primeira abertura; depois funciona sem internet. */
-const VERSION = "nos2-v61"; // ao mudar, atualize também VERSAO em js/core.js
+const VERSION = "nos2-v66-aparelhos-candidata"; // ao mudar, atualize também VERSAO em js/core.js
 const FILES = [
+  "./js/sync/client.mjs", "./js/sync/pairing.mjs", "./js/sync/preferences.mjs",
+  "./js/sync/vault.mjs", "./js/sync/wipe.mjs",
   "./favicon.ico",
   "./css/acessibilidade-comum.css",
   "./js/media-local.js", "./css/modulos-premium.css",
@@ -458,10 +460,10 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, {cache: "reload"}))))
     .then(() => caches.keys()).then(ks => { if (ks.some(k => /^nos2-v([0-9]|[12][0-9]|30)$/.test(k))) return self.skipWaiting(); }));
 });
-self.addEventListener("message", e => { if (e.data && e.data.tipo === "atualizar") self.skipWaiting();
+self.addEventListener("message", e => { if (e.data && e.data.tipo === "atualizar") e.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^nos2-v[0-9]+$/.test(k) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (VERSION.endsWith("-conexao-lab") ? /^nos2-v[0-9]+-conexao-lab$/ : /^nos2-v[0-9]+(?:-aparelhos-candidata)?$/).test(k) && k !== VERSION && k !== "nos2-v61").map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Cache only declared static assets; never persist dynamic responses.
 const staticURLs = new Set(FILES.map(u=>new URL(u,self.location.href).href));

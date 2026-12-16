@@ -121,8 +121,10 @@ const save=()=>store.set("espero",S);
 const cfg=()=>settings.get();
 const me=()=>cfg().me;
 const name=p=>settings.name(p);
-let shown={}, timers={};
+let shown={}, timers={}, pendingDeal=null;
 window.addEventListener("nos2:bloqueio",()=>{
+  pendingDeal=null;
+  if(S.tab==="partida") rPartida();
   shown={};
   Object.values(timers).forEach(t=>{ if(t.run){ t.left=Math.max(0,t.left-(Date.now()-t.t0)/1000); t.run=false; } });
   // Não alterar prazo da partida, pontuação ou histórico.
@@ -185,16 +187,17 @@ function dealV2(pc){
   const excluded=new Set(Object.keys(BRIDGE).map(Number).filter(n=>!bridge.includes(n)).map(n=>n-1));
   const pl=planoDe(pc), slots=pl.slots.map(x=>Object.assign({},x,{c:catEfetiva(x.c,max)}));
   let reset=false; const lists={};
-  ["leve","mod","pes"].forEach(c=>{ const need=2*(slots.filter(x=>x.c===c).length+pl.vetos); if(!need) return;
+  ["leve","mod","pes"].forEach(c=>{ const count=slots.filter(x=>x.c===c).length; if(!count) return; const need=2*(count+pl.vetos);
     const f=noCat(c,max); let a=[...CARDS.keys()].filter(i=>f(i)&&!excluded.has(i)&&!S.used.cards.includes(i));
     if(a.length<need){ a=[...CARDS.keys()].filter(i=>f(i)&&!excluded.has(i)); reset=true; S.used.cards=S.used.cards.filter(i=>!f(i)); }
+    if(a.length<need) throw new Error("Reservas insuficientes para este nível e duração.");
     lists[c]=seededShuffle(a,c+":"+base); });
   const confBase=base+"|v2|"+[...S.used.cards].sort((a,b)=>a-b).join(",")+"|"+bridge.join(",")+"|"+[...S.used.bingo].sort((a,b)=>a-b).join(",");
   const hands={A:[],B:[]}, spares={A:{},B:{}}, pos={leve:0,mod:0,pes:0};
   ["A","B"].forEach(p=>slots.forEach(x=>hands[p].push(lists[x.c][pos[x.c]++])));
   ["A","B"].forEach(p=>Object.keys(lists).forEach(c=>{ spares[p][c]=[]; for(let k=0;k<pl.vetos;k++) spares[p][c].push(lists[c][pos[c]++]); }));
   let bingo=null;
-  if(pc.mode==="S"){ let avail=[...BINGO.keys()].filter(i=>!S.used.bingo.includes(i)); if(avail.length<8){ avail=[...BINGO.keys()]; S.used.bingo=[]; } bingo=seededShuffle(avail,"bingo:"+base).slice(0,8); }
+  if(pc.mode==="S"){ let avail=[...BINGO.keys()].filter(i=>!S.used.bingo.includes(i)); if(avail.length<8){ avail=[...BINGO.keys()]; S.used.bingo=[]; } if(avail.length<8) throw new Error("Cartela de bingo insuficiente."); bingo=seededShuffle(avail,"bingo:"+base).slice(0,8); }
   const conf=(hash(confBase).toString(36).toUpperCase()+"0000").slice(0,4);
   const added=[...hands.A,...hands.B];
   S.used.cards=[...new Set([...S.used.cards,...added])];
@@ -220,12 +223,13 @@ function deal(pc){
   let low=pool(baixa), high=max<5?[]:pool(i=>lvl(i)===5);
   if(low.length<2*(nLow+1)){ low=[...CARDS.keys()].filter(i=>baixa(i)&&!excluded.has(i)); reset=true; S.used.cards=S.used.cards.filter(i=>!baixa(i)); }
   if(max===5&&high.length<2*(nHigh+1)){ high=[...CARDS.keys()].filter(i=>lvl(i)===5&&!excluded.has(i)); reset=true; S.used.cards=S.used.cards.filter(i=>lvl(i)<5); }
+  if(low.length<2*(nLow+1)||(max===5&&high.length<2*(nHigh+1))) throw new Error("Reservas insuficientes para este nível e duração.");
   const confBase=base+"|"+[...S.used.cards].sort((a,b)=>a-b).join(",")+"|"+bridge.join(",")+"|"+[...S.used.bingo].sort((a,b)=>a-b).join(",");
   const lo=seededShuffle(low,"lo:"+base), hi=seededShuffle(high,"hi:"+base);
   const hands={}, spares={};
   ["A","B"].forEach((p,k)=>{
     const L=lo.slice(k*nLow,(k+1)*nLow), H=hi.slice(k*nHigh,(k+1)*nHigh);
-    spares[p]={lo:lo[2*nLow+k],hi:hi[2*nHigh+k]};
+    spares[p]={lo:lo[2*nLow+k]}; if(nHigh) spares[p].hi=hi[2*nHigh+k];
     if(pc.mode==="R") hands[p]=[...L,...H];
     else { const days=seededShuffle([...Array(pc.dur).keys()],"pos:"+base+p), hd=new Set(days.slice(0,nHigh)); let li=0,hi2=0; hands[p]=[...Array(pc.dur).keys()].map(d=>hd.has(d)?H[hi2++]:L[li++]); }
   });
@@ -233,7 +237,7 @@ function deal(pc){
   if(pc.mode==="S"){
     let avail=[...BINGO.keys()].filter(i=>!S.used.bingo.includes(i));
     if(avail.length<8){ avail=[...BINGO.keys()]; S.used.bingo=[]; }
-    bingo=seededShuffle(avail,"bingo:"+base).slice(0,8);
+    if(avail.length<8) throw new Error("Cartela de bingo insuficiente."); bingo=seededShuffle(avail,"bingo:"+base).slice(0,8);
   }
   const conf=(hash(confBase).toString(36).toUpperCase()+"0000").slice(0,4);
   const added=[...hands.A,...hands.B];
@@ -241,6 +245,37 @@ function deal(pc){
   if(bingo) S.used.bingo=[...new Set([...S.used.bingo,...bingo])];
   return Object.assign({},pc,{hands,spares,bingo,bridge,conf,reset,added,addedBingo:bingo||[],
     my:{st:[],at:[],veto:-1,wrong:0},marks:Array(9).fill(false).map((v,i)=>i===4),reveal:null,done:false,joined:Date.now()});
+}
+// MAC06: preparar a distribuição sem consumir o histórico; só confirmar após paridade.
+function previewDeal(pc){
+  const original=S.used;
+  const sorted=a=>[...new Set(a)].sort((x,y)=>x-y);
+  const before={cards:sorted(original.cards),bingo:sorted(original.bingo)};
+  try{
+    S.used={cards:[...original.cards],bingo:[...original.bingo]};
+    const P=deal(pc);
+    const all=[...P.hands.A,...P.hands.B];
+    for(const p of ["A","B"]) for(const v of Object.values(P.spares[p])) all.push(...(Array.isArray(v)?v:[v]));
+    if(all.some(i=>!Number.isInteger(i)||!CARDS[i]||lvl(i)>(pc.max||5))||new Set(all).size!==all.length) throw new Error("Distribuição inválida. Nenhuma partida foi criada.");
+    const after=S.used;
+    // Conferência de consistência, não autenticação ou prova criptográfica.
+    const signature=JSON.stringify([pc.code,before,P.bridge,P.hands,P.spares,P.bingo]);
+    P.conf=hash(signature).toString(16).toUpperCase().padStart(8,"0");
+    return {P,after,signature};
+  }finally{ S.used=original; }
+}
+function confirmDeal(preview,peer){
+  if(S.partida) throw new Error("Já existe uma partida ativa.");
+  if(String(peer||"").trim().toUpperCase()!==preview.P.conf) throw new Error("Conferência diferente. A partida não foi iniciada.");
+  const fresh=previewDeal(parseCode(preview.P.code));
+  if(fresh.signature!==preview.signature) throw new Error("O histórico ou as preferências mudaram. Prepare novamente.");
+  // Detecta mudança persistida desde a leitura local; não substitui uma trava entre abas.
+  const persisted=store.get("espero",{});
+  if(persisted.partida|| (persisted.used&&JSON.stringify(persisted.used)!==JSON.stringify(S.used))) throw new Error("Dados alterados em outra sessão. Reabra o aplicativo antes de confirmar.");
+  const previous=S.used;
+  S.used=fresh.after; S.partida=fresh.P;
+  try{if(save()!==true) throw new Error("Não foi possível gravar a partida.");}catch(e){S.used=previous; S.partida=null; throw e;}
+  return S.partida;
 }
 function handOf(p,veto){ const P=S.partida,h=P.hands[p].slice();
   if(P.slots){ const n={}; vetoArr(veto).forEach(i=>{ if(i>=h.length) return; const c=P.slots[i].c, k=n[c]=(n[c]||0); const sp=(P.spares[p][c]||[])[k]; if(sp!=null){ h[i]=sp; n[c]++; } }); return h; }
@@ -300,7 +335,7 @@ function rPartida(){
     el.innerHTML=`<h2>Partida</h2><div class="box"><div class="tag">${lab}</div>
       <label>Código da partida</label><div class="code">${esc(P.code)}</div>
       <div class="row">${Nos2.podeEnviar()?`<button id="shCode" class="pri">Enviar código</button>`:""}<button id="cpCode">Copiar código</button></div>
-      <p class="hint">Início: <b>${dtl(P.start)}</b> · Fim: <b>${dtl(endT())}</b></p>
+      <p class="hint">Início: <b>${dtl(P.start)}</b> · Fim: <b>${dtl(endT())}</b> · horário local deste aparelho</p><p class="hint">As janelas são sugestões, não obrigações. Vocês podem passar sem precisar cumprir um horário.</p>
       <p style="margin:12px 0 0">Conferência: <span class="conf">${esc(P.conf)}</span></p>
       <p class="hint">Os dois celulares devem mostrar a mesma conferência. Se for diferente, confiram a senha do casal, troquem de novo os códigos do Nós Dois ou importem o último código do placar (aba Ranking) e entrem de novo na partida.</p>
       ${P.reset?`<p class="hint">O baralho tinha acabado e foi embaralhado de novo.</p>`:""}
@@ -311,6 +346,14 @@ function rPartida(){
     if($("shCode")) $("shCode").onclick=async()=>{ if(await Nos2.compartilhar(P.code)==="erro") $("cpCode").click(); };
     $("cpCode").onclick=async()=>{ $("pmsg").textContent=(await copyText(P.code))?"Código copiado.":"Não foi possível copiar."; };
     $("cancel").onclick=e=>confirm2(e.target,()=>{ if(!P.done){ S.used.cards=S.used.cards.filter(i=>!P.added.includes(i)); S.used.bingo=S.used.bingo.filter(i=>!(P.addedBingo||[]).includes(i)); } S.partida=null; shown={}; timers={}; save(); renderAll(); });
+    return;
+  }
+  if(pendingDeal){
+    const P=pendingDeal.P;
+    el.innerHTML=`<h2>Conferir partida</h2><div class="box"><label>Código da partida</label><div class="code">${esc(P.code)}</div><button id="cpPreview" class="full">Copiar código</button><p>Conferência: <span class="conf">${esc(P.conf)}</span></p><p class="hint">Compare com o outro aparelho. Nenhuma carta ou histórico será gravado antes de confirmar.</p><label for="peerConf">Conferência do outro aparelho</label><input id="peerConf" autocomplete="off" autocapitalize="characters"><button id="confirmPreview" class="pri full">Confirmar partida</button><button id="cancelPreview" class="full">Voltar</button><div id="pmsg" class="msg" role="status"></div></div>`;
+    $("cpPreview").onclick=async()=>{ $("pmsg").textContent=(await copyText(P.code))?"Código copiado.":"Não foi possível copiar."; };
+    $("cancelPreview").onclick=()=>{pendingDeal=null;rPartida();};
+    $("confirmPreview").onclick=()=>{try{confirmDeal(pendingDeal,$("peerConf").value);pendingDeal=null;refreshMine();shown={};timers={};renderAll();}catch(e){$("pmsg").textContent=e.message||"Não foi possível confirmar.";}};
     return;
   }
   const f=newForm; if(!f.start) f.start=localDT(new Date()); if(!f.day){ const t=new Date(); t.setDate(t.getDate()+1); f.day=localD(t); }
@@ -343,7 +386,7 @@ $("colJoin").onclick=async()=>{ const t=await Nos2.lerCopiado(), m=t.toUpperCase
 }
 function join(code){
   const pc=parseCode(code); if(!pc){ $("pmsg").textContent="Código inválido. Ele tem o formato R24-XXXXXX-1234 ou S7-XXX-1234."; return; }
-  S.partida=deal(pc); refreshMine(); shown={}; timers={}; save(); renderAll();
+  try{pendingDeal=previewDeal(pc);rPartida();}catch(e){pendingDeal=null;$("pmsg").textContent=e.message||"Não foi possível preparar a partida.";}
 }
 
 /* ---------- aba Cartas ---------- */
@@ -409,11 +452,13 @@ function bindGesto(r){
 }
 function blankReveal(){ const P=S.partida,p=me(),r={A:{veto:P.slots?[]:-1,res:[]},B:{veto:P.slots?[]:-1,res:[]},wrongA:0,wrongB:0,forced:false,step:0,marks:P.marks.slice(),fav:{A:null,B:null},favTurn:"A",proxima:"",init:true};
   r[p].veto=Array.isArray(P.my.veto)?P.my.veto.slice():P.my.veto; r[p].res=P.my.st.slice(); r["wrong"+p]=P.my.wrong; return r; }
+function cooperativeScore(a,b,lines){ return {a:a.filter(x=>x==="ok").length+lines,b:b.filter(x=>x==="ok").length+lines}; }
 function score(){ const P=S.partida,r=P.reveal,hA=handOf("A",r.A.veto),hB=handOf("B",r.B.veto);let a=0,b=0;
   r.A.res.forEach((x,i)=>{if(x==="ok")a+=lvl(hA[i]);if(x==="pego")b++});
   r.B.res.forEach((x,i)=>{if(x==="ok")b+=lvl(hB[i]);if(x==="pego")a++});
   const lines=P.mode==="S"?bingoLines(r.marks):0, full=P.mode==="S"&&r.marks.every(Boolean);
-  return{a:a-r.wrongA+lines,b:b-r.wrongB+lines,hA,hB,lines,full}}
+  const points=r.cooperative===true?cooperativeScore(r.A.res.slice(0,hA.length),r.B.res.slice(0,hB.length),lines):{a:a-r.wrongA+lines,b:b-r.wrongB+lines};
+  return{...points,hA,hB,lines,full}}
 const VALE_JOGO="“Vale escolher o próximo jogo”: Vocês escolhem duas opções que topariam jogar. Quem venceu dá o voto final.";
 function prizeText(sc){ const d=Math.abs(sc.a-sc.b); const t=d===0?PRIZES[3]:d<=3?PRIZES[0]:d<=7?PRIZES[1]:PRIZES[2]; return t; }
 function rRevelar(){
@@ -443,8 +488,9 @@ function revealStep(){ const P=S.partida,r=P.reveal,sc=score(),isS=P.mode==="S",
     ${[...Array(S.partida.slots?nVetos():1).keys()].map(k=>{ const cur=vetoArr(r[p].veto)[k]; return `<label for="v${p}${k}">${S.partida.slots&&nVetos()>1?"Veto "+(k+1):"Veto usado"}</label><select id="v${p}${k}" data-vk="${p}"><option value="-1">Não usou</option>${h.map((_,i)=>`<option value="${i}"${cur===i?" selected":""}>Na carta ${i+1}</option>`).join("")}</select>`; }).join("")}
     ${h.map((idx,i)=>`<div style="margin-top:12px">${cardHTML(idx,true,p,isS?`<div class="when"><span>Dia ${S.partida.slots?S.partida.slots[i].d+1:i+1} · ${dmy(w[i][0])}${S.partida.slots?" · "+PERIODO[S.partida.slots[i].p]:""}</span></div>`:"")}<div class="mbody" style="padding-top:0"><div class="st">${Object.keys(lab).map(k=>`<button data-p="${p}" data-i="${i}" data-s="${k}" class="${r[p].res[i]===k?"sel":""}">${lab[k]}</button>`).join("")}</div></div></div></div>`).join("")}
     <label>Acusações erradas de ${esc(name(p))}</label><div class="step"><button data-w="${p}" data-d="-1">−</button><b>${r["wrong"+p]}</b><button data-w="${p}" data-d="1">+</button></div></div>`};
-  return `<p class="hint" style="margin:0 0 10px">Num celular só, revelem as missões dos dois e marquem cada uma. </p>${block("A")}${block("B")}${isS?bingoHTML(r.marks,true).replace("Qualquer um marca","Conferiram juntos? Marque a cartela final. Qualquer um marca"):""}`; }
+  return `<p class="hint" style="margin:0 0 10px">Num celular só, revelem as missões dos dois e marquem cada uma. </p><div class="box"><p>Modo do fechamento: ${r.cooperative===true?"Cooperativo":"Original"}. No cooperativo, passar não desconta pontos e não há vencedor. Mudem apenas se os dois concordarem.</p><button id="coop" aria-pressed="${r.cooperative===true}">${r.cooperative===true?"Voltar ao modo original":"Escolher modo cooperativo"}</button></div>${block("A")}${block("B")}${isS?bingoHTML(r.marks,true).replace("Qualquer um marca","Conferiram juntos? Marque a cartela final. Qualquer um marca"):""}`; }
 function placarStep(){ const P=S.partida,sc=score(),pr=prizeText(sc),win=sc.a===sc.b?null:sc.a>sc.b?"A":"B";
+  if(P.reveal.cooperative===true) return `<div class="box"><h3>Resultado cooperativo</h3><p>${sc.a+sc.b-2*sc.lines} missões concluídas em conjunto · ${sc.lines} linhas de bingo. Sem vencedor, penalidades ou meta obrigatória.</p></div>`;
   return `<div class="box score"><div><b>${sc.a}</b><span>${esc(name("A"))}</span></div><span>x</span><div><b>${sc.b}</b><span>${esc(name("B"))}</span></div></div>
   <div class="box"><h3 style="margin-top:0">Placar individual</h3><p style="margin:0">${win?`<b>${esc(name(win))}</b> venceu e escolhe um prêmio.`:"Empate."}</p><p class="hint" style="margin-bottom:0"><b>${pr[0]}:</b></p>${listaPremios(pr[1])}${win&&P.mode==="S"?`<p class="hint" style="margin-bottom:0"><b>Prêmios da Semana</b> (quem venceu escolhe um):</p>${listaPremios(PRIZES_SEMANA)}`:""}
   ${P.mode==="S"?`<h3>Placar do casal (Bingo)</h3><p style="margin:0">${sc.lines} ${sc.lines===1?"linha completa":"linhas completas"}: +${sc.lines} para cada um (já somado acima).</p>${sc.full?`<p><b>Cartela cheia!</b> Vocês ganharam um prêmio do casal. Escolham juntos:</p>${listaPremios(PRIZES_CASAL)}`:`<p class="hint">Cartela cheia daria um prêmio do casal.</p>`}`:""}</div>`; }
@@ -461,6 +507,7 @@ function nextStep(){ const P=S.partida,r=P.reveal;
   <button id="finish" class="pri full">Concluir e salvar no ranking</button><p class="hint">Depois de concluir, este celular gera o código do placar para o outro colar.</p></div>`; }
 function bindReveal(el){
   const P=S.partida,r=P.reveal;
+  if($("coop")) $("coop").onclick=e=>confirm2(e.target,()=>{const old=r.cooperative;r.cooperative=r.cooperative!==true;if(save()===false){r.cooperative=old;$("coop").textContent="Não foi possível salvar. Tente novamente.";return}rRevelar()});
   ["A","B"].forEach(p=>{ el.querySelectorAll(`[data-vk="${p}"]`).forEach(s=>s.onchange=()=>{ const vs=[...el.querySelectorAll(`[data-vk="${p}"]`)].map(x=>+x.value).filter(x=>x>=0);
     r[p].veto=S.partida.slots?[...new Set(vs)]:(vs[0]??-1); r[p].res=[]; save(); rRevelar(); }); });
   el.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const p=b.dataset.p,i=+b.dataset.i;r[p].res[i]=r[p].res[i]===b.dataset.s?"":b.dataset.s;save();rRevelar()});
@@ -474,7 +521,7 @@ function bindReveal(el){
   if($("finish")) $("finish").onclick=finish;
 }
 function summary(e){ const ic={ok:"✅",pego:"🕵️",no:"⏸️","":"⏸️"};
-  const lines=[`💌 Espero Você · ${e.mode==="S"?"Semana":"Partida rápida"} ${e.code}`,"",`🏆 ${e.nameA} ${e.a} x ${e.b} ${e.nameB}`,""];
+  const lines=[`💌 Espero Você · ${e.mode==="S"?"Semana":"Partida rápida"} ${e.code}`,"",e.cooperative===true?`Resultado cooperativo: ${e.a+e.b-2*e.lines} missões concluídas`:`🏆 ${e.nameA} ${e.a} x ${e.b} ${e.nameB}`,""];
   [["A",e.cardsA,e.resA,e.nameA],["B",e.cardsB,e.resB,e.nameB]].forEach(([p,cs,rs,n])=>{lines.push(`Missões de ${n}:`);cs.forEach((idx,i)=>lines.push(`${ic[rs[i]||""]} [N${CARDS[idx][0]}] ${CARDS[idx][1]}`));lines.push("")});
   if(e.mode==="S"){ lines.push(`🎯 Bingo do casal: ${e.lines} ${e.lines===1?"linha":"linhas"}${e.full?" · cartela cheia!":""}`); lines.push(""); }
   if(e.fav&&e.fav.length){ lines.push("❤️ Favoritas dos dois:"); e.fav.forEach(i=>lines.push(`• ${CARDS[i][1]}`)); lines.push(""); }
@@ -482,7 +529,7 @@ function summary(e){ const ic={ok:"✅",pego:"🕵️",no:"⏸️","":"⏸️"};
 async function finish(){
   const P=S.partida,r=P.reveal,sc=score(),all=[...sc.hA,...sc.hB];
   const fav=all.filter(i=>(r.fav.A||[]).includes(i)&&(r.fav.B||[]).includes(i));
-  const e={code:P.code,mode:P.mode,date:new Date().toISOString(),nameA:name("A"),nameB:name("B"),a:sc.a,b:sc.b,lines:sc.lines,full:sc.full,cardsA:sc.hA,cardsB:sc.hB,resA:r.A.res,resB:r.B.res,fav,bingo:P.bingo,marks:r.marks};
+  const e={code:P.code,mode:P.mode,cooperative:r.cooperative===true,date:new Date().toISOString(),nameA:name("A"),nameB:name("B"),a:sc.a,b:sc.b,lines:sc.lines,full:sc.full,cardsA:sc.hA,cardsB:sc.hB,resA:r.A.res,resB:r.B.res,fav,bingo:P.bingo,marks:r.marks};
   upsertHistory(e); S.favs=[...new Set([...S.favs,...fav])]; S.proxima=r.proxima||S.proxima;
   P.done=true;
   try{ P.placarCode=await encrypt({v:1,e,used:S.used,proxima:r.proxima||""},cfg().pass,"EVP-"); }catch(err){ P.placarCode=""; }
@@ -495,7 +542,7 @@ const RES_OK=["ok","pego","no",""];
 function limparPlacar(e){ if(!e||typeof e!=="object"||typeof e.code!=="string") return null;
   const cod=e.code.toUpperCase().replace(/[^0-9A-Z-]/g,"").slice(0,32); if(!cod) return null; // AUD-011: código antigo é mantido, só higienizado
   const n=v=>Number.isInteger(v)&&Math.abs(v)<1000?v:0, rs=v=>L_.lista(v,30).map(x=>RES_OK.includes(x)?x:"");
-  return {code:cod,mode:e.mode==="S"?"S":"R",date:isNaN(Date.parse(e.date))?new Date().toISOString():new Date(e.date).toISOString(),
+  return {code:cod,mode:e.mode==="S"?"S":"R",cooperative:e.cooperative===true,date:isNaN(Date.parse(e.date))?new Date().toISOString():new Date(e.date).toISOString(),
     nameA:L_.nome(e.nameA)||"Jogador A",nameB:L_.nome(e.nameB)||"Jogador B",a:n(e.a),b:n(e.b),lines:L_.int(e.lines,0,8,0),full:!!e.full,
     cardsA:cartasOk(e.cardsA),cardsB:cartasOk(e.cardsB),resA:rs(e.resA),resB:rs(e.resB),fav:cartasOk(e.fav),
     bingo:L_.lista(e.bingo,8).filter(i=>Number.isInteger(i)&&i>=0&&i<BINGO.length),marks:L_.lista(e.marks,9).map(Boolean)}; }
@@ -510,15 +557,16 @@ function bindPlacar(el,code){ if($("shPlc")) $("shPlc").onclick=async()=>{ if(aw
 /* ---------- aba Ranking ---------- */
 function rRanking(){
   const el=$("t-ranking"),tot={};
-  S.history.forEach(h=>{[[h.nameA,h.a,h.b],[h.nameB,h.b,h.a]].forEach(([n,m,o])=>{tot[n]=tot[n]||{p:0,w:0,j:0};tot[n].p+=m;tot[n].j++;if(m>o)tot[n].w++})});
+  S.history.filter(h=>h.cooperative!==true).forEach(h=>{[[h.nameA,h.a,h.b],[h.nameB,h.b,h.a]].forEach(([n,m,o])=>{tot[n]=tot[n]||{p:0,w:0,j:0};tot[n].p+=m;tot[n].j++;if(m>o)tot[n].w++})});
   const rows=Object.entries(tot).sort((x,y)=>y[1].w-x[1].w||y[1].p-x[1].p);
   const txt=()=>["💌 Espero Você · ranking geral",""].concat(rows.map(([n,t],i)=>`${i+1}º ${n}: ${t.w} vitórias · ${t.p} pontos em ${t.j} partidas`)).join("\n");
   el.innerHTML=`<h2>Ranking</h2>${rows.length?`<div class="box"><table><thead><tr><th>Jogador</th><th class="n">Vitórias</th><th class="n">Pontos</th></tr></thead><tbody>${rows.map(([n,t])=>`<tr><td>${esc(n)}</td><td class="n">${t.w}</td><td class="n">${t.p}</td></tr>`).join("")}</tbody></table></div>
-  <div class="box"><label>Partidas</label><table><tbody>${S.history.map(h=>`<tr><td>${new Date(h.date).toLocaleDateString("pt-BR")} · ${h.mode==="S"?"Semana":"Rápida"}</td><td class="n">${esc(h.nameA)} ${h.a} x ${h.b} ${esc(h.nameB)}${h.full?" · bingo cheio":""}</td></tr>`).join("")}</tbody></table></div>`
-  :`<div class="box">Nenhuma partida salva ainda. Depois da revelação, concluam o fechamento ou colem aqui o código do placar.</div>`}
+  <div class="box"><label>Partidas</label><table><tbody>${S.history.filter(h=>h.cooperative!==true).map(h=>`<tr><td>${new Date(h.date).toLocaleDateString("pt-BR")} · ${h.mode==="S"?"Semana":"Rápida"}</td><td class="n">${esc(h.nameA)} ${h.a} x ${h.b} ${esc(h.nameB)}${h.full?" · bingo cheio":""}</td></tr>`).join("")}</tbody></table></div>`
+  :`<div class="box">Nenhuma partida competitiva salva ainda. Depois da revelação, concluam o fechamento ou colem aqui o código do placar.</div>`}
   ${S.favs.length?`<div class="box"><h3 style="margin-top:0">Favoritas do casal</h3>${S.favs.map(i=>cardHTML(i,true)+"</div>").join("")}</div>`:""}
   <div class="box"><label for="imp">Placar do outro celular</label><button id="colImp" class="pri full">Colar e importar</button><p class="hint">Copie a mensagem com o código do placar e toque acima. Ou cole à mão:</p><textarea id="imp" placeholder="EVP-…"></textarea><button id="impBtn" class="full">Importar placar</button><div class="msg" id="rmsg"></div></div>
-  ${rows.length?`<div class="row"><button id="cpr">Copiar texto do ranking</button><button id="clr">Apagar histórico</button></div>`:""}`;
+  ${S.history.some(h=>h.cooperative===true)?`<div class="box"><h3>Partidas cooperativas</h3><p>${S.history.filter(h=>h.cooperative===true).length} partidas encerradas em conjunto, fora do ranking competitivo.</p></div>`:""}
+  ${S.history.length?`<div class="row">${rows.length?`<button id="cpr">Copiar texto do ranking</button>`:""}<button id="clr">Apagar histórico</button></div>`:""}`;
   $("colImp").onclick=async()=>{ const t=await Nos2.lerCopiado(), m=t.match(/EVP-[A-Za-z0-9_-]+/);
     if(!m){ $("rmsg").textContent=t?"Não achei um código de placar no que foi copiado. Cole abaixo.":"Não deu para ler o que foi copiado. Cole abaixo."; $("imp").focus(); return; }
     $("imp").value=m[0]; $("impBtn").click(); };
@@ -528,7 +576,7 @@ function rRanking(){
       if(S.partida&&S.partida.code===o.e.code){ S.partida.done=true; S.partida.placarCode=$("imp").value.trim(); }
       save(); rRanking(); $("rmsg").textContent="Placar importado. Os dois celulares agora mostram o mesmo ranking."; }
     catch(e){ $("rmsg").textContent=e==="senha"?"Senha do casal diferente.":"Código inválido."; } };
-  if(rows.length){ $("cpr").onclick=async()=>{$("rmsg").textContent=(await copyText(txt()))?"Texto copiado.":"Não foi possível copiar."}; $("clr").onclick=e=>confirm2(e.target,()=>{S.history=[];save();rRanking()}); }
+  if($("cpr")) $("cpr").onclick=async()=>{$("rmsg").textContent=(await copyText(txt()))?"Texto copiado.":"Não foi possível copiar."}; if($("clr")) $("clr").onclick=e=>confirm2(e.target,()=>{S.history=[];save();rRanking()});
 }
 
 /* ---------- aba Regras ---------- */

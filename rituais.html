@@ -60,7 +60,7 @@ const fmt=s=>{ s=Math.max(0,Math.ceil(s)); return s<60&&S&&porId(S.id).passos[S.
 function salvar(){ if(!S) return store.del("ritual.sessao"); S.savedAt=Date.now(); store.set("ritual.sessao",S); }
 function restante(){ return endAt?Math.max(0,(endAt-Date.now())/1000):S.left; }
 function parar(){ Nos2.tela.pausar(); if(tick){ clearInterval(tick); tick=null; } if(S&&endAt){ S.left=restante(); } endAt=0; }
-function sino(){ if(!Nos2.lock.isUnlocked()||document.hidden)return; Nos2Media.tone(); try{navigator.vibrate&&navigator.vibrate(300)}catch(e){} }
+function sino(){ if(!store.get("ritual.som",true)||!Nos2.lock.isUnlocked()||document.hidden)return; Nos2Media.tone(); try{navigator.vibrate&&navigator.vibrate(300)}catch(e){} }
 function correr(){
   parar(); endAt=Date.now()+S.left*1000; salvar(); Nos2.tela.continuar();
   tick=setInterval(()=>{ const l=restante(), e=$("tmr"); if(e) e.textContent=fmt(l);
@@ -112,10 +112,11 @@ function render(){
     ${r.obs?`<p class="obs">${esc(r.obs)}</p>`:""}
     ${(()=>{ const G=gestos(r.id); if(!G.length||gestoOculto) return ""; return `<div class="card"><div class="meta">Gesto que quero repetir</div>${G.map(g=>`<p style="margin:8px 0 0;white-space:pre-wrap">${esc(g.texto)}</p><div class="row"><button class="btn" data-manter="1">Manter para outra ocasião</button><button class="btn" data-gdel="${g.id}">Apagar</button></div>`).join("")}</div>`; })()}
     ${r.id==="reencontro"&&lembrancas().length?(()=>{ const l=lembrancas().find(x=>x.id===escolhida); return (l?`<div class="card"><div class="meta">Para contar</div><p style="margin:8px 0 0;white-space:pre-wrap">${esc(l.texto)}</p></div>`:"")+`<button class="btn" id="verLemb">Ver o que guardei pra contar</button>`; })():""}
-    <button class="btn pri" id="go">Começar</button><button class="btn" id="enc">Voltar</button>`;
+    <label><input type="checkbox" id="ritualSom" ${store.get("ritual.som",true)?"checked":""}> Aviso sonoro e vibração</label><button class="btn pri" id="go">Começar</button><button class="btn" id="enc">Voltar</button>`;
     document.querySelectorAll("[data-manter]").forEach(b=>b.onclick=()=>{ gestoOculto=true; render(); });
     document.querySelectorAll("[data-gdel]").forEach(b=>b.onclick=()=>{ store.set("gestos",store.get("gestos",[]).filter(g=>g.id!==b.dataset.gdel)); render(); });
     if($("verLemb")) $("verLemb").onclick=lembrancasTela;
+    $("ritualSom").onchange=()=>store.set("ritual.som",$("ritualSom").checked);
     $("go").onclick=()=>{ Nos2.tela.iniciarSessao(); S.fase="passo"; S.i=0; S.left=r.passos[0].s; S.acabou=false; render(); correr(); };
     $("enc").onclick=sair; return;
   }

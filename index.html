@@ -2,7 +2,8 @@
 <html lang="pt-BR" data-page="index">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="nos2-relay-endpoint" content="https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nos2-relay-homologacao.thiiiaggo.workers.dev; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -97,9 +98,9 @@ body{background:#101012}
 
 <!-- PIN: tela neutra -->
 <section class="view" id="v-pin">
-  <div id="pinTitle">Digite o PIN</div>
-  <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
-  <div class="msg" id="pinMsg" style="text-align:center"></div>
+  <div id="pinTitle" role="heading" aria-level="1">Digite o PIN</div>
+  <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="msg" id="pinMsg" role="status" aria-live="polite" aria-atomic="true" style="text-align:center"></div>
   <div class="pad" id="pad"></div>
   <div class="pinlinks" id="pinLinks"></div>
 </section>
@@ -236,11 +237,11 @@ document.addEventListener("keydown",e=>{ if(!$("v-pin").classList.contains("on")
 function waiting(){ const f=pin.fails(); return f.until>Date.now()?Math.ceil((f.until-Date.now())/1000):0; }
 function runWait(){
   clearInterval(tick);
-  const upd=()=>{ const w=waiting(); if(w>0){ $("pinMsg").textContent=`Muitas tentativas. Aguarde ${w>=120?Math.ceil(w/60)+" min":w+" s"}.`; } else { $("pinMsg").textContent=""; clearInterval(tick); } };
+  const upd=()=>{ const w=waiting(); if(mode==="wipe-pending"){clearInterval(tick);return;} if(w>0){ const text=`Muitas tentativas. Aguarde ${w>=120?Math.ceil(w/60)+" min":w+" s"}.`; if($("pinMsg").textContent!==text) $("pinMsg").textContent=text; } else { $("pinMsg").textContent=""; clearInterval(tick); } };
   upd(); tick=setInterval(upd,500);
 }
 async function press(k){
-  if(busy) return;
+  if(busy||mode==="wipe-pending"||localStorage.getItem("nos2-sync-wipe-pending-v1")!==null) return;
   if(mode==="enter"&&waiting()) return runWait();
   if(k==="⌫"){ buf=buf.slice(0,-1); drawDots(); return; }
   if(buf.length>=4) return;
@@ -274,12 +275,23 @@ function forgot(){
   $("w1").onclick=()=>{ L.innerHTML=`<p style="max-width:300px;margin:0 auto 10px"><b style="color:var(--ink)">Tem certeza?</b> Respostas, partidas, conversas e configurações deste celular serão apagadas.</p><button id="w2" class="warn" style="color:#ffb4b4;font-weight:600">Sim, apagar tudo</button><br><button id="wc2">Cancelar</button>`;
     $("wc2").onclick=drawLinks; $("w2").onclick=()=>apagarDados($("w2")); };
 }
+function pendingWipe(){
+  const phase=localStorage.getItem('nos2-sync-wipe-pending-v1');
+  if(phase===null) return false;
+  lock.lock(false); show('pin'); mode='wipe-pending'; buf=''; first=''; drawDots();
+  $('pinTitle').textContent='Exclusão pendente'; $('pad').hidden=true; $('pad').style.display='none';
+  $('pinMsg').textContent=phase==='local-erased'?'Dados locais apagados. Falta confirmar a revogação remota; conecte-se à internet.':'A exclusão ainda não foi confirmada. Tente novamente.';
+  $('pinLinks').innerHTML='<button id="retryWipe" class="warn">Retomar exclusão</button>';
+  $('retryWipe').onclick=()=>apagarDados($('retryWipe'));
+  return true;
+}
 function start(){
+  if(pendingWipe()) return;
   if(!pin.exists()){ show("pin"); setPinMode("create","Crie um PIN de 4 dígitos"); return; }
   if(lock.isUnlocked()){ const h=location.hash.slice(1); show(["cfg","como"].includes(h)?h:"home"); return; }
   show("pin"); setPinMode("enter","Digite o PIN"); if(waiting()) runWait();
 }
-window.Nos2Index={recheck(){ if(!$("v-pin").classList.contains("on")&&!lock.isUnlocked()){ show("pin"); setPinMode("enter","Digite o PIN"); } }};
+window.Nos2Index={recheck(){ if(pendingWipe()) return; if(!$("v-pin").classList.contains("on")&&!lock.isUnlocked()){ show("pin"); setPinMode("enter","Digite o PIN"); } }};
 $("btnLock").onclick=()=>{ lock.lock(false); show("pin"); setPinMode("enter","Digite o PIN"); };
 
 /* ---------- HOME ---------- */
@@ -332,8 +344,8 @@ $("cfgSave").onclick=()=>{
 $("pinChange").onclick=()=>{ show("pin"); setPinMode("change-old","Digite o PIN atual"); };
 
 /* backup */
-function backupData(){ const data={}; store.keys().forEach(k=>{ if(k==="nos2.pin"||k==="nos2.pinfail") return; data[k]=localStorage.getItem(k); }); return {app:"nos2",v:Nos2.SCHEMA_VERSION,date:new Date().toISOString(),data}; }
-async function makeBackup(){ const s=settings.get(); if(!s.pass||s.pass.length<6) throw "Defina a senha do casal antes de exportar."; return encrypt(backupData(),s.pass,"NOS2BK-"); }
+function backupData(){ if(!lock.isUnlocked()||Nos2.sync.obsoleta()) throw "Sessão indisponível. Reabra o aplicativo antes de exportar."; const data={}; store.keys().forEach(k=>{ if(k==="nos2.pin"||k==="nos2.pinfail") return; data[k]=localStorage.getItem(k); }); return {app:"nos2",v:Nos2.SCHEMA_VERSION,date:new Date().toISOString(),data}; }
+async function makeBackup(){ const session=lock.generation(); const s=settings.get(); if(!s.pass||s.pass.length<6) throw "Defina a senha do casal antes de exportar."; const result=await encrypt(backupData(),s.pass,"NOS2BK-"); if(!lock.isUnlocked()||Nos2.sync.obsoleta()||lock.generation()!==session) throw "Sessão indisponível."; return result; }
 $("avisos").addEventListener("click",e=>{ if(e.target&&e.target.id==="avisoBk"){ e.preventDefault(); show("cfg"); setTimeout(()=>{ const b=$("bkExport"); if(b) b.scrollIntoView({block:"center"}); },50); } });
 $("bkExport").onclick=async()=>{
   try{ const txt=await makeBackup(); const blob=new Blob([txt],{type:"application/octet-stream"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="nos2-backup-"+new Date().toISOString().slice(0,10)+".nos2"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000); marcarBackup(); $("bkMsg").textContent="Backup gerado. Guarde o arquivo num lugar seguro."; }
@@ -350,14 +362,18 @@ $("bkImport").onclick=async()=>{
   if(Date.now()-impArm>4000){ impArm=Date.now(); $("bkMsg").textContent="Importar substitui os dados deste celular (o PIN continua o mesmo). Toque de novo em Importar para confirmar."; return; }
   $("bkImport").disabled=true; $("bkMsg").textContent="Abrindo…";
   try{
+    const session=lock.generation();
     const obj=await decrypt(txt,pass,"NOS2BK-");
-    await Nos2.restoreBackup(obj);
+    if(!lock.isUnlocked()||lock.generation()!==session) throw "locked";
+    await Nos2.restoreBackup(obj,session);
     $("bkText").value=$("bkPass").value="";
     $("bkMsg").textContent="Backup restaurado."; setTimeout(()=>{ if(lock.isUnlocked()){renderCfg(); show("home");} },800);
   }catch(e){
     $("bkMsg").textContent=e==="journal"?"Recuperação pendente. Libere espaço sem apagar os dados do app e abra novamente.":
       e?.name==="QuotaExceededError"?"Espaço insuficiente. Os dados anteriores foram preservados.":
       e==="senha"?"Não foi possível abrir o backup. Confira a senha e se o arquivo está completo.":
+      e==="wipe-pending"?"Conclua a exclusão pendente antes de restaurar.":
+      e==="stale"?"Reabra o aplicativo antes de restaurar.":
       e==="locked"?"Desbloqueie o aplicativo para restaurar.":
       e?.name==="TimeoutError"?"Outra aba está usando os dados. Feche a outra aba e tente novamente.":
       e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para restaurar com segurança.":"Backup inválido ou incompatível. Os dados anteriores foram preservados.";
@@ -365,20 +381,23 @@ $("bkImport").onclick=async()=>{
 };
 async function apagarDados(botao){
   botao.disabled=true;
-  try{ await store.wipe(); location.replace("./index.html"); }
+  try{ await store.wipe({localFirst:true}); location.replace("./index.html"); }
   catch(e){
+    if(pendingWipe()) return;
     botao.disabled=false;
     botao.textContent="Tentar apagar novamente";
-    alert(e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para apagar com segurança.":"A exclusão está pendente. Feche as outras abas do app e tente novamente.");
+    alert(e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para apagar com segurança.":"A exclusão ainda não foi confirmada. Se houver um vínculo, conecte-se à internet para revogá-lo; feche as outras abas e tente novamente.");
   }
 }
 let wipeTs=0;
 $("wipeBtn").onclick=()=>{
   if(Date.now()-wipeTs>4000){ wipeTs=Date.now(); $("wipeBtn").textContent="Toque de novo para apagar tudo"; setTimeout(()=>$("wipeBtn").textContent="Apagar tudo",4000); return; }
-  if(!confirm("Apagar todos os dados deste celular? Não tem volta.")) return;
+  if(!confirm("Apagar todos os dados deste celular? Sem internet, a confirmação da revogação do vínculo ficará pendente. Não tem volta.")) return;
   apagarDados($("wipeBtn"));
 };
 
+// Prepare code only. No credentials are read until an authorized action.
+void Nos2.prepararExclusao().catch(()=>{});
 start();
 })();
 </script>

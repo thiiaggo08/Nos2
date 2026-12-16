@@ -79,8 +79,8 @@ let T=null;
 function stopT(){ if(T){ clearInterval(T.id); T=null; } }
 function startT(sec,onEnd){ stopT(); T={end:Date.now()+sec*1000,left:sec,run:true,onEnd};
   const draw=()=>{ const e=$("tmr"); if(!e) return; const l=Math.max(0,Math.ceil(T.left)); e.textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,"0")}`; };
-  draw(); T.id=setInterval(()=>{ if(!T.run) return; T.left=(T.end-Date.now())/1000; draw(); if(T.left<=0){ const f=T.onEnd; stopT(); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){} const e=$("tmr"); if(e) e.textContent="Tempo!"; f&&f(); } },250); }
-function pauseT(){ if(!T) return; if(T.run){ T.run=false; T.left=(T.end-Date.now())/1000; Nos2.tela.pausar(); } else { T.end=Date.now()+T.left*1000; T.run=true; Nos2.tela.continuar(); } const b=$("tPause"); if(b) b.textContent=T.run?"Pausar":"Continuar"; }
+  draw(); T.id=setInterval(()=>{ if(!T.run) return; T.left=Math.max(0,(T.end-Date.now())/1000); draw(); if(T.left<=0){ const f=T.onEnd; stopT(); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){} const e=$("tmr"); if(e) e.textContent="Tempo!"; f&&f(); } },250); }
+function pauseT(){ if(!T) return; if(T.run){ T.run=false; T.left=Math.max(0,(T.end-Date.now())/1000); Nos2.tela.pausar(); } else { T.end=Date.now()+T.left*1000; T.run=true; Nos2.tela.continuar(); } const b=$("tPause"); if(b) b.textContent=T.run?"Pausar":"Continuar"; }
 const timerBox=(label)=>`<div class="timer" id="tmr" aria-live="polite"></div><div class="row"><button id="tPause">Pausar</button>${label?`<button id="tSkip">${label}</button>`:""}</div>${Nos2.tela.html()}`;
 
 /* ---------- navegação ---------- */
@@ -231,6 +231,7 @@ function telaPausaC(){
   $("cEnc").onclick=()=>{ ov.classList.remove("on"); ov.innerHTML=""; home(); };
 }
 function restaurarSessao(p){
+  if(!p||p.pagina!=="conversa.html"||!p.S||!Object.hasOwn(NOME_TELA,p.S.tela)||!(p.left===null||(Number.isFinite(p.left)&&p.left>=0))){ home(); return; }
   S=p.S; const l=p.left, tela=S.tela;
   ({regras:()=>{ const keep=S; regras(); S=Object.assign(S,keep); },abrir,pergunta,escutar,combinar,falar:()=>falar(l),repetir:()=>repetir(l),solucao:()=>solucao(l),fechamento:()=>fechamento(l)}[tela]||home)();
   if(T&&T.run){ T.run=false; T.left=l!=null?l:T.left; const e=$("tmr"); const v=Math.ceil(T.left); if(e) e.textContent=`${Math.floor(v/60)}:${String(v%60).padStart(2,"0")}`; const b=$("tPause"); if(b) b.textContent="Continuar"; }

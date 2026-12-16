@@ -51,7 +51,7 @@ function avisoConflito(){
   if(document.body) mostrar(); else document.addEventListener("DOMContentLoaded",mostrar);
 }
 // Sem época gravada (armazenamento limpo por fora do app), a aba retoma a sua; só uma época diferente marca a aba como obsoleta.
-function obsoleta(){ if(restauracaoPendente()) return true; const e=lerBruto(EPOCA); if(e===null){ try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,epocaAba)); }catch(_){} return false; }
+function obsoleta(){ if(lerBruto("nos2-sync-wipe-pending-v1")!==null||restauracaoPendente()) return true; const e=lerBruto(EPOCA); if(e===null){ try{ comInterno(()=>nativo.set.call(localStorage,EPOCA,epocaAba)); }catch(_){} return false; }
   if(e===epocaAba) return false;
   if(origens(e).includes(idEpoca(epocaAba))){ epocaAba=e; return false; } // reversão íntegra: mesmos dados que esta aba conhecia
   return true; }
@@ -62,8 +62,9 @@ const MARCAS=new Set(["rev","seq"]); // carimbos de edição: vale o mais recent
 function combinar(b,m,t,chave){ // b = base desta aba, m = valor novo desta aba, t = valor atual gravado por outra aba
   if(igualJ(m,t)) return m; if(igualJ(m,b)) return t; if(igualJ(t,b)) return m;
   if(MARCAS.has(chave)&&typeof m==="number"&&typeof t==="number") return Math.max(m,t);
-  if(ehRegistro(m)&&ehRegistro(t)&&(b===undefined||ehRegistro(b))){ const bb=b||{}, out={};
-    for(const k of new Set([...Object.keys(t),...Object.keys(m)])){ const r=combinar(bb[k],m[k],t[k],k); if(r===CONFLITO) return CONFLITO; if(r!==undefined) out[k]=r; }
+  if(ehRegistro(m)&&ehRegistro(t)&&(b===undefined||ehRegistro(b))){ const bb=b||{}, out=Object.create(null);
+    const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+    for(const k of new Set([...Object.keys(t),...Object.keys(m)])){ const r=combinar(own(bb,k),own(m,k),own(t,k),k); if(r===CONFLITO) return CONFLITO; if(r!==undefined) out[k]=r; }
     return out; }
   return CONFLITO;
 }
@@ -95,14 +96,39 @@ function comTravaDados(operacao){
 function conferirEpoca(n){ if(!obsoleta()) return; const e=lerBruto(EPOCA);
   if(restauracaoPendente()&&n<20){ setTimeout(()=>conferirEpoca(n+1),250); return; }
   if(excluida(e)) descartarConflitos(); avisoConflito(); }
-window.addEventListener("storage",e=>{ if(e.key!==EPOCA&&e.key!==recoveryKey&&e.key!==null) return; conferirEpoca(0); });
+window.addEventListener("storage",e=>{
+  if(e.key==="nos2-sync-wipe-pending-v1"&&e.newValue!==null){ lock.lock(PAGE!=="index"); if(PAGE==="index") window.Nos2Index?.recheck(); return; }
+  if(e.key!==EPOCA&&e.key!==recoveryKey&&e.key!==null) return; conferirEpoca(0);
+});
+let modulosExclusao;
+function prepararExclusao(){
+  if(!modulosExclusao){
+    modulosExclusao=Promise.all([import("./sync/wipe.mjs"),import("./sync/vault.mjs")]).catch(error=>{
+      modulosExclusao=undefined;
+      throw error;
+    });
+  }
+  return modulosExclusao;
+}
+const managedPairingEndpoint='https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair';
+function pairingEndpoint(configured){
+  if(!configured)return null;
+  const address=new URL(configured,location.href);
+  if(address.origin===location.origin&&['localhost','127.0.0.1'].includes(address.hostname)&&address.pathname==='/pair'&&!address.search&&!address.hash)return address;
+  if(location.origin==='https://thiiaggo08.github.io'&&location.pathname.startsWith('/Nos2/')&&address.href===managedPairingEndpoint)return address;
+  return null;
+}
 const store = {
   get(k, def){ try{ const v=localStorage.getItem("nos2."+k); return v==null?def:JSON.parse(v); }catch(e){ return def; } },
   set(k, v){ try{ localStorage.setItem("nos2."+k, JSON.stringify(v)); return true; }catch(e){ return false; } },
   del(k){ try{ localStorage.removeItem("nos2."+k); }catch(e){} },
   keys(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith("nos2.")) out.push(k); } }catch(e){} return out; },
   // D10: a cópia de recuperação sai antes de tudo e a época muda, para nenhuma carga ou aba antiga repovoar o perfil
-  wipe(){ return comTravaDados(async()=>{
+  wipe({localFirst=false}={}){ return comTravaDados(async()=>{
+    const [{wipePairingAndData},{openVault}]=await prepararExclusao();
+    const configured=document.querySelector('meta[name="nos2-relay-endpoint"]')?.content;
+    const endpoint=pairingEndpoint(configured);
+    return wipePairingAndData({storage:localStorage,vault:openVault(),locks:navigator.locks,endpoint,localFirst,eraseData:async()=>{
     trocarEpoca(";x");
     apagarInterno(recoveryKey);
     apagarInterno(QUARENTENA);
@@ -117,6 +143,7 @@ const store = {
       request.onerror=()=>reject(request.error);
       request.onblocked=()=>reject(Error("fotos-bloqueadas"));
     });
+    }});
   }); }
 };
 // Restore only the same local records as backupData. Never journal the PIN.
@@ -198,8 +225,10 @@ function recoverBackup(){
 }
 function commitBackup(obj){
   const next=validateBackup(obj);
+  if(lerBruto("nos2-sync-wipe-pending-v1")!==null)throw "wipe-pending";
   if(!lock.isUnlocked())throw "locked";
   if(lerBruto(recoveryKey)!==null)throw "journal";
+  if(obsoleta())throw "stale";
   const raw=embrulhar(snapshot(),lerBruto(EPOCA)||epocaAba);
   gravarInterno(recoveryKey,raw);
   try{
@@ -216,8 +245,8 @@ function commitBackup(obj){
 /* BUILD-024: com a trava obtida, o localStorage desta aba pode ainda não refletir o fim da restauração de outra aba
    (cópia de recuperação ou época ";r" visíveis por alguns milissegundos). Espera até 1 s antes de recusar por "journal". */
 async function aguardarOutraRestauracao(){ for(let i=0;i<20&&(lerBruto(recoveryKey)!==null||/;r$/.test(lerBruto(EPOCA)||""));i++) await new Promise(r=>setTimeout(r,50)); }
-async function restoreBackup(obj){
-  return comTravaDados(async()=>{ await aguardarOutraRestauracao(); return commitBackup(obj); });
+async function restoreBackup(obj,session=lock.generation()){
+  return comTravaDados(async()=>{ await aguardarOutraRestauracao(); if(lock.generation()!==session) throw "locked"; return commitBackup(obj); });
 }
 function migrate(){
   const meta=store.get("meta",null);
@@ -231,9 +260,10 @@ function avisarRestauracaoPendente(){
 }
 // Uma cópia de recuperação pode pertencer a uma aba suspensa. A mesma trava
 // protege a restauração, a recuperação e a exclusão, independentemente da idade.
-if(restauracaoPendente()){
+if(restauracaoPendente()&&lerBruto("nos2-sync-wipe-pending-v1")===null){
   document.documentElement.style.visibility="hidden";
   comTravaDados(()=>{
+    if(lerBruto("nos2-sync-wipe-pending-v1")!==null)return;
     if(lerBruto(recoveryKey)!==null) recoverBackup();
     if(emRestauracao(lerBruto(EPOCA))) trocarEpoca();
   }).then(()=>location.reload(),()=>avisarRestauracaoPendente());
@@ -274,14 +304,14 @@ async function copyText(t){
 /* ---------- baralhos sem repetição até esgotar ---------- */
 function createCycle(ids, {random=Math.random, checkpoint}={}) {
   if(!Array.isArray(ids)||!ids.length||ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length) throw Error('catalogo invalido');
-  ids=ids.slice(); const canonical=ids.slice().sort();
-  const validList=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(id=>ids.includes(id));
+  ids=ids.slice(); const canonical=ids.slice().sort(), catalogSet=new Set(ids);
+  const validList=a=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(id=>catalogSet.has(id));
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const r=random();if(!Number.isFinite(r)||r<0||r>=1)throw Error('aleatoriedade invalida');const j=Math.floor(r*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   let remaining=ids.slice(), cycle=1;
   if(checkpoint!==undefined){if(!checkpoint||checkpoint.version!==1||!validList(checkpoint.catalog)||JSON.stringify(checkpoint.catalog.slice().sort())!==JSON.stringify(canonical)||!validList(checkpoint.remaining)||!Number.isSafeInteger(checkpoint.cycle)||checkpoint.cycle<1)throw Error('checkpoint invalido');remaining=checkpoint.remaining.slice();cycle=checkpoint.cycle;}
   return Object.freeze({
     draw(count){if(!Number.isInteger(count)||count<1||count>ids.length)throw Error('quantidade invalida');let next=remaining.slice(), c=cycle, selected=[];
-      while(selected.length<count){if(!next.length){if(c===Number.MAX_SAFE_INTEGER)throw Error('limite de ciclos');c++;next=ids.slice();}const eligible=next.filter(id=>!selected.includes(id));if(!eligible.length)throw Error('estado inconsistente');const batch=shuffle(eligible).slice(0,count-selected.length);selected.push(...batch);next=next.filter(id=>!batch.includes(id));}
+      while(selected.length<count){if(!next.length){if(c===Number.MAX_SAFE_INTEGER)throw Error('limite de ciclos');c++;next=ids.slice();}const selectedSet=new Set(selected);const eligible=next.filter(id=>!selectedSet.has(id));if(!eligible.length)throw Error('estado inconsistente');const batch=shuffle(eligible).slice(0,count-selected.length);selected.push(...batch);const batchSet=new Set(batch);next=next.filter(id=>!batchSet.has(id));}
       remaining=next;cycle=c;return selected;
     },
     checkpoint(){return {version:1,catalog:canonical.slice(),remaining:remaining.slice(),cycle};}
@@ -291,27 +321,30 @@ function createCycle(ids, {random=Math.random, checkpoint}={}) {
 const deck={
   _all(){ return store.get("decks",{}); },
   draw(key, ids, filter){
-    ids=ids.map(String); const all=deck._all(); const st=all[key]||{r:null};
-    let rem=(st.r||ids.slice()).filter(x=>ids.includes(x));
-    let cand=filter?rem.filter(filter):rem;
-    if(!cand.length){ rem=ids.slice(); cand=filter?rem.filter(filter):rem; }
-    if(!cand.length) return null;
+    ids=[...new Set(ids.map(String))]; const idSet=new Set(ids), all=deck._all(); const st=all[key]||{r:null};
+    let rem=(Array.isArray(st.r)?[...new Set(st.r)]:ids.slice()).filter(x=>idSet.has(x));
+    const eligible=filter?ids.filter(filter):ids;
+    if(!eligible.length) return null;
+    const eligibleSet=new Set(eligible);let cand=rem.filter(x=>eligibleSet.has(x));
+    let cycle=Number.isSafeInteger(st.cycle)&&st.cycle>0?st.cycle:1;
+    if(!cand.length){ rem=[...new Set([...rem,...eligible])]; cand=eligible; cycle++; }
     const pick=cand[randInt(cand.length)];
     rem.splice(rem.indexOf(pick),1);
-    all[key]={r:rem}; store.set("decks",all); return pick;
+    all[key]={r:rem,cycle}; store.set("decks",all); return pick;
   },
   drawMany(key, ids, count){
-    ids=ids.map(String); const all=deck._all(); const st=all[key];
-    const remaining=st&&Array.isArray(st.r)?[...new Set(st.r.filter(x=>ids.includes(x)))]:ids.slice();
-    const cycle=createCycle(ids,{random:()=>randInt(4294967296)/4294967296,checkpoint:{version:1,catalog:ids.slice(),remaining,cycle:1}});
-    const selected=cycle.draw(count); all[key]={r:cycle.checkpoint().remaining};
+    ids=ids.map(String); const idSet=new Set(ids), all=deck._all(); const st=all[key];
+    const remaining=st&&Array.isArray(st.r)?[...new Set(st.r.filter(x=>idSet.has(x)))]:ids.slice();
+    const cycle=createCycle(ids,{random:()=>randInt(4294967296)/4294967296,checkpoint:{version:1,catalog:ids.slice(),remaining,cycle:st&&Number.isSafeInteger(st.cycle)&&st.cycle>0?st.cycle:1}});
+    const selected=cycle.draw(count), checkpoint=cycle.checkpoint(); all[key]={r:checkpoint.remaining,cycle:checkpoint.cycle};
     store.set("decks",all); return selected;
   },
-  remaining(key, ids, filter){ ids=ids.map(String); const st=deck._all()[key]; let rem=(st&&st.r?st.r:ids).filter(x=>ids.includes(x)); return filter?rem.filter(filter).length:rem.length; },
+  remaining(key, ids, filter){ ids=ids.map(String); const idSet=new Set(ids), st=deck._all()[key]; let rem=(st&&st.r?st.r:ids).filter(x=>idSet.has(x)); return filter?rem.filter(filter).length:rem.length; },
+  cycle(key){ const st=deck._all()[key];return st&&Number.isSafeInteger(st.cycle)&&st.cycle>0?st.cycle:1; },
   isFresh(key){ const st=deck._all()[key]; return !st||!st.r; },
   reset(key){ const all=deck._all(); delete all[key]; store.set("decks",all); },
   /* devolve itens ao sorteio (ex.: cartas puladas voltam depois da partida) */
-  putBack(key, ids){ const all=deck._all(), st=all[key]; if(!st||!st.r) return; ids.map(String).forEach(x=>{ if(!st.r.includes(x)) st.r.push(x); }); store.set("decks",all); }
+  putBack(key, ids){ const all=deck._all(), st=all[key]; if(!st||!st.r) return; const present=new Set(st.r); ids.map(String).forEach(x=>{ if(!present.has(x)){st.r.push(x);present.add(x);} }); store.set("decks",all); }
 };
 
 /* ---------- cripto (WebCrypto: PBKDF2 + AES-GCM) ---------- */
@@ -338,6 +371,7 @@ async function decrypt(code,pass,prefix){
   let raw; try{ raw=unb64u(code.slice(prefix.length)); }catch(e){ throw "formato"; }
   if(raw.length<30) throw "formato";
   const flag=raw[0], salt=raw.slice(1,17), iv=raw.slice(17,29), ct=raw.slice(29);
+  if(flag!==0&&flag!==1)throw "formato";
   let data; try{ const key=await deriveKey(pass,salt); data=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv,additionalData:te.encode(prefix)},key,ct)); }catch(e){ throw "senha"; }
   if(flag===1){ if(typeof DecompressionStream==="undefined") throw "formato"; data=await pipe(data,new DecompressionStream("deflate-raw")); }
   try{ return JSON.parse(td.decode(data)); }catch(e){ throw "formato"; }
@@ -362,10 +396,13 @@ const pin={
 };
 
 /* ---------- trava de sessão ---------- */
+let sessionGeneration=0;
 const lock={
-  isUnlocked(){ try{ if(sessionStorage.getItem("nos2.unlocked")!=="1") return false; const h=+sessionStorage.getItem("nos2.hiddenAt")||0; if(h&&Date.now()-h>LOCK_MS){ lock.lock(false); return false; } return true; }catch(e){ return false; } },
-  unlock(){ try{ sessionStorage.setItem("nos2.unlocked","1"); sessionStorage.removeItem("nos2.hiddenAt"); }catch(e){} },
+  generation(){ return sessionGeneration; },
+  isUnlocked(){ try{ if(lerBruto("nos2-sync-wipe-pending-v1")!==null||(excluida(lerBruto(EPOCA))&&lerBruto(EPOCA)!==epocaAba)) return false; if(sessionStorage.getItem("nos2.unlocked")!=="1") return false; const h=+sessionStorage.getItem("nos2.hiddenAt")||0; if(h&&Date.now()-h>LOCK_MS){ lock.lock(false); return false; } return true; }catch(e){ return false; } },
+  unlock(){ sessionGeneration++; try{ sessionStorage.setItem("nos2.unlocked","1"); sessionStorage.removeItem("nos2.hiddenAt"); }catch(e){} },
   lock(go){
+    sessionGeneration++;
     try{ sessionStorage.removeItem("nos2.unlocked"); sessionStorage.removeItem("nos2.hiddenAt"); }catch(e){}
     // Interrupção local, sem presumir identidade independente ou avançar jogos.
     try{ window.dispatchEvent(new Event("nos2:bloqueio")); }catch(e){}
@@ -392,7 +429,7 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
-const VERSAO="61"; // mesma numeração do service worker (sw.js)
+const VERSAO="66-aparelhos-candidata"; // mesma numeração do service worker (sw.js)
 /* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
 function avisoAtualizar(reg){
   if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
@@ -443,5 +480,5 @@ const podeEnviar=()=>!!navigator.share;
 async function compartilhar(texto){ try{ await navigator.share({text:texto}); return "ok"; }catch(e){ return e&&e.name==="AbortError"?"cancelou":"erro"; } }
 async function lerCopiado(){ try{ return (navigator.clipboard&&navigator.clipboard.readText)?String(await navigator.clipboard.readText()||""):""; }catch(e){ return ""; } }
 const sync={ obsoleta:()=>obsoleta(), aviso:()=>avisoConflito() };
-window.Nos2={VERSAO,sync,restoreBackup,podeEnviar,compartilhar,lerCopiado,pedirPersistencia,limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
+window.Nos2={VERSAO,pairingEndpoint,prepararExclusao,sync,restoreBackup,podeEnviar,compartilhar,lerCopiado,pedirPersistencia,limpa,tela,SCHEMA_VERSION,store,settings,esc,hash,rng,seededShuffle,randInt,copyText,deck,encrypt,decrypt,pin,lock,b64u,unb64u};
 })();

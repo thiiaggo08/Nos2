@@ -2,7 +2,8 @@
 <html lang="pt-BR" data-page="nosdois">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="nos2-relay-endpoint" content="https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nos2-relay-homologacao.thiiiaggo.workers.dev; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
@@ -163,18 +164,26 @@ body:has(#fantCard,#posCard){background:#101012}
 <section class="screen on" id="s-inicio">
   <div class="eyebrow">Só nós dois · +18</div>
   <h1>Nós Dois</h1>
-  <p>Cada um responde sozinho, no próprio celular. Depois vocês trocam um código, e o app mostra <b class="w">só o que encaixa dos dois lados</b>. Nos resultados de fantasias e posições, vocês veem apenas as coincidências.</p>
-  <svg style="display:block;margin:14px auto 4px" width="190" height="100" viewBox="0 0 200 110"><circle cx="75" cy="55" r="48" fill="none" stroke="#5a4e48" stroke-width="2"/><circle cx="125" cy="55" r="48" fill="none" stroke="#5a4e48" stroke-width="2"/><path d="M100 14 A48 48 0 0 1 100 96 A48 48 0 0 1 100 14Z" fill="#b8955a"/></svg>
-  <h2>Como funciona</h2>
+  <p>Respondam no próprio celular e descubram as coincidências. Compartilhamento conforme as opções da conexão.</p>
+  <div class="menu">
+    <button onclick="go('responder')"><small>01 · Sozinho</small><span>Responder</span><em>Interseção, Quem do Casal e Mapa do Corpo</em></button>
+    <button onclick="go('trocar')"><small>02 · Trocar</small><span>Conexão</span><em>Vincular ou trocar preferências</em></button>
+    <button onclick="go('matches')"><small>03 · Antes do encontro</small><span>Plano da noite</span><em>O que pode rolar, sugestões e limites de cada um</em></button>
+    <button onclick="go('jogar')"><small>04 · Juntos</small><span>Jogar</span><em>Noite guiada, Preliminares, Dado, Massagem</em></button>
+  </div>
+  <p id="nav-aviso" role="status" hidden>Para usar a conexão, defina a senha do casal em <a href="index.html#cfg" style="color:var(--gold)">Configurações</a>.</p>
+  <details class="g" id="ajuda-inicio"><summary>Como funciona</summary><div>
   <div class="steps" id="steps"></div>
   <div class="stepnav"><button onclick="passo(-1)" aria-label="Anterior">‹</button><div id="dots"></div><button onclick="passo(1)" aria-label="Próximo">›</button></div>
 
-  <h2>Configurar</h2>
+  </div></details>
+  <details class="g"><summary>Configurar encontro</summary><div>
   <div class="muted">Quem é você neste celular, os nomes, o pronome do par e a senha do casal ficam em <a href="index.html#cfg" style="color:var(--gold)">Configurações</a>, na página principal do Nós 2.</div>
-  <label>Data do encontro</label>
+  <label for="data">Data do encontro</label>
   <input type="date" id="data" style="width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font-size:16px;font-family:inherit;color-scheme:dark">
 
-  <h2>Guia rápido</h2>
+  </div></details>
+  <details class="g"><summary>Guia rápido e privacidade</summary><div>
   <style>
     details.g{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px}
     details.g summary{padding:14px;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
@@ -216,13 +225,7 @@ body:has(#fantCard,#posCard){background:#101012}
     <p>O app pede o PIN ao abrir e depois de 2 minutos fora da tela. Se alguém mexer no seu celular com o app aberto, vai ver suas respostas: toque em Trancar quando terminar.</p>
   </div></details>
 
-  <h2>Atalhos</h2>
-  <div class="menu">
-    <button onclick="go('responder')"><small>01 · Sozinho</small><span>Responder</span><em>Interseção, Quem do Casal e Mapa do Corpo</em></button>
-    <button onclick="go('trocar')"><small>02 · Trocar</small><span>Trocar códigos</span><em>Um código só com tudo que você respondeu</em></button>
-    <button onclick="go('matches')"><small>03 · Antes do encontro</small><span>Plano da noite</span><em>O que pode rolar, sugestões e limites de cada um</em></button>
-    <button onclick="go('jogar')"><small>04 · Juntos</small><span>Jogar</span><em>Noite guiada, Preliminares, Dado, Massagem</em></button>
-  </div>
+  </div></details>
 </section>
 
 <!-- ============ RESPONDER ============ -->
@@ -246,7 +249,7 @@ body:has(#fantCard,#posCard){background:#101012}
 <section class="screen" id="s-trocar">
   <div class="eyebrow">Sincronizar</div>
   <h1>Troca privada</h1>
-  <div id="trocaArea"></div>
+  <div id="pareamentoArea"></div><div id="trocaArea"></div>
 </section>
 
 <!-- ============ MATCHES ============ -->
@@ -288,13 +291,13 @@ body:has(#fantCard,#posCard){background:#101012}
 </div>
 
 <nav class="tabs">
-  <button data-t="inicio" class="on" onclick="go('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+  <button data-t="inicio" class="on" aria-current="page" onclick="go('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-t="responder" onclick="go('responder')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Responder</button>
   <button data-t="trocar" onclick="go('trocar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Trocar</button>
   <button data-t="matches" onclick="go('matches')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Encontro</button>
   <button data-t="jogar" onclick="go('jogar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Jogar</button>
 </nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 <div id="srLive" class="sr" aria-live="polite"></div>
 
 <script>
@@ -754,17 +757,21 @@ function toast(m){ const e=$("toast"); e.textContent=m; e.classList.add("on"); c
 /* ======================= NAVEGAÇÃO ======================= */
 function lerInicio(){ syncCfg(); st.data=$("data").value; salvar(); }
 function go(t){
+  if(!["inicio","responder","trocar","matches","jogar"].includes(t)) return;
+  if(ATIVO&&!PAUSADO) pausarAtividade();
   rolCiclo++;
   if(PAUSADO&&t==="jogar"){ ROT=PAUSADO.ROT||null; } else ROT=null;
   mcmFechar();
   lerInicio(); pararTimer();
-  if(t==="trocar" && !st.senha){ toast("Defina a senha do casal em Configurações"); t="inicio"; }
+  const needsPassword=t==="trocar" && !st.senha;
+  $("nav-aviso").hidden=!needsPassword;
+  if(needsPassword){ toast("Defina a senha do casal em Configurações"); t="inicio"; }
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id==="s-"+t));
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.t===t));
+  document.querySelectorAll(".tabs button").forEach(b=>{ const active=b.dataset.t===t; b.classList.toggle("on",active); if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
   if(t==="trocar") renderTroca();
   if(t==="matches") renderRes();
   if(t==="responder") renderResp();
-  if(t==="jogar"){ $("jogoMenu").style.display=""; $("jogoArea").style.display="none"; }
+  if(t==="jogar"){ if(PAUSADO) telaPausa(PAUSADO); else { $("jogoMenu").style.display=""; $("jogoArea").style.display="none"; } }
   window.scrollTo(0,0);
 }
 function setSeg(id,m){ document.querySelectorAll("#"+id+" button").forEach(b=>{ b.classList.toggle("on", b.dataset.m===m); b.setAttribute("aria-pressed", b.dataset.m===m); }); }
@@ -954,7 +961,7 @@ function proxRev(){ st.seq=Math.max((st.seq||0)+1,Date.now()); return st.seq; }
 /* 8.3: qualquer edição de resposta usada na comparação marca a data da edição */
 /* O aviso nasce de uma edição feita depois de existir uma troca e só some quando o par confirma
    (campo "ak" do código dele) ter aceitado um código seu gerado depois dessa edição. */
-function editou(){ st.rev=Date.now(); if(st.par){ st.pendente=true; st.rvAtual=null; } }
+function editou(){ st.rev=Date.now(); if(st.par){ st.pendente=true; st.rvAtual=null; } queueMicrotask(()=>window.dispatchEvent(new Event("nos2:preferencias-alteradas"))); }
 function respostasAlteradas(){ return !!(st.par&&st.pendente); }
 function avisoAlteradas(){ return respostasAlteradas()?`<div class="note" style="color:var(--txt)">Você alterou suas respostas. Façam uma nova troca para atualizar as coincidências.</div>`:""; }
 function ultimaTroca(){ if(!st.troca||!st.troca.aceito) return ""; const d=new Date(st.troca.aceito); return `<div class="muted" style="margin-top:6px">Última troca neste iPhone: ${d.toLocaleDateString("pt-BR")}, ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div>`; }
@@ -1305,7 +1312,9 @@ const ESQUENTA=[ // índice 0 = falta 1 dia
   "Mande uma foto de algo que lembre o encontro: o lugar, um vinho, uma vela.",
   "Respondam a Interseção, cada um no seu tempo e sem espiar.",
 ];
+function esquentaOcultar(valor){ st.esquentaOculto=valor===true; salvar(); renderRes(); }
 function esquentaHtml(dias){
+  if(st.esquentaOculto===true) return `<div class="gcard"><p>Esquenta oculto neste aparelho.</p><button class="btn ghost" onclick="esquentaOcultar(false)">Mostrar sugestões</button></div>`;
   let t, k;
   if(dias==null){ k="Esquenta"; t="Defina a data do encontro no Início para receber um desafio por dia."; }
   else if(dias<0) return "";
@@ -1314,9 +1323,9 @@ function esquentaHtml(dias){
   else { k=`Esquenta · faltam ${dias} ${dias===1?"dia":"dias"}`; t=ESQUENTA[dias-1]; }
   const desafio = dias!=null && dias>0 && dias<=ESQUENTA.length;
   window._esq=t;
-  return `<div class="gcard" style="margin-top:14px"><div class="k">${k}</div><div class="v" style="font-size:19px">${t}</div><div class="muted" style="margin-top:8px">O mesmo desafio para os dois, hoje.${desafio?" Escreva a mensagem com as suas palavras e mande onde quiser.":""}</div>${desafio?`<button class="btn ghost" onclick="Nos2.copyText(window._esq).then(ok=>toast(ok?'Texto copiado':'Não foi possível copiar'))">Copiar</button>`:""}</div>`;
+  return `<div class="gcard" style="margin-top:14px"><div class="k">${k}</div><div class="v" style="font-size:19px">${t}</div><div class="muted" style="margin-top:8px">Sugestão opcional, sem obrigação.${desafio?" Escreva a mensagem com as suas palavras e mande onde quiser.":""}</div>${desafio?`<button class="btn ghost" onclick="Nos2.copyText(window._esq).then(ok=>toast(ok?'Texto copiado':'Não foi possível copiar'))">Copiar</button>`:""}<button class="btn ghost" onclick="esquentaOcultar(true)">Ocultar sugestões</button></div>`;
 }
-function diasAte(d){ if(!d) return null; return Math.round((new Date(d+"T12:00")-new Date(new Date().toDateString()+" 12:00"))/864e5); }
+function diasAte(d){ if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const target=new Date(d+"T12:00"); if(!Number.isFinite(target.getTime())||target.getFullYear()!==+d.slice(0,4)||target.getMonth()+1!==+d.slice(5,7)||target.getDate()!==+d.slice(8,10)) return null; const now=new Date(); return Math.round((Date.UTC(target.getFullYear(),target.getMonth(),target.getDate())-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5); }
 
 function renderPlano(){
   const ms=calcMatches(), d=st.data||st.par.d;
@@ -1437,9 +1446,11 @@ window.addEventListener("nos2:bloqueio",pausarAtividade);
 
 /* ======================= JOGOS ======================= */
 function abrirJogo(j){
+  const jogos={dado:dadoInit,vd:vdInit,prel:prelInit,mass:massInit,cartas:cartasInit,mcm:mcmInit,quentes:quentesInit,pos:posInit,roleta:roletaInit};
+  if(!Object.prototype.hasOwnProperty.call(jogos,j)){ toast("Atividade indisponível."); return; }
   ATIVO=null; PAUSADO=null; Nos2.store.del("pausa");
   lerInicio(); $("jogoMenu").style.display="none"; const A=$("jogoArea"); A.style.display="";
-  ({dado:dadoInit,vd:vdInit,prel:prelInit,mass:massInit,cartas:cartasInit,mcm:mcmInit,quentes:quentesInit,pos:posInit,roleta:roletaInit})[j]();
+  jogos[j]();
   window.scrollTo(0,0);
 }
 function sairJogo(){ rolCiclo++; Nos2.tela.encerrar(); ATIVO=null; PAUSADO=null; Nos2.store.del("pausa"); mcmFechar(); pararTimer(); try{speechSynthesis.cancel();}catch(e){} if(ROT){ ROT.i++; return rotTela(); } $("jogoMenu").style.display=""; $("jogoArea").style.display="none"; }
@@ -1535,13 +1546,16 @@ function dadoRender(){
   <div class="note">Não curtiu? Passa. Travou? Pausa. Mudou de ideia? Encerra. Filmagem, terceiros e contato no pescoço ficam fora deste jogo.</div>`;
   A.innerHTML=h;
 }
-function dadoToque(i){ D.toques[i]=true; if(D.toques[0]&&D.toques[1]) dadoRolar(); else dadoRender(); }
+function dadoToque(i){ if(!D||D.res||![0,1].includes(i)||D.toques[i])return; D.toques[i]=true; if(D.toques[0]&&D.toques[1]) dadoRolar(); else dadoRender(); }
 function dadoRolar(){
+  if(!D||D.res||!D.toques.every(Boolean))return;
   D.res=sortearDado();
   if(!D.res){ pararTimer();D.toques=[false,false];dadoRender();toast("Nenhuma combinação disponível com as escolhas atuais.");return; }
   D.rodada++; dadoRender(); iniciarTimer(180,()=>toast("Tempo! Próxima rodada quando quiserem"));
 }
 function dadoPassar(){
+  if(!D||!D.res)return;
+  pararTimer();
   D.res=sortearDado();
   if(!D.res){ pararTimer();D.toques=[false,false];dadoRender();toast("Nenhuma combinação disponível com as escolhas atuais.");return; }
   dadoRender(); iniciarTimer(180,()=>toast("Tempo!"));
@@ -1594,6 +1608,7 @@ function prelInit(){
     <div class="two"><button class="btn gold" onclick="prelComecar(0)">${esc(eu())}</button><button class="btn gold" onclick="prelComecar(1)">${esc(ele())}</button></div>
   </div>
   <div class="note">Subir de nível exige os dois. Baixar, pausar ou encerrar exige só um.</div>`;
+  window.Nos2Conexao?.vincularPreliminares($("jogoArea"));
 }
 function prelComecar(quem){
   const sol=$("soltura").checked, max=+(document.querySelector("#prelDur .chip.on")||{dataset:{n:10}}).dataset.n;
@@ -2041,6 +2056,7 @@ function mudarRoleta(modo,categoria){
 }
 function posInit(){ rolModo="mutual";rolCategoria="todas";rolNivel=0;rolNovas=false;rolFase=rolSorte=null; $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Na hora</div><h1>Roleta das posições</h1>${comoHtml("pos",false)}<div id="rolArea"></div>`; renderRoletaPos(); }
 function renderRoletaPos(){ rolCiclo++; const [pool,origem]=posPool();
+  if(rolSorte&&rolFase!=="ok"&&!pool.some(p=>p.id===rolSorte)){rolSorte=null;rolFase=null;}
   const ls=[0,1,2,3].map(l=>`<button class="chip ${rolNivel===l?"on":""}" onclick="rolNivel=${l};rolSorte=null;renderRoletaPos()">${l?posNivelTxt(l):"Todos"}</button>`).join("");
   const p=rolSorte&&POS_BY[rolSorte];
   $("rolArea").innerHTML=`<div class="row" role="group" aria-label="Modo do sorteio">
@@ -2212,7 +2228,7 @@ function mcmClimaTela(){
    <button class="btn gold" onclick="mcmClima('fundo')">Pode aprofundar</button></div>`;
   window.scrollTo(0,0);
 }
-function mcmClima(op){ if(!K||K.fim||!K.escolhendo) return; K.clima=op; K.escolhendo=false; cartasTirar(); mcmRender(); window.scrollTo(0,0); }
+function mcmClima(op){ if(!K||K.fim||!K.escolhendo||!["leve","fundo"].includes(op)) return; K.clima=op; K.escolhendo=false; cartasTirar(); mcmRender(); window.scrollTo(0,0); }
 function mcmRestante(){ return K.modo&&K.t0?Math.max(0,MCM_MODOS[K.modo].min*60000-(Date.now()-K.t0)):0; }
 function mcmRelogio(){ const ms=mcmRestante(), s=Math.ceil(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
 function mcmTick(){
@@ -2249,7 +2265,7 @@ function mcmConcluir(n){
   cartasTirar(); mcmRender(); window.scrollTo(0,0);
 }
 function mcmPular(n){
-  if(!K||K.fim||K.escolhendo||K.tempoAcabou||!K.c||K.c.n!==n) return;
+  if(!K||K.fim||K.escolhendo||K.tempoAcabou||!K.c||K.c.n!==n||K.puladas.includes(n)||K.feitas.has(n)) return;
   K.puladas.push(n); cartasTirar(); mcmRender(); window.scrollTo(0,0);
 }
 function mcmFechar(){ if(K&&K.tid){ clearInterval(K.tid); K.tid=null; } }
@@ -2340,8 +2356,8 @@ function renderPassos(){
   $("dots").innerHTML=PASSOS.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
   $("steps").addEventListener("scroll",()=>{ const i=passoAtual(); document.querySelectorAll("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i)); },{passive:true});
 }
-function passoAtual(){ const s=$("steps"), w=s.firstElementChild.getBoundingClientRect().width+12; return Math.max(0,Math.min(PASSOS.length-1,Math.round(s.scrollLeft/w))); }
-function passo(d){ const s=$("steps"), i=Math.max(0,Math.min(PASSOS.length-1,passoAtual()+d)); s.children[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}); }
+function passoAtual(){ const s=$("steps"); if(!s?.firstElementChild || !s.firstElementChild.getBoundingClientRect().width) return 0; const w=s.firstElementChild.getBoundingClientRect().width+12; return Math.max(0,Math.min(PASSOS.length-1,Math.round(s.scrollLeft/w))); }
+function passo(d){ const s=$("steps"), i=Math.max(0,Math.min(PASSOS.length-1,passoAtual()+d)); s.children[i]?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",inline:"center",block:"nearest"}); }
 
 /* ======================= COMO JOGAR (ilustrado) ======================= */
 const fnt='font-family="-apple-system,sans-serif"';
@@ -2395,6 +2411,7 @@ fotosCarregar().then(()=>{ reRenderPos(); });
 renderPassos();
 renderThumbs();
 function porHash(){ const h=location.hash.slice(1);
+  if(["rot","mcm","massagem"].includes(h)&&(PAUSADO||ATIVO)){ go("jogar"); if(PAUSADO)return; }
   if(h==="planoentrada"){ Nos2.store.set("plano.entrada",Date.now()); go("matches"); return; }
   if(h==="rot"){ const r=Nos2.store.get("rot",null); Nos2.store.del("rot"); go("jogar"); if(r){ if(r.passos[r.i]&&r.passos[r.i].r==="entrada") Nos2.store.set("plano.entrada",Date.now()); ROT=r; ROT.i++; $("jogoMenu").style.display="none"; $("jogoArea").style.display=""; rotTela(); } return; }
   if(h==="jogar") go("jogar"); else if(h==="mcm"){ go("jogar"); abrirJogo("mcm"); } else if(h==="massagem"){ go("jogar"); abrirJogo("mass"); } else if(["responder","trocar","matches"].includes(h)) go(h); }
@@ -2403,6 +2420,29 @@ function porHash(){ const h=location.hash.slice(1);
   if(s&&s.pagina==="nosdois.html") Nos2.store.del("pausa");
   porHash(); })();
 window.addEventListener("hashchange",porHash);
+// The same-origin laboratory injects its endpoint into a private fixture.
+const relayEndpoint=document.querySelector('meta[name="nos2-relay-endpoint"]')?.content;
+if(relayEndpoint){
+  import('./js/sync/pairing.mjs').then(({mountPairing})=>{
+    const ids=new Set(BASE.map(item=>item.id));
+    function snapshot(){
+      const latest=Nos2.store.get("nd",{});
+      const side=Nos2.settings.get().me;
+      if(side!=="A"&&side!=="B") throw Error("Escolha seu jogador.");
+      const resp=Object.fromEntries(Object.entries(latest.resp||{}).filter(([id])=>ids.has(id)));
+      return tokensDe({resp,pos:Object.keys(latest.pos||{}).filter(id=>Object.hasOwn(POS_BY,id)&&[1,2].includes(latest.pos[id])),
+        mapa:latest.mapa||{},hora:latest.hora,quem:{},av:{},posRep:{}},side);
+    }
+    function titleFor(token){
+      const [kind,id,a,b]=token.split("|");
+      if(kind==="f"){const item=BASE.find(entry=>entry.id===id);return item&&(a!==undefined&&b!==undefined?item.t+" · A: "+item.r[+a]+" · B: "+item.r[+b]:item.t);}
+      if(kind==="p")return POS_BY[id]?.nome;
+      if(kind==="m")return ZONAS.find(entry=>entry.id===id)?.t;
+      if(kind==="h")return HORAS[+id];
+    }
+    mountPairing({endpoint:relayEndpoint,root:$("pareamentoArea"),manual:$("trocaArea"),snapshot,titleFor,psi:NosPSI});
+  }).catch(()=>toast("Não consegui abrir a sincronização local."));
+}
 </script>
 </body>
 </html>
