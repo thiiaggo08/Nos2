@@ -79,13 +79,7 @@ body{background:#101012}
 #v-home h2{font:clamp(26px,7vw,34px) Georgia;margin:12px 0}
 #v-home p{color:#e2d7d2;line-height:1.45;margin:12px 0}
 .n2tag{display:block;text-transform:uppercase;color:#dfbf84;font-size:11px;letter-spacing:1.7px;margin-top:20px}
-.n2panel{border:1px solid #493938;background:#231c20;border-radius:20px;padding:16px;margin:10px 0}
-.n2panel h3{font:23px Georgia;margin:0}
-.n2panel a,.n2dock a,.n2dock button{display:flex;align-items:center;min-height:48px;border:1px solid #755c55;border-radius:13px;padding:10px;color:inherit;text-decoration:none;font:inherit;box-sizing:border-box}
-#n2play{background:linear-gradient(140deg,#4a2637,#251b24);border-color:#c5a370;padding:19px}
-#n2play h3{font-size:29px}
-#n2play .n2tag{margin:0 0 12px}
-#n2play a{background:#d6ba85;color:#170f10;font-weight:bold;justify-content:center;margin-top:20px}
+.n2dock a,.n2dock button{display:flex;align-items:center;min-height:48px;border:1px solid #755c55;border-radius:13px;padding:10px;color:inherit;text-decoration:none;font:inherit;box-sizing:border-box}
 #v-home .menu{margin-top:10px}
 #v-home .menu a{background:#231c20;border-radius:18px}
 #v-home .n2dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);box-sizing:border-box;background:#151215;border-top:1px solid #503f3a;padding:7px 7px calc(7px + env(safe-area-inset-bottom));z-index:5}
@@ -112,18 +106,16 @@ body{background:#101012}
   <div id="avisos"></div>
   <span class="n2tag">Nós 2</span>
   <h2>Nosso mundo particular</h2><p>Um espaço só de vocês.</p>
-  <div class="n2panel" id="n2play"><span class="n2tag">Um momento a dois</span><h3>Jogar agora</h3><p>Escolham o ritmo de hoje.</p><a href="nosdois.html#jogar">Explorar jogos</a></div>
-  <div class="n2panel"><h3>Nosso próximo encontro</h3><p>Combinem o que faz sentido para os dois.</p><a href="nosdois.html#matches">Planejar encontro</a></div>
   <nav class="menu" aria-label="Experiências">
     <a href="espero.html" style="--faixa:#a31d40;--cor:#e8909f"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Espero Você</b><span>missões secretas</span></div></a>
     <a href="nosdois.html" style="--faixa:#b8955a;--cor:#c9a26a"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><b>Nós Dois</b><span>desejos em comum e plano da noite</span></div></a>
     <a href="conversa.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg></i><div><b>Conversa</b><span>para conversar com calma</span></div></a>
     <a href="rituais.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 2.5 3.8 1.6 5.2a1.9 1.9 0 0 1-3.2 0C9.5 6.8 10 5.2 12 3z"/><rect x="9" y="11" width="6" height="10" rx="1"/></svg></i><div><b>Rituais</b><span>momentos guiados do casal</span></div></a>
-    <a href="cartas.html" style="--faixa:#b8955a;--cor:#d6ba85"><i class="ico" aria-hidden="true">◇</i><div><b>Cartas</b><span>orientações de áudio</span></div></a>
-    <a href="massagens.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><div><b>Massagens</b><span>bem-estar</span></div></a>
+    <a href="nosdois.html#cartas" style="--faixa:#b8955a;--cor:#d6ba85"><i class="ico" aria-hidden="true">◇</i><div><b>Cartas</b><span>Escolher baralho</span></div></a>
+    <a href="nosdois.html#massagem" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><div><b>Massagens</b><span>Abrir massagem guiada</span></div></a>
   </nav>
   <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
-  <nav class="n2dock" aria-label="Principal"><button data-go="home" aria-current="page"><span aria-hidden="true">⌂</span>Início</button><a href="nosdois.html#jogar"><span aria-hidden="true">◇</span>Jogos</a><a href="nosdois.html#responder"><span aria-hidden="true">♡</span>Conexão</a><button data-go="cfg"><span aria-hidden="true">•••</span>Mais</button></nav>
+  <nav class="n2dock" aria-label="Principal"><button data-go="home" aria-current="page"><span aria-hidden="true">⌂</span>Início</button><a href="nosdois.html#jogar"><span aria-hidden="true">◇</span>Jogos</a><a href="nosdois.html#trocar"><span aria-hidden="true">♡</span>Conexão</a><button data-go="cfg"><span aria-hidden="true">•••</span>Mais</button></nav>
 </section>
 
 <!-- CONFIGURAÇÕES -->
@@ -261,11 +253,9 @@ async function press(k){
   } finally { busy=false; }
 }
 function afterUnlock(){
-  if(!settings.ready()){ show("cfg"); $("cfgMsg").textContent="Configure o app para começar."; return; }
   let r=null; try{ r=sessionStorage.getItem("nos2.retorno"); sessionStorage.removeItem("nos2.retorno"); }catch(e){}
   if(r&&/^[a-z]+\.html(\?[\w=&%.#-]*)?(#[a-z]+)?$/i.test(r)&&!/^index\.html/.test(r)){ location.replace("./"+r); return; } // volta para onde estava
-  const h=location.hash.slice(1);
-  show(["cfg","como"].includes(h)?h:"home");
+  showEntrada();
 }
 let wipeArm=0;
 function forgot(){
@@ -285,10 +275,17 @@ function pendingWipe(){
   $('retryWipe').onclick=()=>apagarDados($('retryWipe'));
   return true;
 }
+function showEntrada(){
+  const page=location.hash.slice(1);
+  if(page==="cfg"||page==="como"){
+    history.replaceState(history.state,"",location.pathname+location.search);
+    show(page);
+  } else show("home");
+}
 function start(){
   if(pendingWipe()) return;
   if(!pin.exists()){ show("pin"); setPinMode("create","Crie um PIN de 4 dígitos"); return; }
-  if(lock.isUnlocked()){ const h=location.hash.slice(1); show(["cfg","como"].includes(h)?h:"home"); return; }
+  if(lock.isUnlocked()){ showEntrada(); return; }
   show("pin"); setPinMode("enter","Digite o PIN"); if(waiting()) runWait();
 }
 window.Nos2Index={recheck(){ if(pendingWipe()) return; if(!$("v-pin").classList.contains("on")&&!lock.isUnlocked()){ show("pin"); setPinMode("enter","Digite o PIN"); } }};

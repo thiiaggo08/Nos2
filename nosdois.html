@@ -167,7 +167,7 @@ body:has(#fantCard,#posCard){background:#101012}
   <p>Respondam no próprio celular e descubram as coincidências. Compartilhamento conforme as opções da conexão.</p>
   <div class="menu">
     <button onclick="go('responder')"><small>01 · Sozinho</small><span>Responder</span><em>Interseção, Quem do Casal e Mapa do Corpo</em></button>
-    <button onclick="go('trocar')"><small>02 · Trocar</small><span>Conexão</span><em>Vincular ou trocar preferências</em></button>
+    <button onclick="go('trocar')"><small>02 · Aparelhos</small><span>Conexão</span><em>Parear e sincronizar preferências</em></button>
     <button onclick="go('matches')"><small>03 · Antes do encontro</small><span>Plano da noite</span><em>O que pode rolar, sugestões e limites de cada um</em></button>
     <button onclick="go('jogar')"><small>04 · Juntos</small><span>Jogar</span><em>Noite guiada, Preliminares, Dado, Massagem</em></button>
   </div>
@@ -248,7 +248,7 @@ body:has(#fantCard,#posCard){background:#101012}
 <!-- ============ TROCAR ============ -->
 <section class="screen" id="s-trocar">
   <div class="eyebrow">Sincronizar</div>
-  <h1>Troca privada</h1>
+  <h1>Conexão</h1>
   <div id="pareamentoArea"></div><div id="trocaArea"></div>
 </section>
 
@@ -293,7 +293,7 @@ body:has(#fantCard,#posCard){background:#101012}
 <nav class="tabs">
   <button data-t="inicio" class="on" aria-current="page" onclick="go('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
   <button data-t="responder" onclick="go('responder')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Responder</button>
-  <button data-t="trocar" onclick="go('trocar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Trocar</button>
+  <button data-t="trocar" onclick="go('trocar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Conexão</button>
   <button data-t="matches" onclick="go('matches')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Encontro</button>
   <button data-t="jogar" onclick="go('jogar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Jogar</button>
 </nav>
@@ -782,14 +782,14 @@ function modoResp(m){ mResp=m; setSeg("segResp",m); renderResp(); window.scrollT
 function renderResp(){
   const L=$("lista"); L.innerHTML="";
   if(mResp==="inter"&&fantVista==="cartas"){
-    $("respIntro").innerHTML=`<details class="note"><summary>Uma fantasia por vez · “Passo” nunca é revelado</summary>Toparia, Quero e Quero muito contam como sim. Deslize ou use os botões.</details>`;
+    $("respIntro").textContent="";
     renderFantCartas(L);
   } else if(mResp==="quem"&&quemVista==="cartas"){
     $("respIntro").innerHTML=`<div class="note">Responda do seu ponto de vista: <b class="w">Eu</b> = você, <b class="w">${esc(parCurto())}</b> = seu par. Um toque e vem a próxima.</div>`;
     renderQuemCartas(L);
   } else if(mResp==="inter"){
     const resp=it=>(it.hora?st.hora!=null:!!st.resp[it.id])?"sim":"nao", tudo=todos();
-    $("respIntro").innerHTML=abasResp("lista","fantVista")+`<div class="note">“Passo” nunca é revelado. Toparia, Quero e Quero muito contam como sim. Em algumas fantasias você escolhe também o seu papel.</div>`+
+    $("respIntro").innerHTML=abasResp("lista","fantVista")+
       chipsFiltro("respInter",[["todas","Todas",tudo.length],["nao","Sem resposta",tudo.filter(i=>resp(i)==="nao").length],["sim","Respondidas",tudo.filter(i=>resp(i)==="sim").length]]);
     CATALOGO.forEach(cat=>{
       const its=cat.itens.filter(it=>filtroOk("respInter",resp(it))); if(!its.length) return;
@@ -804,6 +804,11 @@ function renderResp(){
     const f=document.createElement("div"); f.className="item";
     f.innerHTML=`<input type="text" id="novaFant" placeholder="Escreva uma fantasia sua" maxlength="90"><button class="btn gold" onclick="addCustom()">Adicionar</button>`;
     d.appendChild(f); L.appendChild(d);
+    const legenda=document.createElement("p");
+    legenda.className="muted";
+    legenda.style.fontSize="13px";
+    legenda.textContent="Passo fica privado. Toparia, Quero e Quero muito entram na comparação.";
+    L.appendChild(legenda);
   } else if(mResp==="quem"){
     const rq=q=>st.quem[q.id]!=null?"sim":"nao";
     $("respIntro").innerHTML=abasResp("lista","quemVista")+`<div class="note">Responda do seu ponto de vista: <b class="w">Eu</b> = você, <b class="w">${esc(parCurto())}</b> = seu par. Depois da troca, as respostas dos dois aparecem lado a lado, com uma etiqueta.</div>`+
@@ -2411,10 +2416,10 @@ fotosCarregar().then(()=>{ reRenderPos(); });
 renderPassos();
 renderThumbs();
 function porHash(){ const h=location.hash.slice(1);
-  if(["rot","mcm","massagem"].includes(h)&&(PAUSADO||ATIVO)){ go("jogar"); if(PAUSADO)return; }
+  if(["rot","mcm","massagem","cartas"].includes(h)&&(PAUSADO||ATIVO)){ go("jogar"); if(PAUSADO)return; }
   if(h==="planoentrada"){ Nos2.store.set("plano.entrada",Date.now()); go("matches"); return; }
   if(h==="rot"){ const r=Nos2.store.get("rot",null); Nos2.store.del("rot"); go("jogar"); if(r){ if(r.passos[r.i]&&r.passos[r.i].r==="entrada") Nos2.store.set("plano.entrada",Date.now()); ROT=r; ROT.i++; $("jogoMenu").style.display="none"; $("jogoArea").style.display=""; rotTela(); } return; }
-  if(h==="jogar") go("jogar"); else if(h==="mcm"){ go("jogar"); abrirJogo("mcm"); } else if(h==="massagem"){ go("jogar"); abrirJogo("mass"); } else if(["responder","trocar","matches"].includes(h)) go(h); }
+  if(h==="jogar") go("jogar"); else if(h==="mcm"){ go("jogar"); abrirJogo("mcm"); } else if(h==="massagem"||h==="cartas"){ go("jogar"); abrirJogo(h==="massagem"?"mass":"cartas"); } else if(["responder","trocar","matches"].includes(h)) go(h); }
 (function(){ const s=Nos2.store.get("pausa",null); // atividade pausada (até 12 h), inclusive depois do PIN: tem prioridade sobre o atalho do endereço
   if(s&&s.pagina==="nosdois.html"&&s.savedAt&&Date.now()-s.savedAt<12*3600*1000){ PAUSADO=s; go("jogar"); telaPausa(s); return; }
   if(s&&s.pagina==="nosdois.html") Nos2.store.del("pausa");
