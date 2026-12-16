@@ -89,6 +89,30 @@
   .menu button em{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:4px}
   .game{background:var(--deep);border:1px solid #4a2a30;border-radius:16px;padding:18px;margin-top:12px}
   .gcard{background:#120d0e;border:1px solid #5a3a3f;border-radius:14px;padding:22px 18px;margin:12px 0;text-align:center;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+
+  .quentes-premium{padding:18px 14px;background:radial-gradient(ellipse at top,#153731 0,transparent 48%),linear-gradient(155deg,#110e10 30%,#40131e 72%,#160d10);border:1px solid #9b7447;border-radius:20px;text-align:center}
+  .quentes-premium h1{margin:5px 0 8px}
+  .quentes-marca{display:block;color:#e1bc78;font:29px Georgia,serif;line-height:1;margin:8px auto 12px}
+  .quentes-leque{display:grid;place-items:center;margin:14px auto 19px}
+  .quentes-leque img{grid-area:1/1;width:clamp(68px,24vw,126px);height:auto;border-radius:9px;box-shadow:0 7px 15px #000}
+  .quentes-leque img:first-child{transform:translateX(-51%) rotate(-14deg)}
+  .quentes-leque img:nth-child(2){transform:translateX(51%) rotate(14deg)}
+  .quentes-leque img:last-child{z-index:1}
+  .quentes-niveis{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border:0;padding:0;margin:12px 0}
+  .quentes-niveis legend{font-family:Georgia,serif;padding:0 8px}
+  .quentes-niveis label{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #91614b;border-radius:9px;padding:8px;min-height:44px}
+  .quentes-niveis label:has(:checked){border-color:#e1bc78;background:#581a28}
+  .quentes-premium .check{text-align:left;margin:10px 0;padding:10px;background:#291318;border:1px solid #91614b;border-radius:10px}
+  .quentes-vez{display:table;margin:10px auto;color:#fff0dd;background:#421823;border:1px solid #91614b;border-radius:999px;padding:5px 14px}
+  .gcard.quentes-frente{position:relative;isolation:isolate;min-height:240px;padding:16px 16px 48px;background:#38151f;border:2px solid #caa268;border-radius:17px;box-shadow:inset 0 0 0 3px #421e25,inset 0 0 0 4px #9b7447,0 8px 18px #10080a;overflow:hidden;color:#fff0dd}
+  .quentes-frente::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#35142070,#351420 75%),url(./media/cartas/quentes-236e.jpg) center 32%/cover}
+  .quentes-frente .v{font-size:clamp(19px,5.5vw,29px);overflow-wrap:anywhere}
+  .quentes-numero{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border:1px solid #caa268;border-radius:6px;padding:2px 7px;color:#ffe2aa}
+  .quentes-controles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .quentes-controles button{flex:1 1 128px}
+  .resposta-acessivel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .resposta-acessivel select{max-width:100%;min-height:44px;font-size:16px}
+  @media (prefers-reduced-motion:no-preference){.quentes-frente{animation:quentes-revelar .24s ease-out both}@keyframes quentes-revelar{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}}
   .gcard .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
   .gcard .v{font-family:Georgia,serif;font-size:22px;line-height:1.3}
   .dice{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
@@ -155,7 +179,7 @@ body:has(#fantCard,#posCard){background:#101012}
 #lista:has(#fantCard,#posCard) .acoes-fixas button{min-height:46px;margin:0}
 #lista:has(#posCard) .acoes-fixas button:last-child:nth-child(odd){grid-column:1/-1}
 #bar{background:#d6ba85}
-</style></head>
+</style><link rel="stylesheet" href="./css/cartas-premium.css"></head>
 <body>
 <div class="wrap">
 <div class="topbar"><a href="index.html">‹ Nós 2</a><button onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
@@ -821,7 +845,7 @@ function renderResp(){
       L.appendChild(d);
     });
   } else if(mResp==="pos"){
-    $("respIntro").innerHTML=`<details class="note"><summary>Deslize: ♥ Topo · ↑ Tentar · ✕ Agora não</summary>Seu par só vê as que os dois marcarem como Topo ou Tentar. “Agora não” fica só com você.</details>`;
+    $("respIntro").innerHTML=`<details class="note"><summary>Deslize: → Topo · ↑ Tentar · ← Agora não · ↓ Pular</summary>Seu par só vê as que os dois marcarem como Topo ou Tentar. “Agora não” fica só com você.</details>`;
     renderPosLista(L);
   } else if(mResp==="sug"){
     $("respIntro").innerHTML=`<div class="note">Diferente do resto, os recados <b class="w">aparecem inteiros para seu par</b> no Plano da noite. Escreva só o que você quer que ele(a) leia.</div>`;
@@ -869,7 +893,7 @@ function renderFantCartas(L){
     ${it.d?`<div class="d" style="margin-top:8px">${it.d}</div>`:""}${it.de?`<div class="d" style="margin-top:6px">Ideia de ${esc(mine?eu():ele())}</div>`:""}
     ${it.r?`<div class="muted" style="margin-top:8px;font-size:12px">Depois você escolhe o papel: ${esc(it.r[0])} ou ${esc(it.r[1])}</div>`:""}
     ${cat&&cat.nota?`<details style="margin-top:10px;text-align:left"><summary class="muted">Cuidados desta categoria</summary><div class="d" style="margin-top:6px">${cat.nota}</div></details>`:""}</div>
-   <div class="acoes-fixas"><div class="row" style="margin-top:0"><button class="chip pass" style="padding:12px 2px" onclick="fantMarcar('${it.id}',0)">✕ Passo</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',1)">↓ Toparia</button><button class="chip" style="padding:12px 2px" onclick="fantMarcar('${it.id}',2)">↑ Quero</button><button class="chip on" style="padding:12px 2px" onclick="fantMarcar('${it.id}',3)">♥ Quero muito</button></div></div>
+   <details class="note"><summary>Responder sem deslizar</summary><form class="resposta-acessivel" onsubmit="event.preventDefault();fantMarcar('${it.id}',Number(this.elements.resposta.value))"><label>Classificação <select name="resposta" required><option value="">Selecione</option><option value="0">Passo</option><option value="1">Toparia</option><option value="2">Quero</option><option value="3">Quero muito</option></select></label><button class="chip" type="submit">Confirmar</button></form></details>
    <div class="row"><button class="chip" onclick="fantPular('${it.id}')">Pular por enquanto</button><button class="chip" ${fantHist.length?"":"disabled style='opacity:.4'"} onclick="fantDesfazer()">Desfazer</button></div><small class="muted">Desfazer vale até recarregar esta página.</small>
    <p class="muted" style="font-size:13px">Deslize: <b class="w">→</b> Quero muito · <b class="w">↑</b> Quero · <b class="w">↓</b> Toparia · <b class="w">←</b> Passo. “Passo” nunca é revelado.</p>`;
   L.innerHTML=h; fantGestos(it.id);
@@ -1579,7 +1603,7 @@ function vdRender(){
     h+=`<div class="gcard"><div class="k">Vez de ${vdNome(V.vez)}</div><div class="v">Verdade ou desafio?</div></div>
     <div class="two"><button class="btn gold" onclick="vdTirar('v')">Verdade</button><button class="btn primary" onclick="vdTirar('d')">Desafio</button></div>`;
   } else {
-    h+=`<div class="gcard"><div class="k">${V.carta.tipo==="v"?"Verdade":"Desafio"} · ${vdNome(V.vez)}</div><div class="v">${V.carta.t}</div></div>
+    h+=`<div class="gcard carta-premium" data-baralho="verdade"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${V.carta.tipo==="v"?"Verdade":"Desafio"} · ${vdNome(V.vez)}</div><div class="v">${V.carta.t}</div></div>
     <div class="two"><button class="btn gold" onclick="vdFeito()">Feito</button><button class="btn ghost" onclick="vdFeito()">Passo</button></div>
     <p class="muted" style="text-align:center">Passar encerra a rodada sem castigo.</p>`;
   }
@@ -1601,6 +1625,7 @@ function vdBaixar(){ V.nivel--; V.subir=[false,false]; V.carta=null; toast("Nív
 /* ---- Preliminares ---- */
 let P;
 function prelInit(){
+  Nos2Media.reset();
   $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Jogo 3</div><h1>Preliminares</h1>${comoHtml("prel",true)}
   <div class="game">
     <div class="muted">Duração</div>
@@ -1655,7 +1680,7 @@ function prelRender(){
     <button class="btn primary" onclick="pararTimer();prelProxima()">Próxima carta</button>
     <button class="btn ghost" id="btnPausa" onclick="pausarTimer()">${T&&!T.run?"Continuar":"Pausar"}</button>`;
   } else {
-    h+=`<div class="gcard" style="min-height:220px;position:relative"><div class="k">${esc(quemC)} conduz · ${esc(quemR)} recebe</div><div class="v">${c.t}</div>
+    h+=`<div class="gcard carta-premium" data-baralho="preliminares" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${esc(quemC)} conduz · ${esc(quemR)} recebe</div><div class="v">${c.t}</div>
       ${c.d?`<div class="muted" style="margin-top:10px;font-size:14px">${c.d}</div>`:""}${c.v?`<div class="muted" style="margin-top:6px;font-size:12px">Só com a soltura rápida combinada</div>`:""}
       <div style="position:absolute;right:14px;bottom:12px">${dots(c.nivel)}</div>
       <button onclick="prelFav()" aria-label="Favoritar" style="position:absolute;left:10px;bottom:6px;background:none;border:0;font-size:22px;color:${fav?"#c43a52":"#5a4e48"}">${fav?"♥":"♡"}</button></div>
@@ -1766,6 +1791,7 @@ function mapaCorpo(titulo){
 const TECNICAS=[["Deslize","mãos espalmadas, movimento longo e contínuo; serve para começar e terminar."],["Amassamento","como sovar pão, em músculos grandes (coxas, bunda, ombros)."],["Polegares","pressão em círculos pequenos: pés, mãos, lados da coluna."],["Antebraço","deslize largo e firme nas costas; descansa as mãos."],["Toque de pena","só a ponta dos dedos ou das unhas, bem leve; arrepia."]];
 let M;
 function massInit(){
+  Nos2Media.reset();
   const mins=k=>Math.round(MASSAGENS[k].steps.reduce((a,b)=>a+b.s,0)/60);
   $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Jogo 4</div><h1>Massagem guiada</h1>${comoHtml("mass",false)}
   <details class="g"><summary>Preparação e cuidados (vale para todas)</summary><div>
@@ -1800,8 +1826,7 @@ function massComecar(tipo,quem,ambos){
     <div class="row" style="flex-wrap:wrap">${Object.entries(REGIAO_NOME).map(([k,t])=>`<button class="chip" style="flex:0 0 auto;padding:8px 10px" onclick="massEvitar('${k}',this)">${t}</button>`).join("")}</div></div>
    <button class="btn primary" onclick="massIniciar()">Começar a massagem</button></div>`;
 }
-let AC=null;
-function sino(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=660; g.gain.setValueAtTime(.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+.02); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+1.6); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+1.7); }catch(e){} }
+function sino(){ Nos2Media.tone(); }
 function falar(t){ if(st.voz===false) return; Nos2Media.speak(t); }
 function calar(){ Nos2Media.cancelSpeech(); }
 function massIniciar(){ Nos2.tela.iniciarSessao(); const v=$("vozOn"); st.voz=v?v.checked:true; salvar(); sino(); massEtapa(); }
@@ -2002,7 +2027,7 @@ function renderPosLista(L){
      <div class="d" style="color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div>
      <div style="margin-top:10px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="d" style="margin-top:6px"><b class="w">Dica:</b> ${esc(p.t)}</div>`:""}
      ${FOTO[p.id]?"":`<label class="chip" style="display:block;text-align:center;margin-top:10px;cursor:pointer">Adicionar foto<input type="file" accept="image/*" style="display:none" onchange="fotoDaGaleria('${p.id}',this)"></label>`}</div>
-   <div class="acoes-fixas"><div class="row" style="margin-top:0"><button class="chip pass" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',0)">✕ Agora não</button><button class="chip" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',1)">↑ Tentar</button><button class="chip on" style="font-size:15px;padding:12px 4px" onclick="posMarcar('${p.id}',2)">♥ Topo</button></div></div>
+   <details class="note"><summary>Responder sem deslizar</summary><form class="resposta-acessivel" onsubmit="event.preventDefault();posMarcar('${p.id}',Number(this.elements.resposta.value))"><label>Classificação <select name="resposta" required><option value="">Selecione</option><option value="0">Agora não</option><option value="1">Tentar</option><option value="2">Topo</option></select></label><button class="chip" type="submit">Confirmar</button></form></details>
    <div class="row"><button class="chip" onclick="posPular('${p.id}')">Pular por enquanto</button><button class="chip" ${posHist.length?"":"disabled style='opacity:.4'"} onclick="posDesfazer()">Desfazer</button></div><small class="muted">Desfazer vale até recarregar esta página.</small>
 `;
   L.innerHTML=h+`</div>`; if(p) posGestos(p.id);
@@ -2031,8 +2056,8 @@ function posGestos(id){ const c=$("posCard"), selo=$("posSelo"); if(!c) return; 
   const sel=(t,cor,o)=>{ selo.textContent=t; selo.style.background=cor; selo.style.opacity=o; };
   c.addEventListener("pointerdown",e=>{ if(ativo!==null || e.target.closest("label,input,button")) return; ativo=e.pointerId; x0=e.clientX; y0=e.clientY; c.style.transition="none"; try{c.setPointerCapture(e.pointerId);}catch(_){ cancelar(e); } });
   c.addEventListener("pointermove",e=>{ if(ativo!==e.pointerId) return; dx=e.clientX-x0; dy=e.clientY-y0; c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/20}deg)`;
-    const o=Math.min(1,Math.max(Math.abs(dx),-dy)/90);
-    if(-dy>Math.abs(dx)) sel("↑ TENTAR","#b8955a",o); else if(dx>0) sel("♥ TOPO","#9e2a3c",o); else sel("✕ AGORA NÃO","#444",o); });
+    const o=Math.min(1,Math.max(Math.abs(dx),Math.abs(dy))/90);
+    if(dy>Math.abs(dx)) sel("↓ PULAR","#5a4e48",o); else if(-dy>Math.abs(dx)) sel("↑ TENTAR","#b8955a",o); else if(dx>0) sel("♥ TOPO","#9e2a3c",o); else sel("✕ AGORA NÃO","#444",o); });
   const cancelar=e=>{
     if(ativo!==e.pointerId) return;
     ativo=x0=y0=null; dx=dy=0;
@@ -2040,7 +2065,7 @@ function posGestos(id){ const c=$("posCard"), selo=$("posSelo"); if(!c) return; 
     selo.style.opacity=0; selo.textContent="";
   };
   const fim=e=>{ if(ativo!==e.pointerId) return; ativo=x0=null; c.style.transition="transform .2s";
-    if(-dy>90&&-dy>Math.abs(dx)) return posMarcar(id,1); if(dx>90) return posMarcar(id,2); if(dx<-90) return posMarcar(id,0);
+    if(dy>90&&dy>Math.abs(dx)) return posPular(id); if(-dy>90&&-dy>Math.abs(dx)) return posMarcar(id,1); if(dx>90) return posMarcar(id,2); if(dx<-90) return posMarcar(id,0);
     c.style.transform=""; selo.style.opacity=0; dx=dy=0; };
   c.addEventListener("pointerup",fim); c.addEventListener("pointercancel",cancelar); c.addEventListener("lostpointercapture",cancelar); }
 function reRenderPos(){ const box=$("posBox"); if(box) renderPosLista(box.parentElement); else if($("rolArea")) renderRoletaPos(); }
@@ -2072,7 +2097,7 @@ function renderRoletaPos(){ rolCiclo++; const [pool,origem]=posPool();
    ${pool.length?"":'<p class="note" role="status">Nenhuma escolha disponível. Revise os filtros ou as respostas.</p>'}
    <p style="margin-bottom:4px">Escolha o nível:</p><div class="row" style="margin-top:0">${ls}</div>
    <label class="check"><input type="checkbox" ${rolNovas?"checked":""} onchange="rolNovas=this.checked;rolSorte=null;renderRoletaPos()"> <span>Só as que ainda não fizemos</span></label>
-   <div class="game"><div class="gcard" id="rolCard">${p?`<div style="display:flex;justify-content:center;margin-bottom:8px">${posImg(p.id,280,216)}</div><div class="k">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div><div class="v">${esc(p.nome)}</div><div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="muted" style="margin-top:6px">${esc(p.t)}</div>`:""}`:`<div class="k">Sorteio ${origem}</div><div class="v">?</div><div class="muted">${pool.length} posições na roleta</div>`}</div>
+   <div class="game"><div class="gcard carta-premium" data-baralho="posicoes" id="rolCard"><span class="carta-premium-marca" aria-hidden="true">◎</span>${p?`<div style="display:flex;justify-content:center;margin-bottom:8px">${posImg(p.id,280,216)}</div><div class="k">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div><div class="v">${esc(p.nome)}</div><div style="margin-top:8px;font-size:14px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="muted" style="margin-top:6px">${esc(p.t)}</div>`:""}`:`<div class="k">Sorteio ${origem}</div><div class="v">?</div><div class="muted">${pool.length} posições na roleta</div>`}</div>
    ${p&&rolModo==="mutual"?(rolFase==="avaliar"?`<p style="margin:12px 0 4px;text-align:center">Vocês repetiriam?</p><div class="two"><button class="btn gold" onclick="posFizemos('${p.id}',1);rolFase='ok';renderRoletaPos()">Repetiria</button><button class="btn ghost" onclick="posFizemos('${p.id}',0);rolFase='ok';renderRoletaPos()">Não repetiria</button></div>`
      :rolFase==="ok"?`<div class="note" style="text-align:center">✓ Marcado. Vai junto no próximo código para ${esc(ele())}.</div>`
      :`<div class="two" style="margin-top:12px"><button class="btn gold" onclick="rolFase='avaliar';renderRoletaPos()">✓ Fizemos</button><button class="btn ghost" onclick="rolSorte=null;rolFase=null;renderRoletaPos()">Não deu</button></div>`):""}
@@ -2151,9 +2176,16 @@ function cartasInit(){
 }
 function quentesInit(){
   mcmFechar();
-  $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Esquentar</div><h1>Cartas quentes</h1>
-  <div class="game"><label class="check"><input type="checkbox" id="qSo" checked> <span><b class="w">Só o que os dois marcaram</b> · oral, venda, brinquedo, gelo, mãos presas e ordens só aparecem se forem match.</span></label><div class="muted">${QUENTES.length} ações · até que nível?</div>
-   <div class="two"><button class="btn ghost" onclick="cartasComecar('q',1)">Leve</button><button class="btn ghost" onclick="cartasComecar('q',2)">Quente</button><button class="btn primary" onclick="cartasComecar('q',3)">Ousado</button></div></div>`;
+  const verso='<img src="./media/cartas/quentes-236b.jpg" alt="" width="205" height="387">';
+  $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium">
+    <div class="eyebrow">Esquentar</div><h1>Cartas quentes</h1><span class="quentes-marca" aria-hidden="true">◎</span>
+    <div class="quentes-leque" aria-hidden="true">${verso.repeat(3)}</div>
+    <div class="muted">${QUENTES.length} ações</div>
+    <form onsubmit="event.preventDefault();cartasComecar('q',Number(this.elements.nivel.value))">
+      <fieldset class="quentes-niveis"><legend>Até que nível?</legend>${["Leve","Quente","Ousado"].map((label,i)=>`<label><input type="radio" name="nivel" value="${i+1}" ${i===0?"checked":""}> ${label}</label>`).join("")}</fieldset>
+      <label class="check"><input type="checkbox" id="qSo" checked> <span><b class="w">Só o que os dois marcaram</b> · oral, venda, brinquedo, gelo, mãos presas e ordens só aparecem se forem match.</span></label>
+      <button class="btn gold" type="submit">Começar</button>
+    </form></section>`;
 }
 const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente/,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
 function quentePode(i,C){ if(!K||K.so===false) return true; const r=QUENTE_REQ.find(([re])=>re.test(QUENTES[i][1])); return !r||liberado(r[1],C); }
@@ -2183,8 +2215,23 @@ function cartasRender(){
   if(K.fim){ $("jogoArea").innerHTML=`${voltar}<h1 style="margin-top:12px">Acabaram as cartas</h1><p>Vocês passaram por todas. Na próxima vez, o baralho recomeça embaralhado.</p><button class="btn primary" onclick="${volta}">Jogar de novo</button>`; return; }
   const c=K.c, quem=K.vez===0?eu():ele(), outro=K.vez===0?ele():eu();
   const txt = int ? c.t : c.t.replace(/seu par/g, esc(outro));
+  if(!int){
+    $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium"><h1>Cartas quentes</h1>
+      <div class="eyebrow">Carta ${K.i} desta rodada</div>
+      <p class="quentes-vez">Vez de ${esc(quem)}</p>
+      <div class="gcard quentes-frente">
+        <span class="quentes-marca" aria-hidden="true">◎</span><div class="k">${nivelTxt(c.l)}</div>
+        <div aria-hidden="true">${dots(c.l)}</div><div class="v">${txt}</div>
+        <span class="quentes-numero">${String(c.n).padStart(2,"0")}</span>
+      </div>
+      <div class="two"><button class="btn gold" onclick="cartasProx()">Feito</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
+      <p class="muted">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
+      <div class="quentes-controles">${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="quentesInit()">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>
+    </section>`;
+    return;
+  }
   $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">${int?"Cartas íntimas (+18)":"Cartas quentes"} · carta ${K.i} desta rodada</div><h1>Vez de ${esc(quem)}</h1>
-  <div class="game"><div class="gcard" style="min-height:220px;position:relative">
+  <div class="game"><div class="gcard carta-premium" data-baralho="intimas" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span>
     <div class="k">${int?c.tag:nivelTxt(c.l)}</div><div class="v">${txt}</div>
     <div style="position:absolute;left:14px;bottom:12px;background:${int?"var(--gold)":"var(--wine)"};color:${int?"#1a1208":"#fff"};font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px">${String(c.n).padStart(2,"0")}</div>
     ${!int?`<div style="position:absolute;right:14px;bottom:12px">${dots(c.l)}</div>`:""}</div>
@@ -2252,7 +2299,7 @@ function mcmRender(){
    <div class="muted">⏱ <span id="mcmTempo">${mcmRelogio()}</span> · até ${m.max} cartas</div></div>
   <h1>Vez de ${esc(quem)}</h1>
   ${K.tempoAcabou?`<div class="note" style="font-size:15px;color:var(--txt)">O tempo acabou. Podem terminar esta carta com calma.</div>`:""}
-  <div class="game"><div class="gcard" style="min-height:220px;position:relative">
+  <div class="game"><div class="gcard carta-premium" data-baralho="me-conta-mais" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span>
     <div class="k">${esc(c.tag)}</div>${c.titulo?`<div style="font-family:Georgia,serif;font-size:17px;color:var(--gold);margin-bottom:6px">${esc(c.titulo)}</div>`:""}<div class="v">${esc(c.t)}</div>
     <div style="position:absolute;left:14px;bottom:12px;background:var(--gold);color:#1a1208;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px">${String(c.n).padStart(2,"0")}</div></div>
    <p class="muted" style="text-align:center">${esc(quem)} lê a carta e começa. O par também pode responder.</p>

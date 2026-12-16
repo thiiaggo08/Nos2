@@ -103,7 +103,7 @@ function lembrancasTela(){
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ store.set("guardaVolta",lembrancas().filter(x=>x.id!==b.dataset.del)); if(escolhida===b.dataset.del) escolhida=null; lembrancasTela(); });
   $("lvVolta").onclick=render;
 }
-function abrir(id,volta){ S={id,i:0,fase:"intro",left:porId(id).passos[0].s,acabou:false,volta:volta||""}; salvar(); render(); }
+function abrir(id,volta){ Nos2Media.reset();  S={id,i:0,fase:"intro",left:porId(id).passos[0].s,acabou:false,volta:volta||""}; salvar(); render(); }
 function render(){
   const r=porId(S.id); window.scrollTo(0,0);
   if(S.fase==="intro"){

@@ -1,0 +1,27 @@
+/* Acabamento de baralho compartilhado. Cada jogo preserva sua arte e controles. */
+.gcard.carta-premium, .mcard.carta-premium {
+  --carta-luz: #233d37;
+  --carta-sombra: #111517;
+  position: relative;
+  color: #fff0dd;
+  border: 2px solid #caa268;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at top, var(--carta-luz), var(--carta-sombra) 75%);
+  box-shadow: inset 0 0 0 3px var(--carta-sombra), inset 0 0 0 4px #9b7447, 0 8px 18px #10080a;
+  overflow-wrap: anywhere;
+}
+.carta-premium[data-baralho="preliminares"], .carta-premium[data-baralho="intimas"] {
+  --carta-luz: #552431;
+  --carta-sombra: #231017;
+}
+.carta-premium[data-baralho="verdade"], .carta-premium[data-baralho="espero"] {
+  --carta-luz: #42332a;
+  --carta-sombra: #1d1616;
+}
+.gcard.carta-premium {padding: 16px 16px 48px}
+.gcard.carta-premium .v {font-size: clamp(19px, 5.5vw, 29px); line-height: 1.3}
+.carta-premium-marca {display:block;color:#e1bc78;font:29px Georgia,serif;line-height:1;margin:8px auto 12px}
+@media (prefers-reduced-motion: no-preference) {
+  .carta-premium {animation: carta-aparecer .24s ease-out both}
+  @keyframes carta-aparecer {from {opacity:.55;transform:translateY(6px)} to {opacity:1;transform:none}}
+}

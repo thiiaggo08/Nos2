@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;b
 @media (prefers-reduced-motion:no-preference){.mbody{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
 </style>
 <link rel="stylesheet" href="css/acessibilidade-comum.css">
-</head>
+<link rel="stylesheet" href="./css/cartas-premium.css"></head>
 <body>
 <header>
   <div class="hbar"><a href="index.html">‹ Nós 2</a><button id="lockBtn"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
@@ -310,7 +310,7 @@ function confirm2(btn,fn){if(btn.dataset.arm){fn();return}btn.dataset.arm=1;cons
 const word=p=>WORDS[hash("w:"+S.partida.code+"|"+cfg().pass+p)%WORDS.length];
 
 function cardHTML(idx,open,p,extra){const[l,t,w]=CARDS[idx],n=idx+1;
-  return `<div class="mcard"><div class="mhead" style="background:var(--l${l})"><span>${l===5?"Carta Espero Você · "+String(n).padStart(2,"0"):"Missão "+String(n).padStart(2,"0")+" · "+LV[l]}</span><span>${l} ${l>1?"pontos":"ponto"}</span></div>${extra||""}
+  return `<div class="mcard carta-premium" data-baralho="espero"><div class="mhead" style="background:var(--l${l})"><span>${l===5?"Carta Espero Você · "+String(n).padStart(2,"0"):"Missão "+String(n).padStart(2,"0")+" · "+LV[l]}</span><span>${l} ${l>1?"pontos":"ponto"}</span></div>${extra||""}
   ${open?`<div class="mbody"><p>${esc(t)}</p>${n===17&&p?`<p><b>Sua palavra:</b> ${esc(word(p))}</p>`:""}<p class="win"><b>Para vencer:</b> ${esc(w)}</p>${TIMED[n]&&p?timerHTML(n):""}</div>`:""}`}
 function timerHTML(n){ const t=timers[n]; const left=t?Math.max(0,t.left-(t.run?(Date.now()-t.t0)/1000:0)):TIMED[n];
   return `<div class="timer"><b id="tm${n}">${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}</b><button data-tm="${n}">${t&&t.run?"Pausar":"Iniciar cronômetro"}</button><button data-tr="${n}">Zerar</button></div>`; }
