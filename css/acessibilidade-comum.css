@@ -3,3 +3,11 @@
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Mantém a rolagem e o zoom intencional, evitando a ampliação por toque duplo. */
+html, body { overscroll-behavior-y: none; }
+body { touch-action: manipulation; }
+/* O Safari amplia a página ao focalizar controles menores que 16 px. */
+:where(textarea,select,input:not([type]),input[type="text"],input[type="password"],input[type="date"],input[type="search"]) {
+  font-size: max(16px, 1em);
+}
