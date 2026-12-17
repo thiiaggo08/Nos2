@@ -1,5 +1,5 @@
 /* Nós 2 — service worker: põe tudo em cache na primeira abertura; depois funciona sem internet. */
-const VERSION = "nos2-v72-estrutura-comum"; // ao mudar, atualize também VERSAO em js/core.js
+const VERSION = "nos2-v73-inicio-compacto"; // ao mudar, atualize também VERSAO em js/core.js
 const FILES = [
   "./js/n2-dock.js",
   "./css/n2-dock.css",
