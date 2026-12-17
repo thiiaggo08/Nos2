@@ -1,7 +1,7 @@
 /* Áudio local por atividade. Mudo por padrão, sem persistência. */
 (()=>{
   const active=new Map(), tones=new Set();
-  let enabled=false, volume=.75, mix=null, toggle=null, slider=null;
+  let enabled=false, volume=.75, mix=null, toggle=null, level=null;
   function gain(){return enabled&&allowed()?volume:0;}
   function refresh(){
     if(mix){mix.gain.gain.setValueAtTime(gain(),mix.context.currentTime);}
@@ -12,7 +12,7 @@
     if(toggle){
       toggle.textContent=enabled?"Silenciar áudio":"Ativar áudio";
       toggle.setAttribute("aria-pressed",String(enabled));
-      slider.value=String(Math.round(volume*100));
+      level.textContent=Math.round(volume*100)+"%";
     }
   }
   function route(media){
@@ -54,24 +54,38 @@
   }
   function reset(){setEnabled(false);}
   function mount(){
-    const control=document.createElement("div");
-    control.setAttribute("role","group");
-    control.setAttribute("aria-label","Áudio da atividade");
-    control.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;margin:0 auto;max-width:680px";
-    toggle=document.createElement("button");
-    toggle.type="button";
-    toggle.style.cssText="font:inherit;min-height:44px;border:1px solid #8b7061;border-radius:8px;background:#20171a;color:#fff0dd;padding:6px 10px";
-    toggle.addEventListener("click",()=>setEnabled(!enabled));
-    const label=document.createElement("label");
-    label.textContent="Volume ";
-    slider=document.createElement("input");
-    slider.type="range";slider.min="0";slider.max="100";slider.value="75";
-    slider.style.cssText="vertical-align:middle;max-width:115px;min-height:44px";
-    slider.addEventListener("input",()=>setVolume(Number(slider.value)/100));
-    label.append(slider);
-    control.append(toggle,label);
+    const control=document.createElement("details");
+    control.style.cssText="margin:0 0 8px auto;width:max-content;max-width:100%;color:#e0bb80";
+    const summary=document.createElement("summary");
+    summary.textContent="Som";
+    summary.style.cssText="min-height:44px;padding:9px 12px;cursor:pointer;text-align:right;list-style-position:inside";
+    const panel=document.createElement("div");
+    panel.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px;color:#fff0dd";
+    panel.setAttribute("role","group");
+    panel.setAttribute("aria-label","Áudio da atividade");
+    function button(label,action){
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=label;
+      b.style.cssText="font:inherit;min-width:44px;min-height:44px;border:1px solid #8b7061;border-radius:8px;background:#20171a;color:#fff0dd;padding:6px";
+      b.addEventListener("click",action);
+      return b;
+    }
+    toggle=button("Ativar áudio",()=>setEnabled(!enabled));
+    level=document.createElement("output");
+    level.setAttribute("aria-label","Volume");
+    level.setAttribute("aria-live","polite");
+    const down=button("−",()=>setVolume(volume-.1));
+    down.setAttribute("aria-label","Diminuir volume");
+    const up=button("+",()=>setVolume(volume+.1));
+    up.setAttribute("aria-label","Aumentar volume");
+    panel.append(toggle,down,level,up);
+    control.append(summary,panel);
+    const games=document.getElementById("s-jogar");
     const anchor=document.querySelector(".topbar, header");
-    if(anchor)anchor.after(control);else document.body.prepend(control);
+    if(games)games.prepend(control);
+    else if(anchor)anchor.after(control);
+    else document.body.prepend(control);
     refresh();
   }
   function allowed(){return !!window.Nos2?.lock.isUnlocked() && !document.hidden;}

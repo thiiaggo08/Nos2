@@ -38,10 +38,6 @@
   .btn:disabled{opacity:.35}
   .btn:active{opacity:.8}
   .two{display:flex;gap:8px}.two .btn{flex:1}
-  .tabs{position:fixed;left:0;right:0;bottom:0;background:#0f0c0df0;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-  .tabs button{flex:1;background:none;border:0;color:var(--mute);padding:11px 2px 13px;font-size:11px;letter-spacing:.3px;min-height:52px;text-transform:uppercase;font-family:inherit}
-  .tabs button svg{display:block;width:22px;height:22px;margin:0 auto 4px} /* DSG-04: ícones desenhados */
-  .tabs button.on{color:var(--gold)}
   /* Noite guiada e lista curta de jogos */
   .noite{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:16px;margin-top:14px}
   .noite .chip small{font-size:11px;color:var(--mute)}
@@ -113,6 +109,15 @@
   .resposta-acessivel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
   .resposta-acessivel select{max-width:100%;min-height:44px;font-size:16px}
   @media (prefers-reduced-motion:no-preference){.quentes-frente{animation:quentes-revelar .24s ease-out both}@keyframes quentes-revelar{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}}
+  #jogoMenu .jlista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #jogoMenu .jlista button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;min-width:0;height:100%;padding:10px;overflow-wrap:anywhere}
+  #jogoMenu .noite{background:linear-gradient(145deg,#183631,#25171d);border:1px solid #97734d}
+  #fantCard,#posCard,.quem-carta{background:radial-gradient(ellipse at top,#3b232b,#171416 78%);border:1px solid #a68152;box-shadow:inset 0 0 0 3px #24191b,0 6px 16px #10080b}
+  .mapa-regioes{border:1px solid #6a5445;border-radius:14px;padding:12px;margin:12px 0;min-width:0}
+  .mapa-regioes legend{color:var(--gold);font-family:Georgia,serif;padding:0 6px}
+  .plano-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .plano-grade button{min-width:0;min-height:48px;overflow-wrap:anywhere}
+  @media(max-width:340px){.plano-grade,#jogoMenu .jlista{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .gcard .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
   .gcard .v{font-family:Georgia,serif;font-size:22px;line-height:1.3}
   .dice{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
@@ -179,7 +184,7 @@ body:has(#fantCard,#posCard){background:#101012}
 #lista:has(#fantCard,#posCard) .acoes-fixas button{min-height:46px;margin:0}
 #lista:has(#posCard) .acoes-fixas button:last-child:nth-child(odd){grid-column:1/-1}
 #bar{background:#d6ba85}
-</style><link rel="stylesheet" href="./css/cartas-premium.css"></head>
+</style><link rel="stylesheet" href="./css/cartas-premium.css"><link rel="stylesheet" href="./css/n2-dock.css"></head>
 <body>
 <div class="wrap">
 <div class="topbar"><a href="index.html">‹ Nós 2</a><button onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
@@ -266,7 +271,7 @@ body:has(#fantCard,#posCard){background:#101012}
   <div class="muted" id="prog"></div>
   <div id="respIntro"></div>
   <div id="lista"></div>
-  <button class="btn primary" onclick="go('trocar')">Terminei · gerar meu código</button>
+  <button class="btn primary" onclick="go('trocar')">Terminei · abrir Conexão</button>
 </section>
 
 <!-- ============ TROCAR ============ -->
@@ -314,8 +319,8 @@ body:has(#fantCard,#posCard){background:#101012}
 
 </div>
 
-<nav class="tabs">
-  <button data-t="inicio" class="on" aria-current="page" onclick="go('inicio')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+<nav class="tabs n2dock" aria-label="Principal">
+  <a data-t="inicio" href="index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</a>
   <button data-t="responder" onclick="go('responder')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Responder</button>
   <button data-t="trocar" onclick="go('trocar')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Conexão</button>
   <button data-t="matches" onclick="go('matches')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Encontro</button>
@@ -791,7 +796,7 @@ function go(t){
   $("nav-aviso").hidden=!needsPassword;
   if(needsPassword){ toast("Defina a senha do casal em Configurações"); t="inicio"; }
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id==="s-"+t));
-  document.querySelectorAll(".tabs button").forEach(b=>{ const active=b.dataset.t===t; b.classList.toggle("on",active); if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
+  document.querySelectorAll(".tabs [data-t]").forEach(b=>{ const active=b.dataset.t===t; b.classList.toggle("on",active); if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
   if(t==="trocar") renderTroca();
   if(t==="matches") renderRes();
   if(t==="responder") renderResp();
@@ -849,13 +854,21 @@ function renderResp(){
     renderPosLista(L);
   } else if(mResp==="sug"){
     $("respIntro").innerHTML=`<div class="note">Diferente do resto, os recados <b class="w">aparecem inteiros para seu par</b> no Plano da noite. Escreva só o que você quer que ele(a) leia.</div>`;
-    L.innerHTML=`<label>Minhas sugestões para o encontro</label>
+    L.innerHTML=`<label for="sugTxt">Minhas sugestões para o encontro</label>
       <textarea id="sugTxt" maxlength="2000" style="font-family:inherit;font-size:16px;min-height:130px;word-break:normal" placeholder="Ex.: chegar e já ir para o banho juntos; quero aquela lingerie; jantar leve antes…" oninput="st.sug=this.value;salvar();progresso()">${esc(st.sug)}</textarea>
-      <label>Hoje não (limites desta noite)</label>
+      <label for="limTxt">Hoje não (limites desta noite)</label>
       <textarea id="limTxt" maxlength="2000" style="font-family:inherit;font-size:16px;min-height:90px;word-break:normal" placeholder="Ex.: sem pressa; nada de álcool; hoje sem anal…" oninput="st.lim=this.value;salvar();progresso()">${esc(st.lim)}</textarea>`;
   } else {
     $("respIntro").innerHTML=`<div class="note">Marque onde você gosta de ser tocado(a). Seu par vê <b class="w">só as marcações positivas</b>. Uma zona sem marca não aparece como “não”.</div>`;
-    ZONAS.forEach(z=>L.appendChild(cardOpc(z.id,z.t,null,ZONA_OP,st.mapa,"mapa")));
+    [["Cabeça e pescoço",ZONAS.slice(0,4)],["Tronco",ZONAS.slice(4,7)],["Parte inferior",ZONAS.slice(7)]].forEach(([titulo,zonas])=>{
+      const grupo=document.createElement("fieldset");
+      grupo.className="mapa-regioes";
+      const legenda=document.createElement("legend");
+      legenda.textContent=titulo;
+      grupo.append(legenda);
+      zonas.forEach(z=>grupo.append(cardOpc(z.id,z.t,null,ZONA_OP,st.mapa,"mapa")));
+      L.append(grupo);
+    });
   }
   progresso();
 }
@@ -880,23 +893,20 @@ function renderFantCartas(L){
   const base=fantBase(), fila=fantFila(), feitas=base.length-fila.length;
   let h=abasResp("cartas","fantVista")+chips+(fantCat!=="todas"?`<div class="muted" style="margin-top:10px">${feitas} de ${base.length} respondidas em ${esc(fantCat==="ideias"?"Ideias de vocês":fantCat)}</div>`:"");
   const papelIt=fantPapelDe&&porId(fantPapelDe);
-  if(papelIt){ const r=st.resp[papelIt.id];
-    h+=`<div class="match" style="text-align:center"><div class="eyebrow">${esc(catDe(papelIt.id))} · ${FANT_OP[r.n]}</div><div class="t" style="font-family:Georgia,serif;font-size:22px;margin-top:8px">${esc(papelIt.t)}</div>
-      <p style="margin:12px 0 4px">Qual é o seu papel?</p><div class="row">${[papelIt.r[0],papelIt.r[1],"Tanto faz"].map((p,i)=>`<button class="chip" style="padding:12px 4px" onclick="fantPapel(${i})">${esc(p)}</button>`).join("")}</div></div>`;
-    L.innerHTML=h; return; }
-  const it=fila[0];
+  const it=papelIt||fila[0];
   if(!it){ L.innerHTML=h+`<div class="match" style="text-align:center"><div class="t">Respondeu tudo aqui 🎉</div><p class="muted">Escolha outra categoria ou revise em “Ver lista”.</p><button class="btn ghost" onclick="fantVista='lista';renderResp()">Ver lista</button></div>`; return; }
   const cat=CATALOGO.find(c=>c.itens.includes(it)), mine=(st.custom||[]).some(c=>c.id===it.id);
   h+=`<div id="fantCard" class="match" style="touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:transform .2s;min-height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:22px 16px">
     <div id="fantSelo" style="position:absolute;top:12px;left:12px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:8px;opacity:0"></div>
     <div class="eyebrow">${esc(catDe(it.id))}</div><div class="t" style="font-family:Georgia,serif;font-size:24px;margin-top:10px;line-height:1.25">${esc(it.t)}</div>
     ${it.d?`<div class="d" style="margin-top:8px">${it.d}</div>`:""}${it.de?`<div class="d" style="margin-top:6px">Ideia de ${esc(mine?eu():ele())}</div>`:""}
-    ${it.r?`<div class="muted" style="margin-top:8px;font-size:12px">Depois você escolhe o papel: ${esc(it.r[0])} ou ${esc(it.r[1])}</div>`:""}
+    ${papelIt?`<p id="fant-papel-titulo">Qual é o seu papel?</p><div class="row" role="group" aria-labelledby="fant-papel-titulo">${[...it.r,"Tanto faz"].map((p,i)=>`<button class="chip" type="button" onclick="fantPapel(${i})">${esc(p)}</button>`).join("")}</div>`:it.r?`<div class="muted" style="margin-top:8px;font-size:12px">Depois você escolhe o papel: ${esc(it.r[0])} ou ${esc(it.r[1])}</div>`:""}
     ${cat&&cat.nota?`<details style="margin-top:10px;text-align:left"><summary class="muted">Cuidados desta categoria</summary><div class="d" style="margin-top:6px">${cat.nota}</div></details>`:""}</div>
-   <details class="note"><summary>Responder sem deslizar</summary><form class="resposta-acessivel" onsubmit="event.preventDefault();fantMarcar('${it.id}',Number(this.elements.resposta.value))"><label>Classificação <select name="resposta" required><option value="">Selecione</option><option value="0">Passo</option><option value="1">Toparia</option><option value="2">Quero</option><option value="3">Quero muito</option></select></label><button class="chip" type="submit">Confirmar</button></form></details>
+   ${papelIt?"":`<details class="note"><summary>Responder sem deslizar</summary><form class="resposta-acessivel" onsubmit="event.preventDefault();fantMarcar('${it.id}',Number(this.elements.resposta.value))"><label>Classificação <select name="resposta" required><option value="">Selecione</option><option value="0">Passo</option><option value="1">Toparia</option><option value="2">Quero</option><option value="3">Quero muito</option></select></label><button class="chip" type="submit">Confirmar</button></form></details>
    <div class="row"><button class="chip" onclick="fantPular('${it.id}')">Pular por enquanto</button><button class="chip" ${fantHist.length?"":"disabled style='opacity:.4'"} onclick="fantDesfazer()">Desfazer</button></div><small class="muted">Desfazer vale até recarregar esta página.</small>
-   <p class="muted" style="font-size:13px">Deslize: <b class="w">→</b> Quero muito · <b class="w">↑</b> Quero · <b class="w">↓</b> Toparia · <b class="w">←</b> Passo. “Passo” nunca é revelado.</p>`;
-  L.innerHTML=h; fantGestos(it.id);
+   <p class="muted" style="font-size:13px">Deslize: <b class="w">→</b> Quero muito · <b class="w">↑</b> Quero · <b class="w">↓</b> Toparia · <b class="w">←</b> Passo. “Passo” nunca é revelado.</p>`}
+   ${papelIt?`<div class="row"><button class="chip" onclick="fantDesfazer()">Desfazer</button></div>`:""}`;
+  L.innerHTML=h; if(!papelIt)fantGestos(it.id); else L.querySelector("#fant-papel-titulo + div button")?.focus();
 }
 function fantMarcar(id,n){ const it=porId(id); fantHist.push({id,ant:st.resp[id]?{...st.resp[id]}:null,pulo:[...(st.fantPulo||[])]}); if(fantHist.length>40) fantHist.shift();
   st.resp[id]={n,r:n===0?null:(it.r?2:null)}; st.fantPulo=(st.fantPulo||[]).filter(x=>x!==id); editou(); salvar();
@@ -925,7 +935,7 @@ function renderQuemCartas(L){
   const fila=QUEM.filter(q=>st.quem[q.id]==null), q=fila[0], feitas=QUEM.length-fila.length;
   let h=abasResp("cartas","quemVista");
   if(!q){ L.innerHTML=h+`<div class="match" style="text-align:center"><div class="t">Respondeu todas 🎉</div><button class="btn ghost" onclick="quemVista='lista';renderResp()">Ver lista</button></div>`; return; }
-  h+=`<div class="match" style="text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;padding:22px 16px"><div class="eyebrow">Nível ${q.n} · ${["","leve","quente","ousado"][q.n]}</div><div class="t" style="font-family:Georgia,serif;font-size:24px;margin-top:10px;line-height:1.25">${esc(q.t)}</div></div>
+  h+=`<div class="match quem-carta" style="text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;padding:22px 16px"><div class="eyebrow">Nível ${q.n} · ${["","leve","quente","ousado"][q.n]}</div><div class="t" style="font-family:Georgia,serif;font-size:24px;margin-top:10px;line-height:1.25">${esc(q.t)}</div></div>
    <div class="two" style="margin-top:12px">${quemOps().slice(0,2).map((o,i)=>`<button class="btn gold" onclick="quemMarcar('${q.id}',${i})">${esc(o)}</button>`).join("")}</div>
    <div class="two">${quemOps().slice(2).map((o,i)=>`<button class="btn ghost" onclick="quemMarcar('${q.id}',${i+2})">${esc(o)}</button>`).join("")}</div>
    <div class="row"><button class="chip" ${quemHist.length?"":"disabled style='opacity:.4'"} onclick="quemDesfazer()">Desfazer</button></div>`;
@@ -1246,7 +1256,11 @@ function calcMatches(d=st){
 }
 function renderRes(){
   const R=$("resultado");
-  if(!st.par){ R.innerHTML=(mRes==="plano"?esquentaHtml(diasAte(st.data)):"")+`<p style="margin-top:16px">Troque os códigos na aba <b class="w">Trocar</b> para ver o resultado.</p>`; return; }
+  if(!st.par){
+    const link=`<p class="note">Abra <button type="button" class="chip" onclick="go('trocar')">Conexão</button> para vincular os aparelhos e ver o resultado.</p>`;
+    R.innerHTML=(mRes==="plano"?renderPlano():"")+link;
+    return;
+  }
   $("resEyebrow").textContent=`${eu()} + ${ele()}`;
   const topo=ultimaTroca()+avisoAlteradas();
   let h="";
@@ -1356,15 +1370,29 @@ function esquentaHtml(dias){
 }
 function diasAte(d){ if(typeof d!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const target=new Date(d+"T12:00"); if(!Number.isFinite(target.getTime())||target.getFullYear()!==+d.slice(0,4)||target.getMonth()+1!==+d.slice(5,7)||target.getDate()!==+d.slice(8,10)) return null; const now=new Date(); return Math.round((Date.UTC(target.getFullYear(),target.getMonth(),target.getDate())-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/864e5); }
 
+let planoSecao=0;
+function abrirPlanoSecao(indice){
+  planoSecao=indice;
+  document.querySelectorAll(".plano-grade [data-plano]").forEach(botao=>{
+    const ativo=Number(botao.dataset.plano)===indice;
+    botao.classList.toggle("on",ativo);
+    botao.setAttribute("aria-expanded",String(ativo));
+    document.getElementById(botao.getAttribute("aria-controls")).hidden=!ativo;
+  });
+}
 function renderPlano(){
-  const ms=calcMatches(), d=st.data||st.par.d;
+  const ms=calcMatches(), d=st.data||st.par?.d;
   let h="";
+  const blocos=[];
+  function guardar(){blocos.push(h);h="";}
   if(d){ const dias=diasAte(d);
     const dt=new Date(d+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
     h+=`<div class="big">${dias>0?dias:dias===0?"Hoje":"—"}</div><div class="muted">${dias>0?(dias===1?"dia para o encontro":"dias para o encontro")+" · ":""}${dt}</div>`; }
-  h+=esquentaHtml(diasAte(d));
-  h+=`<h1 style="margin-top:10px">Plano da noite</h1><p>Montado com o que os dois marcaram. É um roteiro, não uma obrigação. Na hora, qualquer um pode mudar.</p>`;
+  const dataHtml=h;
+  h=esquentaHtml(diasAte(d));guardar();
+  const titulo=`${dataHtml}<h1 style="margin-top:10px">Plano da noite</h1><p>Montado com o que os dois marcaram. É um roteiro, não uma obrigação. Na hora, qualquer um pode mudar.</p>`;
   h+=`<h2>Abertura</h2><div class="menu"><a class="ritlink" href="rituais.html?r=entrada&volta=nosdois.html%23planoentrada"><small>Ritual · 10 min</small><span>Ritual de entrada</span><em>Para passar da rotina para um momento a dois.</em></a></div>`;
+  guardar();
   const dos2 = ms.filter(m=>m.ele==null||(m.eu>=2&&m.ele>=2)), cat = id => { const c=CATALOGO.find(c=>c.itens.some(i=>i.id===id)); return c?c.c:"Ideias"; };
   const princ = dos2.filter(m=>cat(m.it.id)!=="Com terceiros (fantasia)").slice(0,5);
   const aquec = ms.filter(m=>!princ.includes(m)&&["Clima e lugares","Toque e sentidos","Personagens e fetiches","Oral","Ideias"].includes(cat(m.it.id))).slice(0,3);
@@ -1374,27 +1402,37 @@ function renderPlano(){
     lista.forEach(m=>b+=`<div class="match"><div class="t">${esc(m.it.t)}</div>${m.papel?`<div class="muted" style="margin-top:4px">${m.papel}</div>`:""}<div class="m">${tagMatch(m)}</div>${falaEntender(m)}</div>`);
     return b+(extra||""); };
   h+=bloco("1 · Aquecimento","Para começar sem pressa.",aquec,`<button class="btn ghost" onclick="go('jogar');abrirJogo('prel')">Abrir Preliminares</button>`);
+  guardar();
   h+=bloco("2 · O que os dois querem",(ms.some(m=>m.ele!=null)?"Só fantasias que os dois marcaram como Quero ou Quero muito.":"Fantasias que os dois marcaram."),princ);
+  guardar();
   h+=bloco("3 · Para conversar","Os dois toparam, mas vale combinar antes ou durante.",conversa);
-  const pp=new Set(st.par.po||[]), gP=st.par.graus||{}, posJ=POS.filter(p=>quer(p.id)&&pp.has(p.id)).sort((x,y)=>((gP["p|"+y.id]||0)+st.pos[y.id])-((gP["p|"+x.id]||0)+st.pos[x.id]));
+  guardar();
+  const pp=new Set(st.par?.po||[]), gP=st.par?.graus||{}, posJ=POS.filter(p=>quer(p.id)&&pp.has(p.id)).sort((x,y)=>((gP["p|"+y.id]||0)+st.pos[y.id])-((gP["p|"+x.id]||0)+st.pos[x.id]));
   const tP=p=>tipoMatch({eu:gP["p|"+p.id]!=null?st.pos[p.id]:null,ele:gP["p|"+p.id]});
   const nk=p=>"n"+p.l, chipsPos=posJ.length?chipsFiltro("pos",[["todas","Todas",posJ.length],["n1","Fácil",posJ.filter(p=>p.l===1).length],["n2","Intermediário",posJ.filter(p=>p.l===2).length],["n3","Difícil",posJ.filter(p=>p.l===3).length]]):"", posF=posJ.filter(p=>filtroOk("pos",nk(p)));
   h+=`<h2>Posições para tentar</h2><p style="margin-top:0">As que os dois marcaram como Topo ou Tentar.</p>`+(posJ.length?chipsPos+
     verTodos("pos"+(FILTRO.pos||""),posF,p=>`<div class="match"><div style="display:flex;gap:12px;align-items:center">${posImg(p.id,96)}<div style="flex:1;min-width:0"><div class="t">${esc(p.nome)}</div><div class="muted" style="margin-top:4px">Nº ${p.n} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div></div></div><div class="m">${tP(p)?tagFixa(tP(p)):""}<span class="pill g">${posNivelTxt(p.l)}</span></div></div>`)+`<button class="btn ghost" onclick="go('jogar');abrirJogo('pos')">Girar a roleta das posições</button>`:`<p class="muted">Nenhuma em comum ainda. Marquem em Responder › Posições.</p>`);
-  const repComum=POS.filter(p=>st.posRep&&st.posRep[p.id]===1&&(st.par.pr||[]).includes(p.id));
+  const repComum=POS.filter(p=>st.posRep&&st.posRep[p.id]===1&&(st.par?.pr||[]).includes(p.id));
   if(repComum.length){ h+=`<h2>Posições que os dois repetiriam</h2>`+repComum.map(p=>`<div class="match"><div style="display:flex;gap:12px;align-items:center">${posImg(p.id,80)}<div><div class="t">${esc(p.nome)}</div><div class="m">${tagFixa("total")}</div></div></div></div>`).join(""); }
   const quente = quemConcorda().filter(q=>quemAbs(st.quem[q.id],true)==="ambos");
   if(quente.length){ h+=`<h2>Do Quem do Casal</h2><p style="margin-top:0">Os dois responderam “Os dois”:</p>`; quente.forEach(q=>h+=`<div class="match"><div class="t">${q.t}</div></div>`); }
+  guardar();
   const rec=(quem,s,l)=> (s||l) ? `<div class="match"><div class="eyebrow">${esc(quem)}</div>${s?`<div class="t" style="margin-top:6px;white-space:pre-wrap">${esc(s)}</div>`:""}${l?`<div class="muted" style="margin-top:8px;white-space:pre-wrap"><b class="w">Hoje não:</b> ${esc(l)}</div>`:""}</div>` : "";
-  const r = rec(eu(),st.sug,st.lim)+rec(ele(),st.par.g,st.par.l);
+  const r = rec(eu(),st.sug,st.lim)+rec(ele(),st.par?.g,st.par?.l);
   h+=`<h2>Recados</h2>`+(r||`<p class="muted">Ninguém deixou recado. Dá para escrever em Responder › Recados.</p>`);
+  guardar();
   h+=`<h2>Na hora</h2><div class="menu">
     <button onclick="go('jogar');abrirJogo('roleta')"><small>Indecisos?</small><span>Sortear um match</span></button>
     <button onclick="go('jogar');abrirJogo('dado')"><small>Jogo</small><span>Dado da Noite</span></button>
     <button onclick="go('jogar')"><small>Em etapas</small><span>Noite guiada</span><em>Escolham o tempo e até onde ir hoje</em></button></div>
     <div class="note">O match mostra o que os dois querem. O consentimento continua sendo combinado na hora.</div>`;
+  guardar();
   h+=`<h2>Fechamento</h2><div class="menu"><a class="ritlink" href="rituais.html?r=depois&volta=nosdois.html%23matches"><small>Ritual · 5 min</small><span>Ritual de depois</span><em>Para ficar mais um pouquinho juntos no fim.</em></a></div><p class="muted">Se vocês encerrarem antes, tudo bem.</p>`;
-  return h;
+  guardar();
+  const nomes=["Esquenta","Abertura","Aquecimento","O que os dois querem","Para conversar","Posições","Recados e limites","Na hora","Fechamento"];
+  const atalhos=nomes.map((nome,i)=>`<button type="button" class="chip${i===planoSecao?" on":""}" data-plano="${i}" aria-expanded="${i===planoSecao}" aria-controls="plano-painel-${i}" onclick="abrirPlanoSecao(${i})">${nome}</button>`).join("");
+  return titulo+`<nav class="plano-grade" aria-label="Etapas do Plano da noite">${atalhos}</nav>`+blocos.map((bloco,i)=>`<section id="plano-painel-${i}" aria-label="${nomes[i]}" ${i===planoSecao?"":"hidden"}>${bloco}</section>`).join("");
+
 }
 
 /* ======================= TIMER ======================= */
@@ -2464,7 +2502,7 @@ renderPassos();
 renderThumbs();
 function porHash(){ const h=location.hash.slice(1);
   if(["rot","mcm","massagem","cartas"].includes(h)&&(PAUSADO||ATIVO)){ go("jogar"); if(PAUSADO)return; }
-  if(h==="planoentrada"){ Nos2.store.set("plano.entrada",Date.now()); go("matches"); return; }
+  if(h==="planoentrada"){ planoSecao=1; Nos2.store.set("plano.entrada",Date.now()); go("matches"); return; }
   if(h==="rot"){ const r=Nos2.store.get("rot",null); Nos2.store.del("rot"); go("jogar"); if(r){ if(r.passos[r.i]&&r.passos[r.i].r==="entrada") Nos2.store.set("plano.entrada",Date.now()); ROT=r; ROT.i++; $("jogoMenu").style.display="none"; $("jogoArea").style.display=""; rotTela(); } return; }
   if(h==="jogar") go("jogar"); else if(h==="mcm"){ go("jogar"); abrirJogo("mcm"); } else if(h==="massagem"||h==="cartas"){ go("jogar"); abrirJogo(h==="massagem"?"mass":"cartas"); } else if(["responder","trocar","matches"].includes(h)) go(h); }
 (function(){ const s=Nos2.store.get("pausa",null); // atividade pausada (até 12 h), inclusive depois do PIN: tem prioridade sobre o atalho do endereço

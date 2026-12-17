@@ -1,6 +1,7 @@
 /* Nós 2 — service worker: põe tudo em cache na primeira abertura; depois funciona sem internet. */
-const VERSION = "nos2-v70-ux-cartas"; // ao mudar, atualize também VERSAO em js/core.js
+const VERSION = "nos2-v71-ux-integrada"; // ao mudar, atualize também VERSAO em js/core.js
 const FILES = [
+  "./css/n2-dock.css",
   "./css/cartas-premium.css",
   "./media/cartas/quentes-236b.jpg", "./media/cartas/quentes-236e.jpg",
   "./js/sync/client.mjs", "./js/sync/pairing.mjs", "./js/sync/preferences.mjs",

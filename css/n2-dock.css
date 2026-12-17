@@ -1,0 +1,6 @@
+/* Navegação comum a Início e Nós Dois. */
+.n2dock {position:fixed;inset:auto 0 0;margin:auto;width:min(100%,560px);box-sizing:border-box;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#151215;border-top:1px solid #503f3a;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));}
+.n2dock > * {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:3px 0;border:0;border-radius:10px;background:none;color:#b9adaa;text-transform:none;text-decoration:none;font:500 clamp(10px,2.75vw,13px)/1.12 system-ui,sans-serif}
+.n2dock svg {width:20px;height:20px;display:block;flex:none}
+.n2dock [aria-current="page"] {background:#2d2427;color:#e1c38d}
+.n2dock :focus-visible {outline:2px solid #e1c38d;outline-offset:-2px}
