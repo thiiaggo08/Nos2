@@ -55,6 +55,7 @@
   function reset(){setEnabled(false);}
   function mount(){
     const control=document.createElement("details");
+    control.className="n2-sound";
     control.style.cssText="margin:0 0 8px auto;width:max-content;max-width:100%;color:#e0bb80";
     const summary=document.createElement("summary");
     summary.textContent="Som";

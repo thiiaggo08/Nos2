@@ -187,7 +187,7 @@ body:has(#fantCard,#posCard){background:#101012}
 </style><link rel="stylesheet" href="./css/cartas-premium.css"><link rel="stylesheet" href="./css/n2-dock.css"></head>
 <body>
 <div class="wrap">
-<div class="topbar"><a href="index.html">‹ Nós 2</a><button onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
+<div class="topbar n2-header"><a class="n2-brand" href="index.html" aria-label="Nós 2, voltar ao início"><svg aria-hidden="true" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="8"/><circle cx="22" cy="11" r="8"/></svg>Nós 2</a><button class="n2-lock" onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
 
 <!-- ============ INÍCIO ============ -->
 <section class="screen on" id="s-inicio">
@@ -2534,5 +2534,6 @@ if(relayEndpoint){
   }).catch(()=>toast("Não consegui abrir a sincronização local."));
 }
 </script>
+<script src="./js/n2-dock.js" defer></script>
 </body>
 </html>
