@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-page="index">
-<head>
+<head><meta name="nos2-relay-endpoint" content="https://nos2-sync-oficial.thiiiaggo.workers.dev/pair"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://nos2-sync-oficial.thiiiaggo.workers.dev; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="nos2-relay-endpoint" content="https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nos2-relay-homologacao.thiiiaggo.workers.dev; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -90,7 +90,8 @@ body{background:#101012}
 #v-home #avisos .backup-lembrete{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #v-home .backup-lembrete a{display:inline-flex;align-items:center;min-height:44px;flex:none}
 #v-home :focus-visible{scroll-margin-bottom:80px}
-</style><link rel="stylesheet" href="./css/n2-dock.css"></head>
+</style><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
+</head>
 <body>
 
 <!-- PIN: tela neutra -->
@@ -114,15 +115,16 @@ body{background:#101012}
     <a href="rituais.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 2.5 3.8 1.6 5.2a1.9 1.9 0 0 1-3.2 0C9.5 6.8 10 5.2 12 3z"/><rect x="9" y="11" width="6" height="10" rx="1"/></svg></i><div><b>Rituais</b><span>momentos guiados do casal</span></div></a>
     <a href="nosdois.html#cartas" style="--faixa:#b8955a;--cor:#d6ba85"><i class="ico" aria-hidden="true">◇</i><div><b>Cartas</b><span>Escolher baralho</span></div></a>
     <a href="nosdois.html#massagem" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><div><b>Massagens</b><span>Abrir massagem guiada</span></div></a>
+    <a href="nosso-pacto.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico" aria-hidden="true">♡</i><div><b>Nosso Pacto</b><span>Acordos e acolhimento</span></div></a>
   </nav>
-  <div id="avisos"></div>
+  <p class="n2-lab">Laboratório R02 · apenas dados fictícios · sem conexão.</p><div id="avisos"></div>
   <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
 
 </section>
 
 <!-- CONFIGURAÇÕES -->
 <section class="view" id="v-cfg">
-  <button class="back" data-go="home">‹ Início</button>
+  <button class="back n2-back" data-go="home" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button>
   <h1>Configurações</h1>
   <div class="box">
     <label>Neste celular, eu sou</label>
@@ -171,7 +173,7 @@ body{background:#101012}
 
 <!-- COMO FUNCIONA -->
 <section class="view como" id="v-como">
-  <button class="back" data-go="home">‹ Início</button>
+  <button class="back n2-back" data-go="home" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button>
   <h1>Como funciona</h1>
   <div class="box">
     <h3 style="margin-top:0">O app</h3>

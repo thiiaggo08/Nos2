@@ -1,18 +1,44 @@
-/* Nós 2 — service worker: põe tudo em cache na primeira abertura; depois funciona sem internet. */
-const VERSION = "nos2-v73-inicio-compacto"; // ao mudar, atualize também VERSAO em js/core.js
+/* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
+const VERSION = "nos2-v78-candidata-oficial-r01";
 const FILES = [
+  "./cinco-sentidos.html",
+  "./js/cinco-sentidos/ui.mjs",
+  "./js/cinco-sentidos/catalogo.mjs",
+  "./js/cinco-sentidos/motor.mjs",
+  "./js/cinco-sentidos/entry.mjs",
+  "./js/cinco-sentidos/gate.mjs",
   "./js/n2-dock.js",
   "./css/n2-dock.css",
   "./css/cartas-premium.css",
-  "./media/cartas/quentes-236b.jpg", "./media/cartas/quentes-236e.jpg",
-  "./js/sync/client.mjs", "./js/sync/pairing.mjs", "./js/sync/preferences.mjs",
-  "./js/sync/vault.mjs", "./js/sync/wipe.mjs",
+  "./media/cartas/quentes-236b.jpg",
+  "./media/cartas/quentes-236e.jpg",
+  "./js/sync/client.mjs",
+  "./js/sync/position-images.mjs",
+  "./js/sync/pairing.mjs",
+  "./js/sync/preferences.mjs",
+  "./js/sync/vault.mjs",
+  "./js/sync/wipe.mjs",
   "./favicon.ico",
   "./css/acessibilidade-comum.css",
-  "./js/media-local.js", "./css/modulos-premium.css",
-  "./", "./index.html", "./espero.html", "./nosdois.html", "./conversa.html", "./rituais.html",
-  "./js/core.js", "./js/espero-data.js", "./js/conversa-data.js", "./js/rituais-data.js", "./js/mcm-data.js", "./js/posicoes-data.js", "./js/vendor/noble-psi.min.js",
-  "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png",
+  "./js/media-local.js",
+  "./css/modulos-premium.css",
+  "./",
+  "./index.html",
+  "./espero.html",
+  "./nosdois.html",
+  "./conversa.html",
+  "./rituais.html",
+  "./js/core.js",
+  "./js/espero-data.js",
+  "./js/conversa-data.js",
+  "./js/rituais-data.js",
+  "./js/mcm-data.js",
+  "./js/posicoes-data.js",
+  "./js/vendor/noble-psi.min.js",
+  "./manifest.webmanifest",
+  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
   "./cartas.html",
   "./massagens.html",
   "./media/cartas/audio/fim.wav",
@@ -457,20 +483,44 @@ const FILES = [
   "./media/massagens/etapas/MSG-S059-3.svg",
   "./media/massagens/etapas/MSG-S060-1.svg",
   "./media/massagens/etapas/MSG-S060-2.svg",
-  "./media/massagens/etapas/MSG-S060-3.svg"
+  "./media/massagens/etapas/MSG-S060-3.svg",
+  "./css/cartas-final.css",
+  "./css/n2-pacto-identidade.css",
+  "./css/n2-ui-integrado.css",
+  "./js/baralhos.js",
+  "./js/card-component.js",
+  "./js/n2-pacto-sync-ui.mjs",
+  "./js/n2-pacto-ui.js",
+  "./js/n2-pacto.js",
+  "./js/sync/combined.mjs",
+  "./js/sync/pacto-protocol.mjs",
+  "./js/sync/mutual-view.mjs",
+  "./js/sync/snapshot.mjs",
+  "./media/cartas/pacto-premium-aprovado.png",
+  "./media/cartas/versos-premium-aprovados.png",
+  "./nosso-pacto.html"
 ];
-self.addEventListener("install", e => {
-  // A nova versão espera o toque em "Atualizar" (PWA-01). Vindo de uma versão sem esse aviso (até v30), entra direto, uma única vez.
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(u => new Request(u, {cache: "reload"}))))
-    .then(() => caches.keys()).then(ks => { if (ks.some(k => /^nos2-v([0-9]|[12][0-9]|30)$/.test(k))) return self.skipWaiting(); }));
+const scope=new URL(self.registration.scope);
+self.addEventListener("install", event => {
+  // Atomic precache: a missing asset must not replace the working version.
+  event.waitUntil((async()=>{
+    const cache=await caches.open(VERSION);
+    try { await cache.addAll(FILES.map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}))); }
+    catch(error){ await caches.delete(VERSION); throw error; }
+  })());
 });
-self.addEventListener("message", e => { if (e.data && e.data.tipo === "atualizar") e.waitUntil(self.skipWaiting());
+self.addEventListener("message", event => {
+  if(event.data?.tipo!=="atualizar" || !event.source?.url) return;
+  const source=new URL(event.source.url);
+  if(source.origin!==scope.origin || !source.pathname.startsWith(scope.pathname)) return;
+  event.waitUntil(self.skipWaiting());
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (VERSION.endsWith("-conexao-lab") ? /^nos2-v[0-9]+-conexao-lab$/ : /^nos2-v[0-9]+(?:-aparelhos-candidata|-gestos-ios|-tipografia|-navegacao)?$/).test(k) && k !== VERSION && k !== "nos2-v61" && k !== "nos2-v66-aparelhos-candidata" && k !== "nos2-v67-gestos-ios").map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener("activate", event => {
+  // Do not touch IndexedDB, localStorage, or the previous release cache.
+  event.waitUntil(self.clients.claim());
 });
 // Cache only declared static assets; never persist dynamic responses.
-const staticURLs = new Set(FILES.map(u=>new URL(u,self.location.href).href));
+const staticURLs = new Set(FILES.map(u=>new URL(u,scope).href));
 async function serveStatic(req,hit){
   if(!hit)return fetch(req);
   const range=req.headers.get("range");
@@ -484,13 +534,12 @@ async function serveStatic(req,hit){
   if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>=size||start>end)return new Response(null,{status:416,headers:{"Content-Range":`bytes */${size}`}});
   return new Response(data.slice(start,end+1),{status:206,headers:{"Content-Type":hit.headers.get("Content-Type")||"application/octet-stream","Content-Range":`bytes ${start}-${end}/${size}`,"Content-Length":String(end-start+1),"Accept-Ranges":"bytes"}});
 }
-self.addEventListener("fetch", e => {
-  const req=e.request, url=new URL(req.url);
-  if(req.method!=="GET" || url.origin!==location.origin) return;
-  // Navigation queries are allowed for declared HTML only; never store the query.
+self.addEventListener("fetch",event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=="GET" || url.origin!==scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const navigation=req.mode==="navigate";
-  if(url.search&&!navigation)return;
-  url.search=""; url.hash="";
+  if(url.search&&(!navigation||!(url.pathname.endsWith(".html")||url.pathname===scope.pathname))) return;
+  url.search="";url.hash="";
   if(!staticURLs.has(url.href))return;
-  e.respondWith(caches.open(VERSION).then(c=>c.match(url.href)).then(hit=>serveStatic(req,hit)));
+  event.respondWith(caches.open(VERSION).then(c=>c.match(url.href)).then(hit=>serveStatic(req,hit)));
 });

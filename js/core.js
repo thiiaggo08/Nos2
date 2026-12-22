@@ -110,7 +110,7 @@ function prepararExclusao(){
   }
   return modulosExclusao;
 }
-const managedPairingEndpoint='https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair';
+const managedPairingEndpoint='https://nos2-sync-oficial.thiiiaggo.workers.dev/pair';
 function pairingEndpoint(configured){
   if(!configured)return null;
   const address=new URL(configured,location.href);
@@ -429,15 +429,16 @@ if(PAGE && PAGE!=="index"){
 }
 
 /* service worker */
-const VERSAO="73-inicio-compacto"; // mesma numeração do service worker (sw.js)
+const VERSAO="78-candidata-oficial-r01"; // mesma numeração do service worker (sw.js)
 /* PWA-01: nova versão espera o toque em "Atualizar"; antes, a página pausa e salva o que estiver em andamento */
 function avisoAtualizar(reg){
   if(!reg.waiting||!navigator.serviceWorker.controller||document.getElementById("nos2Upd")) return;
+  if(PAGE!=="index") return;
   const d=document.createElement("div"); d.id="nos2Upd"; d.setAttribute("role","status");
   d.style.cssText="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:99;background:#2a2015;color:#efe6dc;border:1px solid #b8955a;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:14px/1.3 -apple-system,system-ui,sans-serif;box-shadow:0 6px 24px #0008";
   const t=document.createElement("span"); t.textContent="Nova versão do app disponível.";
   const b=document.createElement("button"); b.textContent="Atualizar"; b.style.cssText="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#b8955a;color:#1a1208;font:600 15px -apple-system,system-ui,sans-serif";
-  b.onclick=()=>{ try{ window.dispatchEvent(new Event("nos2:antesDeAtualizar")); }catch(e){} b.disabled=true; b.textContent="Atualizando…"; if(reg.waiting) reg.waiting.postMessage({tipo:"atualizar"}); };
+  b.onclick=()=>{ const home=document.getElementById("v-home"); if(!lock.isUnlocked()||!home||!home.getClientRects().length){t.textContent="Volte ao início desbloqueado para atualizar.";return;} if(!reg.waiting){d.remove();return;} try{window.dispatchEvent(new Event("nos2:antesDeAtualizar"));}catch(e){t.textContent="Não foi possível preparar a atualização. Tente novamente.";return;} b.disabled=true;b.textContent="Atualizando…";reg.waiting.postMessage({tipo:"atualizar"}); };
   d.append(t,b); document.body.appendChild(d);
 }
 if("serviceWorker" in navigator && location.protocol!=="file:"){

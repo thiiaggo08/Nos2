@@ -5,14 +5,19 @@ export const CONSENT_KEY='nos2-pair-preferences-consent';
 export function wipePending(storage){return storage.getItem(WIPE_MARKER)!==null;}
 export async function wipePairingAndData({storage,vault,locks,endpoint,fetcher=fetch,eraseData,localFirst=false}){
   if(!locks?.request) throw Error('Trava de exclusão indisponível.');
+  const official=String(endpoint)==='https://nos2-sync-oficial.thiiiaggo.workers.dev/pair';
+  const selected=official?['nos2-pair-official-v1']:PAIR_KEYS;
+  const consent=official?'nos2-pair-official-consent':CONSENT_KEY;
+  const withLocks=(keys,fn)=>keys.length?locks.request(keys[0],{signal:AbortSignal.timeout(15000)},()=>withLocks(keys.slice(1),fn)):fn();
   // Pairing operations use the same per-key Web Locks. Keep both until wipe finishes.
-  return locks.request(PAIR_KEYS[0],{signal:AbortSignal.timeout(15000)},()=>locks.request(PAIR_KEYS[1],{signal:AbortSignal.timeout(15000)},async()=>{
+  return withLocks([...PAIR_KEYS,...(official?selected:[])],async()=>{
+    if(official){for(const old of PAIR_KEYS)if(await vault.getItem(old)!==null)throw Error('Vínculo anterior preservado: revogação deve ser resolvida no ambiente original.');}
     const alreadyErased=storage.getItem(WIPE_MARKER)==='local-erased';
     if(!alreadyErased){storage.setItem(WIPE_MARKER,'1');if(storage.getItem(WIPE_MARKER)!=='1')throw Error('Marcador de exclusão não confirmado.');}
     // Explicit local-first deletion: retain only encrypted revocation credentials.
     // Retry never claims remote deletion without a positive receipt.
     if(localFirst&&!alreadyErased){
-      for(const key of PAIR_KEYS){
+      for(const key of selected){
         const raw=await vault.getItem(key);
         if(raw===null) continue;
         const state=JSON.parse(raw);
@@ -21,13 +26,13 @@ export async function wipePairingAndData({storage,vault,locks,endpoint,fetcher=f
         await vault.setItem(key,receiptOnly);
         if(await vault.getItem(key)!==receiptOnly) throw Error('Credencial de revogação não confirmada.');
       }
-      storage.removeItem(CONSENT_KEY);
-      if(storage.getItem(CONSENT_KEY)!==null) throw Error("Exclusão do consentimento não confirmada.");
+      storage.removeItem(consent);
+      if(storage.getItem(consent)!==null) throw Error("Exclusão do consentimento não confirmada.");
       await eraseData();
       storage.setItem(WIPE_MARKER,'local-erased');
       if(storage.getItem(WIPE_MARKER)!=='local-erased')throw Error('Marcador local não confirmado.');
     }
-    for(const key of PAIR_KEYS){
+    for(const key of selected){
       const raw=await vault.getItem(key);
       if(raw===null) continue;
       const state=JSON.parse(raw);
@@ -39,10 +44,10 @@ export async function wipePairingAndData({storage,vault,locks,endpoint,fetcher=f
       await vault.removeItem(key);
       if(await vault.getItem(key)!==null) throw Error('Exclusão do cofre não confirmada.');
     }
-    storage.removeItem(CONSENT_KEY);
+    storage.removeItem(consent);
     if(storage.getItem(WIPE_MARKER)!=='local-erased') await eraseData();
-    if(storage.getItem(CONSENT_KEY)!==null)throw Error('Exclusão do consentimento não confirmada.');
+    if(storage.getItem(consent)!==null)throw Error('Exclusão do consentimento não confirmada.');
     storage.removeItem(WIPE_MARKER);
     if(storage.getItem(WIPE_MARKER)!==null)throw Error('Finalização da exclusão não confirmada.');
-  }));
+  });
 }

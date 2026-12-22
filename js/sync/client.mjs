@@ -30,7 +30,8 @@ async function crypt(link, message, plaintext) {
 }
 
 export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, authorize=()=>true }) {
-  const key=protocol?'nos2-pair-preferences-v1':'nos2-pair-lab-v1';
+  const official=String(endpoint)==='https://nos2-sync-oficial.thiiiaggo.workers.dev/pair';
+  const key=official?'nos2-pair-official-v1':protocol?'nos2-pair-preferences-v1':'nos2-pair-lab-v1';
   let state=null;
   let actions=Promise.resolve();
   let activeSession=null;
@@ -94,6 +95,17 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
     return sent;
   }
   const device={
+    readPosition:(position,photoEndpoint)=>serial(async()=>{
+      if(!state?.pair||!Number.isInteger(position)||position<1||position>491||position===442)return null;
+      // Local test only. Production URL is intentionally not wired to either homologation worker.
+      const dest=new URL(photoEndpoint,endpoint);
+      const relay=new URL(endpoint);
+      if(dest.origin!==relay.origin||(!official&&!['localhost','127.0.0.1'].includes(dest.hostname))||dest.pathname!=='/position'||dest.search||dest.hash)return null;
+      const response=await fetcher(dest,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+state.token},body:JSON.stringify({pair:state.pair,position})});
+      check();if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg')return null;
+      const blob=await response.blob();check();return blob;
+    }),
     invite:activation=>serial(async()=>{
       newDevice('a',null,hex(random(32)),activation);
       const invite=hex(random(32));
@@ -149,7 +161,28 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
       }
       if(state.receive) await api('ack',{seq:state.receive});
       await flush();
-      return {active:true,result:engine.result(snapshot())};
+      return {active:true,result:engine.result(snapshot()),...(engine.pactView?{pact:engine.pactView()}: {})};
+    }),
+    pactRead:()=>serial(async()=>{
+      if(!protocol||!state?.pair)return null;
+      const engine=protocol({side:state.side,saved:state.preferences});
+      return engine.pactView?engine.pactView():null;
+    }),
+    // One encrypted link and storage key; local actions are persisted before remote delivery.
+    pactAction:(snapshot,input)=>serial(async()=>{
+      if(!protocol||!state?.pair)throw Error('Aparelho sem vínculo.');
+      if(!['pause','revoke'].includes(input?.type)){
+        if(!(await api('status')).active)throw Error('Vínculo ainda não confirmado.');
+      }
+      const engine=protocol({side:state.side,saved:state.preferences});
+      if(!engine.pactAction)throw Error('Nosso Pacto indisponível nesta versão.');
+      engine.update(snapshot());
+      const result=engine.pactAction(input);
+      engine.update(snapshot());
+      state.preferences=engine.state;
+      await queue(engine.outbox.splice(0).map(frame=>JSON.stringify(frame)));
+      await save();
+      return result;
     }),
     receive:handler=>serial(async()=>{
       if (protocol) throw Error('O canal de preferências usa somente mensagens do protocolo.');

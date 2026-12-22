@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-page="nosdois">
-<head>
+<head><meta name="nos2-relay-endpoint" content="https://nos2-sync-oficial.thiiiaggo.workers.dev/pair"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://nos2-sync-oficial.thiiiaggo.workers.dev; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
-<meta name="nos2-relay-endpoint" content="https://nos2-relay-homologacao.thiiiaggo.workers.dev/device/pair">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://nos2-relay-homologacao.thiiiaggo.workers.dev; font-src 'self'; media-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nós 2">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="js/core.js"></script><script src="js/media-local.js"></script>
 <script src="js/vendor/noble-psi.min.js"></script>
-<script src="js/mcm-data.js"></script>
+<script src="js/mcm-data.js"></script><script src="js/baralhos.js"></script><script src="js/card-component.js"></script><link rel="stylesheet" href="css/cartas-final.css">
 <script src="js/posicoes-data.js"></script>
 <style>
   :root{/* base comum (DSG-01); destaque do módulo: dourado */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--txt:#efe7e1;--gold:#b8955a;--wine:#9e2a3c;--deep:#2b1015}
@@ -170,7 +170,7 @@
   details.note summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--txt)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .check input{width:26px;height:26px;accent-color:var(--gold);flex:none;margin-top:1px}
-</style>
+#cinco-preview[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="css/acessibilidade-comum.css">
 <style>
 body:has(#fantCard,#posCard){background:#101012}
@@ -184,10 +184,11 @@ body:has(#fantCard,#posCard){background:#101012}
 #lista:has(#fantCard,#posCard) .acoes-fixas button{min-height:46px;margin:0}
 #lista:has(#posCard) .acoes-fixas button:last-child:nth-child(odd){grid-column:1/-1}
 #bar{background:#d6ba85}
-</style><link rel="stylesheet" href="./css/cartas-premium.css"><link rel="stylesheet" href="./css/n2-dock.css"></head>
+</style><link rel="stylesheet" href="./css/cartas-premium.css"><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
+</head>
 <body>
 <div class="wrap">
-<div class="topbar n2-header"><a class="n2-brand" href="index.html" aria-label="Nós 2, voltar ao início"><svg aria-hidden="true" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="8"/><circle cx="22" cy="11" r="8"/></svg>Nós 2</a><button class="n2-lock" onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
+<div class="topbar n2-header"><a class="n2-back" href="index.html" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></a><button class="n2-lock" onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
 
 <!-- ============ INÍCIO ============ -->
 <section class="screen on" id="s-inicio">
@@ -228,25 +229,23 @@ body:has(#fantCard,#posCard){background:#101012}
     <p><b class="w">Interseção:</b> para cada fantasia, marque Passo, Toparia, Quero ou Quero muito. Algumas pedem o seu papel (fazer ou receber, por exemplo). Dá para adicionar ideias próprias no fim da lista.</p>
     <p><b class="w">Quem do casal:</b> responda Eu, Você, Os dois ou Nenhum, sempre do seu ponto de vista.</p>
     <p><b class="w">Mapa:</b> marque onde gosta de ser tocado(a).</p>
-    <p><b class="w">Recados:</b> sugestões para o encontro e o que fica de fora naquela noite. Diferente do resto, os recados aparecem inteiros para o outro.</p>
+    <p><b class="w">Recados:</b> sugestões para o encontro e o que fica de fora naquela noite. Os recados ficam neste aparelho; não são sincronizados automaticamente nesta revisão.</p>
     <p>Tudo é salvo automaticamente no seu celular. Dá para parar e continuar depois.</p>
   </div></details>
-  <details class="g"><summary>3 · Os códigos: como sincronizar</summary><div>
-    <p>O app não tem servidor nem conta. Nada sai do celular sozinho. Para comparar as respostas, vocês passam códigos, um de cada vez: três bastam, o quarto é opcional. Eles começam com <b class="w">NDP-</b>. O botão <b class="w">Enviar</b> abre o WhatsApp ou o Mensagens com o código pronto; do outro lado, copie a mensagem e toque em <b class="w">Colar e continuar</b>.</p>
-    <p><b class="w">Passo a passo:</b> na aba <b class="w">Trocar</b>, um de vocês toca em <b class="w">Começar troca</b> e envia o código 1. O outro cola e envia o código 2. Quem começou cola e envia o código 3. Com o código 3, as coincidências já aparecem para os dois. Se quiserem, o outro envia o código 4, que traz os graus e as etiquetas.</p>
-    <p>Fantasias e papéis, posições, horário, Mapa e favoritas do Depois vão <b class="w">trancados</b>: nenhum código permite ler o que não coincidir, nem com a senha do casal. Os graus de vontade vão só para as coincidências. Nome, ideias próprias, recados, data do encontro e as respostas do Quem do casal vão para o par ler, e o app mostra uma prévia antes.</p>
-    <p><b class="w">Mudou alguma resposta, adicionou uma ideia ou avaliou depois do encontro?</b> Façam uma nova troca.</p>
-    <p>Sugestão: depois de colar, apaguem o código da conversa.</p>
+  <details class="g"><summary>3 · Como sincronizar</summary><div>
+    <p>Em <b class="w">Conexão</b>, vinculem os dois aparelhos uma única vez, com o convite e a confirmação inicial. Depois, se os dois habilitarem o compartilhamento de preferências positivas, as coincidências são atualizadas automaticamente quando houver conexão.</p>
+    <p>O serviço compara apenas as preferências previstas no protocolo. As escolhas pessoais continuam privadas; recados, respostas do Quem e outras informações não são enviados automaticamente por esta versão. Se a conexão falhar, os resultados mútuos deixam de ser confirmados.</p>
+    <p>Uma alternativa histórica de troca manual continua separada para recuperação, sem ser necessária na sincronização automática.</p>
   </div></details>
   <details class="g"><summary>4 · O que o outro vê (e o que não vê)</summary><div>
     <p>O app <b class="w">só mostra o que encaixa</b>: uma fantasia aparece quando os dois marcaram sim e os papéis combinam. O que só um marcou, ou um “Passo”, nunca aparece. Ninguém recebe uma rejeição.</p>
-    <p>Cada coincidência aparece com o grau de cada um e uma etiqueta: 🔥 Total, 🙂 Parcial, 🤝 Alinhar ou 💬 Entender. No Mapa, aparecem só as zonas que os dois marcaram. No Quem do casal, as respostas dos dois aparecem lado a lado.</p>
+    <p>Na sincronização automática aparecem as coincidências válidas, sem revelar os graus individuais. No Mapa, aparecem só as zonas que os dois marcaram. O Quem do casal ainda não é compartilhado automaticamente nesta versão.</p>
     <p><b class="w">Um limite:</b> as coincidências dependem do que cada pessoa marcou. Se alguém marcar todas as opções, poderá deduzir quais delas a outra pessoa também marcou.</p>
   </div></details>
   <details class="g"><summary>5 · No encontro e depois</summary><div>
     <p>A aba <b class="w">Encontro</b> mostra o Plano da noite: aquecimento, o que os dois querem, o que vale conversar antes e os recados.</p>
     <p>Em <b class="w">Jogar</b>, num celular só: a <b class="w">Noite guiada</b>, que conduz em etapas, ou um jogo só (Cartas, Preliminares, Cartas quentes, Dado, Posições, Roleta dos matches e Massagem). Qualquer um pode passar, pausar ou encerrar.</p>
-    <p>Depois, em <b class="w">Encontro › Depois</b>, cada um avalia em segredo. Troquem os códigos de novo: só vira favorita o que os dois marcarem “Repetiria”.</p>
+    <p>Depois, em <b class="w">Encontro › Depois</b>, cada um avalia em segredo. A sincronização automática de favoritas ainda não está disponível nesta revisão.</p>
     <p><b class="w">Match mostra desejo em comum. O consentimento continua sendo combinado na hora.</b></p>
   </div></details>
   <details class="g"><summary>Privacidade e celular</summary><div>
@@ -270,6 +269,7 @@ body:has(#fantCard,#posCard){background:#101012}
   <div class="progress"><i id="bar"></i></div>
   <div class="muted" id="prog"></div>
   <div id="respIntro"></div>
+  <a class="btn ghost" href="nosso-pacto.html#perfil">Perfil de preferências</a>
   <div id="lista"></div>
   <button class="btn primary" onclick="go('trocar')">Terminei · abrir Conexão</button>
 </section>
@@ -278,7 +278,9 @@ body:has(#fantCard,#posCard){background:#101012}
 <section class="screen" id="s-trocar">
   <div class="eyebrow">Sincronizar</div>
   <h1>Conexão</h1>
-  <div id="pareamentoArea"></div><div id="trocaArea"></div>
+  <div id="pareamentoArea"><h2>Sincronização privada</h2><p id="pairingStatus" role="status">Verificando a conexão…</p></div>
+  <button class="btn ghost" id="manualFallback" type="button" aria-expanded="false" aria-controls="trocaArea">Troca manual (alternativa)</button>
+  <div id="trocaArea" hidden></div>
 </section>
 
 <!-- ============ MATCHES ============ -->
@@ -311,8 +313,8 @@ body:has(#fantCard,#posCard){background:#101012}
       <button class="btn ghost" onclick="noiteIniciar(true)">Escolham por nós</button>
       <p class="muted" style="font-size:13px;margin-bottom:0">“Escolham por nós” sorteia só o tempo. O nível é sempre o que vocês escolherem.</p>
     </div>
-    <h2>Jogar um jogo só</h2>
-    <div class="jlista"><button onclick="abrirJogo('cartas')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></i><div><span>Cartas</span><em>Me Conta Mais e Cartas íntimas (+18)</em></div></button><button onclick="abrirJogo('prel')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><span>Preliminares</span><em>Um conduz, o outro recebe; com voz e tempo</em></div></button><button onclick="abrirJogo('quentes')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.5 5 6.2 5 9.5A5 5 0 0 1 7 12.5c0-2 1-3.6 2.3-4.9.3 1.6 1 2.7 2.2 3.2C11.2 8.2 11.4 5.6 12 3z"/></svg></i><div><span>Cartas quentes</span><em>Ações em 3 níveis: Leve, Quente e Ousado</em></div></button><button onclick="abrirJogo('dado')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></i><div><span>Dado da Noite</span><em>Sorteia posição, jeito e lugar</em></div></button><button onclick="abrirJogo('pos')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><div><span>Posições</span><em>Roleta das posições que vocês marcaram</em></div></button><button onclick="abrirJogo('roleta')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><span>Roleta dos matches</span><em>Sorteia uma fantasia em comum</em></div></button><button onclick="abrirJogo('mass')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6.5 8S4 17 4 14.5V12a1.5 1.5 0 0 1 3 0"/></svg></i><div><span>Massagem guiada</span><em>Relaxante, sensual, tântrica e erótica</em></div></button></div>
+    <h2>Jogar um jogo só</h2><a hidden id="cinco-preview" class="btn ghost" href="cinco-sentidos.html#jogar">Cinco Sentidos</a>
+    <div class="jlista"><button onclick="abrirJogo('cartas')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg></i><div><span>Cartas</span><em>Me Conta Mais, Cartas íntimas e Cartas quentes</em></div></button><button onclick="abrirJogo('prel')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><div><span>Preliminares</span><em>Um conduz, o outro recebe; com voz e tempo</em></div></button><button onclick="abrirJogo('quentes')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3.5 5 6.2 5 9.5A5 5 0 0 1 7 12.5c0-2 1-3.6 2.3-4.9.3 1.6 1 2.7 2.2 3.2C11.2 8.2 11.4 5.6 12 3z"/></svg></i><div><span>Cartas quentes</span><em>Ações em 3 níveis: Leve, Quente e Ousado</em></div></button><button onclick="abrirJogo('dado')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg></i><div><span>Dado da Noite</span><em>Sorteia posição, jeito e lugar</em></div></button><button onclick="abrirJogo('pos')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><div><span>Posições</span><em>Roleta das posições que vocês marcaram</em></div></button><button onclick="abrirJogo('roleta')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><span>Roleta dos matches</span><em>Sorteia uma fantasia em comum</em></div></button><button onclick="abrirJogo('mass')"><i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11M10 10V5a1.5 1.5 0 0 1 3 0v5M13 10V6a1.5 1.5 0 0 1 3 0v6c0 4-2.5 8-6.5 8S4 17 4 14.5V12a1.5 1.5 0 0 1 3 0"/></svg></i><div><span>Massagem guiada</span><em>Relaxante, sensual, tântrica e erótica</em></div></button></div>
   </div>
   <div id="jogoArea" style="display:none"></div>
 </section>
@@ -670,16 +672,20 @@ const ESQ_TXT={
 const legendaEsq=`<div class="muted" style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin:8px 0 2px"><span><span style="display:inline-block;width:14px;height:8px;border-radius:4px;background:#9e2a3c;vertical-align:middle"></span> quem recebe</span><span><span style="display:inline-block;width:14px;height:8px;border-radius:4px;background:#b8955a;vertical-align:middle"></span> o outro</span><span>▸ para onde está virado</span></div>`;
 
 /* ======================= BARALHOS ======================= */
-const CONVERSA=[
+const CONVERSA_ORIGINAL=[
  ["Nós","Em que momento você percebeu que estava apaixonado(a) por mim?"],["Nós","Do que você mais sente falta do começo do nosso namoro?"],["Nós","O que eu faço no dia a dia que te faz sentir desejado(a)?"],["Nós","Qual lembrança nossa você revive quando quer pensar em algo bom?"],["Nós","O que você gostaria que a gente voltasse a fazer?"],["Nós","Em que momento você se sente mais perto de mim?"],["Nós","Tem algo sobre nós que te preocupa e que você ainda não falou?"],["Nós","Como seria um dia perfeito só nosso, do café até a hora de dormir?"],["Nós","Que elogio meu você guarda até hoje?"],["Nós","O que a rotina tirou de nós que você quer de volta?"],["Nós","Qual foi a nossa melhor viagem? Por quê?"],["Nós","Num fim de semana sem compromisso nenhum, o que você faria comigo?"],
  ["Desejo","O que te deixa com vontade antes mesmo de eu te tocar?"],["Desejo","Que parte do seu corpo você gostaria que eu desse mais atenção?"],["Desejo","Você prefere quando eu tomo a iniciativa ou quando você toma?"],["Desejo","Com que frequência você gostaria que a gente transasse?"],["Desejo","Qual foi a nossa melhor noite? O que fez ela ser especial?"],["Desejo","O que eu faço na cama que você ama e eu talvez não saiba?"],["Desejo","Tem algo que você gostaria que eu fizesse diferente?"],["Desejo","Você fica à vontade para falar de sexo comigo? O que ajudaria?"],["Desejo","Qual é a sua posição favorita? Por quê?"],["Desejo","Manhã, tarde ou noite? Por quê?"],["Desejo","O que te faz perder a vontade, e como eu posso ajudar?"],["Desejo","Que tipo de toque te desarma?"],
  ["Fantasia","Existe uma fantasia que você nunca me contou?"],["Fantasia","Em que lugar você sempre quis transar e nunca tivemos coragem?"],["Fantasia","Se você pudesse planejar uma noite sem hora para acabar, como seria?"],["Fantasia","Que personagem você gostaria que eu vestisse?"],["Fantasia","Já viu algo num filme e pensou “eu queria isso”?"],["Fantasia","O que você toparia experimentar se tivesse certeza de que eu também quero?"],["Fantasia","Qual limite seu você não quer cruzar? (Sem julgamento.)"],["Fantasia","Se eu realizasse um desejo seu hoje, qual seria?"],["Fantasia","Você gostaria de ser mais conduzido(a) ou de conduzir mais?"],["Fantasia","Qual é a coisa mais ousada que você já pensou em fazer comigo?"],["Fantasia","Motel temático, hotel de luxo ou um lugar escondido: onde seria a nossa próxima noite?"],["Fantasia","O que você gostaria de ouvir de mim durante o sexo?"],
 ];
-const QUENTES=[
+const CONVERSA=Array(36).fill(null); window.N2_CARTAS_FINAL.int.forEach(c=>{ CONVERSA[c.index]=[c.category,c.text,c.id,c.title]; });
+const CONVERSA_IDS=CONVERSA.map((c,i)=>c?i:-1).filter(i=>i>=0);
+const QUENTES_ORIGINAL=[
  [1,"Dê um beijo de 30 segundos no seu par, sem usar as mãos."],[1,"Beije o pescoço do seu par bem devagar."],[1,"Sussurre no ouvido do seu par o que você quer fazer mais tarde."],[1,"Faça uma massagem de 1 minuto nos ombros do seu par."],[1,"Tire uma peça de roupa e fique sem ela até o fim do jogo."],[1,"Dê três beijos onde o seu par escolher."],[1,"Morda de leve a orelha do seu par."],[1,"Olhe nos olhos do seu par por 30 segundos, sem falar."],[1,"Passe as mãos pelo corpo do seu par por cima da roupa."],[1,"Diga qual parte do corpo do seu par você mais gosta e beije ali."],[1,"Dance colado(a) com seu par durante uma música."],[1,"Escolha uma peça de roupa para o seu par tirar."],[1,"Beije a barriga do seu par."],[1,"Faça um elogio ao corpo do seu par, olhando nos olhos."],[1,"Abrace seu par por trás e beije a nuca."],
  [2,"Tire uma peça do seu par usando só a boca."],[2,"Beije o corpo do seu par, dos pés até a cintura."],[2,"Massageie as costas do seu par com óleo por 2 minutos."],[2,"Vende os olhos do seu par e beije três lugares-surpresa."],[2,"Beije a parte interna das coxas do seu par."],[2,"Tire a sua roupa íntima de um jeito provocante e entregue ao seu par."],[2,"Provoque seu par por cima da roupa íntima por 1 minuto."],[2,"Deixe seu par guiar sua mão, mostrando como gosta."],[2,"Fique com as mãos para trás enquanto seu par te beija por 1 minuto."],[2,"Passe gelo pelo corpo do seu par e aqueça com a boca."],[2,"Morda de leve onde o seu par pedir."],[2,"Beije os dedos do seu par, um de cada vez."],[2,"Conte uma fantasia sua enquanto toca seu par."],[2,"Seu par fica parado(a) enquanto você provoca por 1 minuto."],[2,"Escolham uma posição do guia e experimentem por 2 minutos."],
  [3,"Faça oral no seu par por 1 minuto."],[3,"Peça para o seu par fazer oral em você por 1 minuto."],[3,"Vende os olhos do seu par e faça oral."],[3,"Mande seu par beijar todo o seu corpo, dos pés à cabeça."],[3,"Leve seu par quase ao limite e pare."],[3,"Se toque na frente do seu par por 1 minuto."],[3,"Use um brinquedo no seu par por 2 minutos."],[3,"Você escolhe onde e como vai ser a próxima transa."],[3,"Mãos presas, com soltura rápida combinada: seu par decide os próximos 3 minutos."],[3,"Diga em voz alta, em detalhes, o que você vai fazer com seu par."],[3,"Sorteiem uma posição de nível 3 do guia."],[3,"Seu par manda: obedeça à próxima ordem."],[3,"Deixe seu par excitado(a) sem usar as mãos."],[3,"Façam um 69 por 2 minutos."],[3,"Última carta: os dois decidem juntos como o jogo termina."],
 ];
+const QUENTES=Array(45).fill(null); window.N2_CARTAS_FINAL.q.forEach(c=>{ QUENTES[c.index]=[c.level,c.text,c.id,c.title]; });
+const QUENTES_IDS=QUENTES.map((c,i)=>c?i:-1).filter(i=>i>=0);
 
 const ZONAS = [
   {id:"z1",t:"Boca"},{id:"z2",t:"Orelhas"},{id:"z3",t:"Pescoço"},{id:"z4",t:"Nuca"},
@@ -728,7 +734,7 @@ const coincidencias=()=>new Set(calcMatches().map(m=>m.it.id));
 const liberado=(req,C)=>!req||req.some(id=>C.has(id));
 const LUG_DECK={cara:["Cama","Sofá","Chão, com cobertor"],cima:["Cama","Sofá","Chão, com cobertor","Poltrona ou cadeira"],tras:["Cama","Sofá","Chão, com cobertor"],lado:["Cama","Sofá","Chão, com cobertor"],pe:["Chuveiro","Contra a porta","Mesa ou bancada","Na frente do espelho"],sent:["Sofá","Poltrona ou cadeira","Cama"],oral:["Cama","Sofá","Poltrona ou cadeira"],acro:["Cama","Chão, com cobertor"]};
 function facesPosicao(so){ const C=coincidencias(), out=DADO.posicao.map((p,i)=>({id:"d"+i,...p})).filter(p=>!so||liberado(DADO_REQ.pos[p.n],C));
-  const pp=new Set((st.par&&st.par.po)||[]);
+  const pp=new Set(parAtual()?.po||[]);
   POS.filter(p=>quer(p.id)&&pp.has(p.id)).forEach(p=>out.push({id:p.id,n:p.nome,l:[...new Set(p.k.flatMap(k=>LUG_DECK[k]||[]))],costas:p.k[0]==="tras"?1:0,oral:p.k[0]==="oral"?"x":0,site:p.n}));
   return out; }
 function nomeDado(t){ return t.replace("Oral em A","Oral em "+eu()).replace("Oral em B","Oral em "+ele()); }
@@ -774,9 +780,26 @@ function syncCfg(){ const c=Nos2.settings.get(); st.sou=c.me||"A"; st.nome=c.me=
 syncCfg();
 function salvar(){ try{ const o=Object.assign({},st); delete o.senha; delete o.nome; delete o.parNome; delete o.sou; delete o.pron; localStorage.setItem("nos2.nd", JSON.stringify(o)); }catch(e){} }
 const $ = id => document.getElementById(id);
+// Authenticated matches are separate from the historical exchange; never write to st.par.
+const autoConfigured=!!Nos2.pairingEndpoint(document.querySelector('meta[name="nos2-relay-endpoint"]')?.content);
+let autoTokens=null,autoAt=0,autoProject=null,autoSnapshot=null,autoExpiry=null;
+function parAtual(d=st){
+  if(!autoConfigured)return d.par;
+  if(!autoProject||!autoSnapshot||!autoTokens||Date.now()-autoAt>15000||document.hidden||!navigator.onLine||!Nos2.lock.isUnlocked()||Nos2.sync.obsoleta())return null;
+  try{return autoProject(autoTokens,autoSnapshot());}catch(_){return null;}
+}
+function receberMatches(tokens){
+  const next=Array.isArray(tokens)?[...new Set(tokens)].sort():null, changed=JSON.stringify(next)!==JSON.stringify(autoTokens);
+  clearTimeout(autoExpiry);autoTokens=next;autoAt=next?Date.now():0;
+  if(next)autoExpiry=setTimeout(()=>receberMatches(null),15000);
+  if(!changed)return;
+  if($("s-matches")?.classList.contains("on"))renderRes();
+  if($("rolArea")?.getClientRects().length&&rolModo==="mutual"){rolSorte=rolFase=null;renderRoletaPos();}
+}
+
 const outro = () => st.sou==="B"?"A":"B";
 const eu = () => Nos2.limpa.nome(st.nome) || "Jogador "+(st.sou||"A"); // nomes sem caracteres de HTML (AUD-001)
-const ele = () => Nos2.limpa.nome(st.parNome) || Nos2.limpa.nome(st.par && st.par.n) || "Jogador "+outro();
+const ele = () => Nos2.limpa.nome(st.parNome) || Nos2.limpa.nome(parAtual()?.n) || "Jogador "+outro();
 function parCurto(){ return Nos2.limpa.nome(st.parNome) || Nos2.limpa.nome(st.pron) || "Ela"; }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -792,12 +815,12 @@ function go(t){
   if(PAUSADO&&t==="jogar"){ ROT=PAUSADO.ROT||null; } else ROT=null;
   mcmFechar();
   lerInicio(); pararTimer();
-  const needsPassword=t==="trocar" && !st.senha;
+  const needsPassword=t==="trocar" && !autoConfigured && !st.senha;
   $("nav-aviso").hidden=!needsPassword;
   if(needsPassword){ toast("Defina a senha do casal em Configurações"); t="inicio"; }
   document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id==="s-"+t));
   document.querySelectorAll(".tabs [data-t]").forEach(b=>{ const active=b.dataset.t===t; b.classList.toggle("on",active); if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
-  if(t==="trocar") renderTroca();
+  if(t==="trocar"&&!$("trocaArea").hidden) renderTroca();
   if(t==="matches") renderRes();
   if(t==="responder") renderResp();
   if(t==="jogar"){ if(PAUSADO) telaPausa(PAUSADO); else { $("jogoMenu").style.display=""; $("jogoArea").style.display="none"; } }
@@ -828,7 +851,7 @@ function renderResp(){
     });
     const d=document.createElement("div");
     d.innerHTML=`<div class="cat-h"><h2>Ideias de vocês</h2><span>${customItens().length}</span></div>
-      <p class="muted" style="margin-top:8px">A fantasia que você adicionar aparece para ${esc(ele())} responder na próxima troca de códigos. Ele(a) vai saber que a ideia foi sua.</p>`;
+      <p class="muted" style="margin-top:8px">A sua ideia fica registrada neste aparelho. Ideias próprias ainda não são compartilhadas automaticamente nesta versão.</p>`;
     customItens().filter(it=>filtroOk("respInter",resp(it))).forEach(it=>d.appendChild(cardInter(it)));
     const f=document.createElement("div"); f.className="item";
     f.innerHTML=`<input type="text" id="novaFant" placeholder="Escreva uma fantasia sua" maxlength="90"><button class="btn gold" onclick="addCustom()">Adicionar</button>`;
@@ -1001,9 +1024,9 @@ function proxRev(){ st.seq=Math.max((st.seq||0)+1,Date.now()); return st.seq; }
 /* O aviso nasce de uma edição feita depois de existir uma troca e só some quando o par confirma
    (campo "ak" do código dele) ter aceitado um código seu gerado depois dessa edição. */
 function editou(){ st.rev=Date.now(); if(st.par){ st.pendente=true; st.rvAtual=null; } queueMicrotask(()=>window.dispatchEvent(new Event("nos2:preferencias-alteradas"))); }
-function respostasAlteradas(){ return !!(st.par&&st.pendente); }
+function respostasAlteradas(){ return !autoConfigured&&!!(st.par&&st.pendente); }
 function avisoAlteradas(){ return respostasAlteradas()?`<div class="note" style="color:var(--txt)">Você alterou suas respostas. Façam uma nova troca para atualizar as coincidências.</div>`:""; }
-function ultimaTroca(){ if(!st.troca||!st.troca.aceito) return ""; const d=new Date(st.troca.aceito); return `<div class="muted" style="margin-top:6px">Última troca neste iPhone: ${d.toLocaleDateString("pt-BR")}, ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div>`; }
+function ultimaTroca(){ if(autoConfigured)return parAtual()?`<div class="muted">Coincidências sincronizadas nesta sessão.</div>`:""; if(!st.troca||!st.troca.aceito) return ""; const d=new Date(st.troca.aceito); return `<div class="muted" style="margin-top:6px">Última troca neste iPhone: ${d.toLocaleDateString("pt-BR")}, ${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</div>`; }
 /* ======================= TROCA PRIVADA (8.1B) =======================
    Comparação privada por Diffie-Hellman (DH-PSI) no grupo ristretto255, com a biblioteca noble empacotada (js/vendor).
    Código 1: quem começa → par. Código 2: par → quem começou. Código 3: quem começou → par.
@@ -1236,18 +1259,18 @@ function modoRes(m){ mRes=m; setSeg("segRes",m); renderRes(); }
 function papelVale(it,combo,d=st){ const r=d.resp?.[it.id]; if(!r||r.n<1) return false; const mine=r.r==null?2:r.r; return mine===2||(meuLado()==="A"?combo[0]:combo[1])===mine; }
 function descrCombo(it,cs){ if(cs.length>1) return "Os dois toparam qualquer papel"; const [x,y]=cs[0]; return `${esc(Nos2.settings.name("A"))}: ${it.r[x]} · ${esc(Nos2.settings.name("B"))}: ${it.r[y]}`; }
 function calcMatches(d=st){
-  if(!d.par||!Array.isArray(d.par.f)) return [];
-  const f=new Set(d.par.f), out=[];
+  const par=parAtual(d); if(!par||!Array.isArray(par.f)) return [];
+  const f=new Set(par.f), out=[];
   BASE.concat(d.custom||[],d.parCustom||[]).forEach(it=>{
     if(it.hora||!f.has(it.id)) return;
     const m=d.resp?.[it.id]; if(!m||m.n<1) return;
     if(it.r){
-      const cs=((d.par.papeis||{})[it.id]||[]).filter(c=>papelVale(it,c,d));
+      const cs=((par.papeis||{})[it.id]||[]).filter(c=>papelVale(it,c,d));
       if(!cs.length)return;
       out.push({it,papel:descrCombo(it,cs)});
     }else out.push({it});
   });
-  const graus=d.par.graus;
+  const graus=par.graus;
   for(const match of out){
     match.ele=graus?.["f|"+match.it.id]??null;
     match.eu=match.ele===null?null:d.resp[match.it.id].n;
@@ -1256,7 +1279,7 @@ function calcMatches(d=st){
 }
 function renderRes(){
   const R=$("resultado");
-  if(!st.par){
+  if(!parAtual()){
     const link=`<p class="note">Abra <button type="button" class="chip" onclick="go('trocar')">Conexão</button> para vincular os aparelhos e ver o resultado.</p>`;
     R.innerHTML=(mRes==="plano"?renderPlano():"")+link;
     return;
@@ -1269,16 +1292,16 @@ function renderRes(){
   if(mRes==="inter"){
     const ms=calcMatches();
     if(!ms.length){ R.innerHTML=topo+`<h1>Nenhum match ainda</h1><p>Tudo bem. Nada do que cada um marcou sozinho foi revelado.</p>${horaHtml()}`; return; }
-    h=`<div class="big">${ms.length}</div><h1 style="margin-top:4px">fantasias em comum</h1><p>Match mostra que os dois querem. O consentimento continua sendo combinado na hora.</p>${legendaMatch}${semGraus()}${horaHtml()}`;
+    h=`<div class="big">${ms.length}</div><h1 style="margin-top:4px">fantasias em comum</h1><p>Match mostra que os dois querem. O consentimento continua sendo combinado na hora.</p>${autoConfigured?"":legendaMatch}${semGraus()}${horaHtml()}`;
     h+=chipsFiltro("inter",opsEtiqueta(ms,tipoMatch));
     ms.filter(m=>filtroOk("inter",tipoMatch(m))).forEach(m=>{ h+=`<div class="match"><div class="t">${esc(m.it.t)}</div>${m.papel?`<div class="muted" style="margin-top:4px">${m.papel}</div>`:""}<div class="m">${tagMatch(m)}${graus(m)}</div>${falaEntender(m)}</div>`; });
   } else if(mRes==="quem"){
     h=quemHtml();
   } else {
-    const zs=ZONAS.filter(z=>(st.par.m||[]).includes(z.id)&&st.mapa[z.id]>0);
+    const zs=ZONAS.filter(z=>(parAtual().m||[]).includes(z.id)&&st.mapa[z.id]>0);
     if(!zs.length){ R.innerHTML=topo+`<p style="margin-top:14px">Ainda não há zonas que os dois marcaram.</p>`; return; }
     h=`<h1 style="margin-top:12px">Onde os dois gostam</h1><p>Aparecem só as zonas que os dois marcaram. Uma zona fora da lista não quer dizer “não”: é só perguntar.</p>`;
-    const g=st.par.graus||{};
+    const g=parAtual().graus||{};
     const tz=z=>tipoMatch({eu:st.mapa[z.id],ele:g["m|"+z.id]});
     h+=chipsFiltro("mapa",opsEtiqueta(zs,tz));
     zs.filter(z=>filtroOk("mapa",tz(z))).forEach(z=>{ const a=st.mapa[z.id], b=g["m|"+z.id], mm={eu:b!=null?a:null,ele:b};
@@ -1305,15 +1328,16 @@ const TIPO_MATCH={total:["🔥","Total"],parcial:["🙂","Parcial"],alinhar:["�
 function tipoMatch(m){ if(m.eu==null||m.ele==null) return null; const a=Math.min(m.eu,m.ele), b=Math.max(m.eu,m.ele); return a>=2?"total":(a===1&&b===1)?"alinhar":(b-a>=2)?"entender":"parcial"; }
 const tagFixa=k=>`<span class="pill ${k==="total"?"hot":"g"}">${TIPO_MATCH[k][0]} ${TIPO_MATCH[k][1]}</span>`;
 const graus=m=>m.eu!=null?`<span class="pill g">${esc(eu())}: ${NIVEIS[m.eu]}</span><span class="pill">${esc(ele())}: ${NIVEIS[m.ele]}</span>`:"";
-const semGraus=()=>st.psiFim&&st.psiFim.aguardaM4?`<p class="muted">Os graus e as etiquetas aparecem quando o código 4 chegar.</p>`:"";
+const semGraus=()=>autoConfigured?`<p class="muted">As coincidências automáticas não revelam os graus individuais.</p>`:st.psiFim&&st.psiFim.aguardaM4?`<p class="muted">Os graus e as etiquetas aparecem quando o código 4 chegar.</p>`:"";
 function tagMatch(m){ if(tipoMatch(m)==null) return ""; const [e,t]=TIPO_MATCH[tipoMatch(m)]; return `<span class="pill ${tipoMatch(m)==="total"?"hot":"g"}">${e} ${t}</span>`; }
 const falaEntender=m=>tipoMatch(m)==="entender"?`<div class="muted" style="margin-top:8px">💬 Vamos sentar e cada um fala seu ponto. E tudo bem.</div>`:"";
 const legendaMatch=`<div class="note">🔥 <b class="w">Total</b>: os dois querem. · 🙂 <b class="w">Parcial</b>: um quer, o outro toparia. · 🤝 <b class="w">Alinhar</b>: os dois toparam; falta combinar como. · 💬 <b class="w">Entender</b>: um quer muito, o outro só toparia. Vamos sentar e cada um fala seu ponto. E tudo bem.</div>`;
 /* 8.4: compara pela identidade absoluta (A, B, os dois, nenhum) e mostra só as concordâncias. Discordâncias e respostas em branco ficam fora. */
 function quemAbs(v,deMim){ const eu=st.sou||"A", par=eu==="A"?"B":"A"; return v===0?(deMim?eu:par):v===1?(deMim?par:eu):v===2?"ambos":"nenhum"; }
-function quemPar(){ return (st.par&&(st.par.qAll||st.par.q))||{}; }
+function quemPar(){ return (parAtual()&&(parAtual().qAll||parAtual().q))||{}; }
 function quemConcorda(){ const pq=quemPar(); return QUEM.filter(q=>{ const a=st.quem[q.id]; return a!=null&&pq[q.id]!=null&&quemAbs(a,true)===pq[q.id]; }); }
 function quemHtml(){
+  if(autoConfigured)return `<p class="muted">As respostas do Quem ainda não são compartilhadas pela sincronização automática.</p>`;
   const nome=x=>x==="ambos"?"Os dois":x==="nenhum"?"Nenhum":Nos2.settings.name(x);
   const pq=quemPar(), lista=QUEM.filter(q=>st.quem[q.id]!=null&&pq[q.id]!=null);
   if(!lista.length) return `<p style="margin-top:14px">Vocês ainda não responderam as mesmas perguntas do Quem do casal.</p>`;
@@ -1324,10 +1348,10 @@ function quemHtml(){
     lista.filter(q=>filtroOk("quem",quemAbs(st.quem[q.id],true)===pq[q.id]?"total":"entender")).map(q=>{ const a=quemAbs(st.quem[q.id],true), b=pq[q.id], igual=a===b;
       return `<div class="match"><div class="t">${q.t}</div><div class="m">${tagFixa(igual?"total":"entender")}<span class="pill g">${esc(eu())} disse: ${esc(nome(a))}</span><span class="pill">${esc(ele())} disse: ${esc(nome(b))}</span></div>${igual?"":`<div class="muted" style="margin-top:8px">💬 Vamos sentar e cada um fala seu ponto. E tudo bem.</div>`}</div>`; }).join("");
 }
-function horaHtml(){ return (st.par&&st.par.hz!=null&&st.hora===st.par.hz)?`<div class="match"><div class="t">De manhã, à tarde ou à noite?</div><div class="m">${tagFixa("total")}<span class="pill g">Os dois preferem: ${HORAS[st.hora].toLowerCase()}</span></div></div>`:""; }
+function horaHtml(){ return (parAtual()&&parAtual().hz!=null&&st.hora===parAtual().hz)?`<div class="match"><div class="t">De manhã, à tarde ou à noite?</div><div class="m">${tagFixa("total")}<span class="pill g">Os dois preferem: ${HORAS[st.hora].toLowerCase()}</span></div></div>`:""; }
 const AV_OP=["Repetiria","Foi bom","Não repetiria"];
 function renderDepois(){
-  const ms=calcMatches(); const favPar=new Set((st.par&&st.par.fav)||[]);
+  const ms=calcMatches(); const favPar=new Set((parAtual()&&parAtual().fav)||[]);
   let h=`<h1 style="margin-top:12px">Depois do encontro</h1><p>Avalie em segredo o que rolou. Sua nota não aparece para ${esc(ele())}. A fantasia só vira <b class="w">favorita</b> quando os dois marcam “Repetiria”. Depois de avaliar, troquem os códigos de novo.</p>`;
   const fav=ms.filter(m=>st.av[m.it.id]===0&&favPar.has(m.it.id));
   if(fav.length){ h+=`<h2>Favoritas dos dois</h2>`; fav.forEach(m=>h+=`<div class="match"><div class="t">${esc(m.it.t)}</div><div class="m">${tagFixa("total")}<span class="pill hot">Repetir</span></div></div>`); }
@@ -1381,7 +1405,7 @@ function abrirPlanoSecao(indice){
   });
 }
 function renderPlano(){
-  const ms=calcMatches(), d=st.data||st.par?.d;
+  const ms=calcMatches(), d=st.data||parAtual()?.d;
   let h="";
   const blocos=[];
   function guardar(){blocos.push(h);h="";}
@@ -1407,18 +1431,18 @@ function renderPlano(){
   guardar();
   h+=bloco("3 · Para conversar","Os dois toparam, mas vale combinar antes ou durante.",conversa);
   guardar();
-  const pp=new Set(st.par?.po||[]), gP=st.par?.graus||{}, posJ=POS.filter(p=>quer(p.id)&&pp.has(p.id)).sort((x,y)=>((gP["p|"+y.id]||0)+st.pos[y.id])-((gP["p|"+x.id]||0)+st.pos[x.id]));
+  const pp=new Set(parAtual()?.po||[]), gP=parAtual()?.graus||{}, posJ=POS.filter(p=>quer(p.id)&&pp.has(p.id)).sort((x,y)=>((gP["p|"+y.id]||0)+st.pos[y.id])-((gP["p|"+x.id]||0)+st.pos[x.id]));
   const tP=p=>tipoMatch({eu:gP["p|"+p.id]!=null?st.pos[p.id]:null,ele:gP["p|"+p.id]});
   const nk=p=>"n"+p.l, chipsPos=posJ.length?chipsFiltro("pos",[["todas","Todas",posJ.length],["n1","Fácil",posJ.filter(p=>p.l===1).length],["n2","Intermediário",posJ.filter(p=>p.l===2).length],["n3","Difícil",posJ.filter(p=>p.l===3).length]]):"", posF=posJ.filter(p=>filtroOk("pos",nk(p)));
   h+=`<h2>Posições para tentar</h2><p style="margin-top:0">As que os dois marcaram como Topo ou Tentar.</p>`+(posJ.length?chipsPos+
     verTodos("pos"+(FILTRO.pos||""),posF,p=>`<div class="match"><div style="display:flex;gap:12px;align-items:center">${posImg(p.id,96)}<div style="flex:1;min-width:0"><div class="t">${esc(p.nome)}</div><div class="muted" style="margin-top:4px">Nº ${p.n} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div></div></div><div class="m">${tP(p)?tagFixa(tP(p)):""}<span class="pill g">${posNivelTxt(p.l)}</span></div></div>`)+`<button class="btn ghost" onclick="go('jogar');abrirJogo('pos')">Girar a roleta das posições</button>`:`<p class="muted">Nenhuma em comum ainda. Marquem em Responder › Posições.</p>`);
-  const repComum=POS.filter(p=>st.posRep&&st.posRep[p.id]===1&&(st.par?.pr||[]).includes(p.id));
+  const repComum=POS.filter(p=>st.posRep&&st.posRep[p.id]===1&&(parAtual()?.pr||[]).includes(p.id));
   if(repComum.length){ h+=`<h2>Posições que os dois repetiriam</h2>`+repComum.map(p=>`<div class="match"><div style="display:flex;gap:12px;align-items:center">${posImg(p.id,80)}<div><div class="t">${esc(p.nome)}</div><div class="m">${tagFixa("total")}</div></div></div></div>`).join(""); }
   const quente = quemConcorda().filter(q=>quemAbs(st.quem[q.id],true)==="ambos");
   if(quente.length){ h+=`<h2>Do Quem do Casal</h2><p style="margin-top:0">Os dois responderam “Os dois”:</p>`; quente.forEach(q=>h+=`<div class="match"><div class="t">${q.t}</div></div>`); }
   guardar();
   const rec=(quem,s,l)=> (s||l) ? `<div class="match"><div class="eyebrow">${esc(quem)}</div>${s?`<div class="t" style="margin-top:6px;white-space:pre-wrap">${esc(s)}</div>`:""}${l?`<div class="muted" style="margin-top:8px;white-space:pre-wrap"><b class="w">Hoje não:</b> ${esc(l)}</div>`:""}</div>` : "";
-  const r = rec(eu(),st.sug,st.lim)+rec(ele(),st.par?.g,st.par?.l);
+  const r = rec(eu(),st.sug,st.lim)+rec(ele(),parAtual()?.g,parAtual()?.l);
   h+=`<h2>Recados</h2>`+(r||`<p class="muted">Ninguém deixou recado. Dá para escrever em Responder › Recados.</p>`);
   guardar();
   h+=`<h2>Na hora</h2><div class="menu">
@@ -1568,6 +1592,7 @@ function rotIniciar(tipo){
 function rotTela(){
   const A=$("jogoArea"), sorte=ROT.tipo==="sorte", n=ROT.passos.length;
   if(ROT.i>=n){ A.innerHTML=`<div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}</div><h1>${ROT.tipo==="noite"?"Fim da noite guiada":"Fim do roteiro"}</h1><p>Daqui pra frente é com vocês.</p><button class="btn primary" onclick="rotSair()">Voltar aos jogos</button>`; window.scrollTo(0,0); return; }
+  if(ROT.tipo==="noite"){ ROT.passos=ROT.passos.map((p,k)=>k>=ROT.i&&p.k==="mass"?noiteMass(ROT.nivel):p); }
   const p=ROT.passos[ROT.i];
   if(p.k==="roleta"&&!calcMatches().length){ ROT.i++; toast("Roleta pulada: ainda não há matches"); return rotTela(); } // 4.9
   let acao;
@@ -1576,7 +1601,7 @@ function rotTela(){
   else if(p.k==="ritual") acao=`<button class="btn primary" onclick="rotRitual()">Começar</button>`;
   else if(p.k==="esq") acao=`<button class="btn primary" onclick="rotEsq()">Começar</button>`;
   else acao=`<button class="btn primary" onclick="rotJogo()">Começar</button>`;
-  A.innerHTML=`<button class="back" onclick="rotSair()">‹ Jogos</button><div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}${ROT.tipo==="noite"?" · "+NOITE_NOME[ROT.dur]:""}${sorte?"":` · etapa ${ROT.i+1} de ${n}`}</div><h1>${p.t}</h1>
+  A.innerHTML=`<button class="back n2-back" onclick="rotSair()" aria-label="Voltar aos jogos"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button><div class="eyebrow" style="margin-top:8px">${ROT_NOME[ROT.tipo]}${ROT.tipo==="noite"?" · "+NOITE_NOME[ROT.dur]:""}${sorte?"":` · etapa ${ROT.i+1} de ${n}`}</div><h1>${p.t}</h1>
   ${sorte||n===1?"":`<div class="mbar">${ROT.passos.map((_,k)=>`<i class="${k<ROT.i?"d":k===ROT.i?"c":""}"></i>`).join("")}</div><p>${ROT.passos.map((x,k)=>k===ROT.i?`<b class="w">${x.t}</b>`:x.t).join(" → ")}</p>`}
   <div class="game">${acao}<button class="btn ghost" onclick="ROT.i++;rotTela()">Pular esta etapa</button>${ROT.tipo==="noite"?`<button class="btn ghost" onclick="rotSair()">Encerrar a noite</button>`:""}</div>${ROT.tipo==="noite"?noiteNivelHtml():""}`;
   window.scrollTo(0,0);
@@ -1585,9 +1610,9 @@ function rotRitual(){ const p=ROT.passos[ROT.i]; Nos2.store.set("rot",ROT); loca
 function rotSair(){ ROT=null; sairJogo(); }
 function rotJogo(){ const p=ROT.passos[ROT.i]; (p.k==="dado"?dadoInit:roletaInit)(); window.scrollTo(0,0); }
 function rotPrel(quem){ const p=ROT.passos[ROT.i]; prelInit(); document.querySelectorAll("#prelDur .chip").forEach(c=>c.classList.toggle("on",+c.dataset.n===p.n)); prelComecar(quem); }
-function rotMass(quem){ massComecar(ROT.passos[ROT.i].tipo,quem,false); }
+function rotMass(quem){ const p=ROT.tipo==="noite"?noiteMass(ROT.nivel):ROT.passos[ROT.i]; massComecar(p.tipo,quem,false); }
 const proxEtapa=()=>ROT?`<button class="btn primary" onclick="ROT.i++;rotTela()">Próxima etapa</button>`:"";
-const voltar = `<button class="back" onclick="sairJogo()">‹ Jogos</button>`;
+const voltar = `<button class="back n2-back" onclick="ROT?rotSair():sairJogo()" aria-label="Voltar aos jogos"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button>`;
 
 /* ---- Dado da Noite ---- */
 let D;
@@ -1991,10 +2016,14 @@ async function fotoSalvar(id,url){
 async function fotoApagar(id){
  try{await fotoTx("readwrite",s=>s.delete(id));fotoLeitura++;delete FOTO[id];avisarFotos();}catch(_){toast("Não foi possível remover a foto.");}
 }
-const nFotos=()=>Object.keys(FOTO).length;
-function posImg(id,w=110,h){ const u=Nos2.limpa.imagem(FOTO[id]), hh=h||Math.round(w*0.77);
-  if(u) return `<img src="${u}" alt="${esc(POS_BY[id]?"Desenho: "+POS_BY[id].nome:"")}" style="width:${w}px;height:${hh}px;object-fit:contain;background:#fff;border-radius:10px;flex:none">`;
-  const p=POS_BY[id]; return `<div style="width:${w}px;height:${hh}px;flex:none;border-radius:10px;background:#0e0b0c;border:1px dashed #3a3134;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center"><div style="font-family:Georgia,serif;font-size:${Math.max(18,w/6)}px;color:var(--gold)">${p?p.n:""}</div>sem foto</div>`; }
+const FOTOS_CATALOGO=new Set();
+let remotePhotoReader=null;
+const photoConfigured=autoConfigured;
+const nFotos=()=>new Set([...FOTOS_CATALOGO,...Object.keys(FOTO)]).size;
+function posImg(id,w=110,h){ const u=Nos2.limpa.imagem(FOTO[id])||(FOTOS_CATALOGO.has(id)?`./media/posicoes/${id.slice(1)}.jpg`:null), hh=h||Math.round(w*0.77);
+  if(u) return `<img loading="lazy" decoding="async" src="${u}" alt="${esc(POS_BY[id]?"Desenho: "+POS_BY[id].nome:"")}" style="width:${w}px;height:${hh}px;object-fit:contain;background:#fff;border-radius:10px;flex:none">`;
+  const p=POS_BY[id]; const remote=photoConfigured&&p&&p.n!==442;
+  return `<div ${remote?`data-position-photo="${p.n}" data-position-alt="${esc("Ilustração: "+p.nome)}"`:""} style="width:${w}px;height:${hh}px;flex:none;border-radius:10px;background:#0e0b0c;border:1px dashed #3a3134;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center"><div><div style="font-family:Georgia,serif;font-size:${Math.max(18,w/6)}px;color:var(--gold)">${p?p.n:""}</div>${remote?"Imagem disponível após conexão":"sem foto"}</div></div>`; }
 function reduzirImg(file,max=480){ return new Promise((ok,err)=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",0.8)); }; im.onerror=err; im.src=r.result; }; r.onerror=err; r.readAsDataURL(file); }); }
 async function fotoDaGaleria(id,inp){ const f=inp.files&&inp.files[0]; if(!f) return; try{ const u=await reduzirImg(f); toast(await fotoSalvar(id,u)?"Foto salva neste celular":"Sem espaço para a foto"); }catch(e){ toast("Não consegui abrir essa imagem"); } reRenderPos(); }
 async function fotoRemover(id){ await fotoApagar(id); reRenderPos(); }
@@ -2037,6 +2066,7 @@ async function importarPacote(inp){
  finally{if(db)db.close();inp.value="";reRenderPos();}
 }
 const pacoteHtml=()=>{ const inp=`<input type="file" accept=".json,application/json" style="display:none" onchange="importarPacote(this)">`;
+  if(photoConfigured&&posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px">Fotos do catálogo: carregamento privado após vínculo ativo. · <label style="color:var(--gold);cursor:pointer">importar backup local${inp}</label></div>`;
   if(posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 Sem fotos</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de fotos${inp}</label></div>`;
   return nFotos()>0 ? `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 ${nFotos()} de ${POS.length} com foto</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de novo${inp}</label></div>`
    : `<div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="pacoteStatus">📷 Nenhuma foto ainda. Importe o pacote de fotos (arquivo .json).</span><label class="chip" style="flex:none;margin:0;cursor:pointer;padding:9px 12px">Importar pacote de fotos${inp}</label></div>`; };
@@ -2060,7 +2090,7 @@ function renderPosLista(L){
   if(!p) h+=`<div class="match" style="text-align:center"><div class="t">Acabou este baralho 🎉</div><p class="muted">Escolha outra categoria ou veja suas escolhas.</p><button class="btn ghost" onclick="posVista='lista';reRenderPos()">Ver minhas escolhas</button></div>`;
   else h+=`<div id="posCard" class="match" style="touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:transform .2s;padding:12px">
      <div id="posSelo" style="position:absolute;top:14px;left:14px;z-index:2;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:8px;opacity:0"></div>
-     <div style="display:flex;justify-content:center">${posImg(p.id,300,FOTO[p.id]?232:120)}</div>
+     <div style="display:flex;justify-content:center">${posImg(p.id,300,(FOTO[p.id]||FOTOS_CATALOGO.has(p.id)||photoConfigured&&p.n!==442)?232:120)}</div>
      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:10px"><div class="t" style="font-family:Georgia,serif;font-size:22px">${esc(p.nome)}</div>${dots(p.l)}</div>
      <div class="d" style="color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:2px">Nº ${p.n} · ${posNivelTxt(p.l)} · ${p.k.map(k=>DECK_NOME[k]).join(" · ")}</div>
      <div style="margin-top:10px;line-height:1.45">${esc(p.d)}</div>${p.t?`<div class="d" style="margin-top:6px"><b class="w">Dica:</b> ${esc(p.t)}</div>`:""}
@@ -2112,7 +2142,7 @@ function reRenderPos(){ const box=$("posBox"); if(box) renderPosLista(box.parent
 let rolNivel=0, rolSorte=null, rolNovas=false, rolFase=null;
 let rolModo="mutual", rolCategoria="todas", rolCiclo=0;
 function posPool(){
- const pp=new Set(Array.isArray(st.par?.po)?st.par.po:[]);
+ const par=parAtual();const pp=new Set(Array.isArray(par?.po)?par.po:[]);
  const items=POS.filter(p=>(!rolNivel||p.l===rolNivel)&&(rolCategoria==="todas"||p.k.includes(rolCategoria))
    &&st.posRep?.[p.id]!==0&&(!rolNovas||!feita(p.id))&&[1,2].includes(st.pos[p.id])
    &&(rolModo==="individual"||pp.has(p.id)));
@@ -2169,7 +2199,7 @@ function mcmInit(primeira){
   const visto=Nos2.store.get("mcm.exemplo",false);
   const op=k=>{ const m=MCM_MODOS[k]; return `${m.min} min · ${m.max} cartas`; };
   const capa=`${voltar}<div class="eyebrow" style="margin-top:8px">Quebrar o gelo</div>
-  <div class="game capa"><h1>Me Conta Mais</h1><p>Uma carta puxa outra. Uma resposta puxa conversa.</p></div>`;
+  <div class="game capa"><h1>Me Conta Mais</h1>${n2CardBackHTML("mcm")}<p>Uma carta puxa outra. Uma resposta puxa conversa.</p></div>`;
   if(!visto&&primeira!==false){
     $("jogoArea").innerHTML=capa+`<div class="game"><button class="btn gold" onclick="mcmExemplo(0)">Ver uma rodada de exemplo</button><button class="btn ghost" onclick="Nos2.store.set('mcm.exemplo',true);mcmInit(false)">Escolher modo</button></div>`;
     return;
@@ -2209,16 +2239,17 @@ function cartasInit(){
   mcmFechar();
   $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Quebrar o gelo</div><h1>Cartas</h1>${comoHtml("cartas",true)}
   <div class="game"><div class="muted">Escolham o baralho:</div>
-   <button class="btn gold" onclick="mcmInit()">Me Conta Mais</button><div class="muted" style="text-align:center;margin-top:6px">${MCM_CARTAS.length} cartas de humor, conversa e carinho.</div>
-   <button class="btn ghost" style="margin-top:14px" onclick="cartasComecar('int',3)">Cartas íntimas (+18)</button><div class="muted" style="text-align:center;margin-top:6px">${CONVERSA.length} perguntas dos grupos Nós, Desejo e Fantasia.</div></div>`;
+   <button class="btn gold n2-deck-choice" onclick="mcmInit()">${n2CardBackHTML("mcm")}<span>Me Conta Mais</span></button><div class="muted" style="text-align:center;margin-top:6px">${MCM_CARTAS.length} cartas de humor, conversa e carinho.</div>
+   <button class="btn ghost n2-deck-choice" style="margin-top:14px" onclick="cartasComecar('int',3)">${n2CardBackHTML("int")}<span>Cartas íntimas (+18)</span></button><div class="muted" style="text-align:center;margin-top:6px">${CONVERSA_IDS.length} perguntas dos grupos Nós, Desejo e Fantasia.</div>
+   <button class="btn ghost n2-deck-choice" style="margin-top:14px" onclick="abrirJogo('quentes')">${n2CardBackHTML("q")}<span>Cartas quentes</span></button><div class="muted" style="text-align:center;margin-top:6px">${QUENTES_IDS.length} ações em três níveis.</div></div>`;
 }
 function quentesInit(){
   mcmFechar();
-  const verso='<img src="./media/cartas/quentes-236b.jpg" alt="" width="205" height="387">';
+  const verso=n2CardBackHTML("q");
   $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium">
     <div class="eyebrow">Esquentar</div><h1>Cartas quentes</h1><span class="quentes-marca" aria-hidden="true">◎</span>
     <div class="quentes-leque" aria-hidden="true">${verso.repeat(3)}</div>
-    <div class="muted">${QUENTES.length} ações</div>
+    <div class="muted">${QUENTES_IDS.length} ações</div>
     <form onsubmit="event.preventDefault();cartasComecar('q',Number(this.elements.nivel.value))">
       <fieldset class="quentes-niveis"><legend>Até que nível?</legend>${["Leve","Quente","Ousado"].map((label,i)=>`<label><input type="radio" name="nivel" value="${i+1}" ${i===0?"checked":""}> ${label}</label>`).join("")}</fieldset>
       <label class="check"><input type="checkbox" id="qSo" checked> <span><b class="w">Só o que os dois marcaram</b> · oral, venda, brinquedo, gelo, mãos presas e ordens só aparecem se forem match.</span></label>
@@ -2226,13 +2257,13 @@ function quentesInit(){
     </form></section>`;
 }
 const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente/,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
-function quentePode(i,C){ if(!K||K.so===false) return true; const r=QUENTE_REQ.find(([re])=>re.test(QUENTES[i][1])); return !r||liberado(r[1],C); }
-function cartasNivel(){ const C=coincidencias(); for(let l=1;l<=K.max;l++){ const ids=QUENTES.map((c,i)=>c[0]===l&&quentePode(i,C)?i:-1).filter(i=>i>=0); if(ids.length&&Nos2.deck.remaining("nd.q"+l,ids)>0) return [l,ids]; } return null; }
+function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test(QUENTES_ORIGINAL[i][1])); return req.every(r=>liberado(r[1],C)); }
+function cartasNivel(){ const C=coincidencias(); for(let l=1;l<=K.max;l++){ const ids=QUENTES.map((c,i)=>c&&c[0]===l&&quentePode(i,C)?i:-1).filter(i=>i>=0); if(ids.length&&Nos2.deck.remaining("nd.q"+l,ids)>0) return [l,ids]; } return null; }
 function cartasComecar(deck,max,modo){
   mcmFechar();
   K={deck,max,so:!$("qSo")||$("qSo").checked,i:0,vez:0,c:null,fim:false,pts:0,feitas:new Set(),puladas:[],modo:modo||"c20",clima:"leve",climaPerguntado:false,escolhendo:false,ultima:null,cats:[],t0:0,tid:null,tempoAcabou:false};
   if(deck==="conv"){ K.mostradas=new Set(); }
-  else if(deck==="int"){ if(Nos2.deck.remaining("nd.conv",idx(CONVERSA))===0) Nos2.deck.reset("nd.conv"); } // mesmo histórico de antes
+  else if(deck==="int"){ if(Nos2.deck.remaining("nd.conv",CONVERSA_IDS)===0) Nos2.deck.reset("nd.conv"); } // mesmo histórico de antes
   else if(!cartasNivel()) for(let l=1;l<=max;l++) Nos2.deck.reset("nd.q"+l);
   cartasTirar(); cartasRender();
 }
@@ -2240,14 +2271,15 @@ function cartasComecar(deck,max,modo){
 function cartasTirar(){
   if(K.deck==="conv"){ const c=mcmSortear(); if(!c){ K.fim=true; return; }
     K.c={n:c.n,id:c.id,t:c.texto,tag:c.cat,titulo:c.titulo}; K.ultima=c; K.cats.push(c.cat); K.mostradas.add(c.id); mcmMarcarVista(c.id); }
-  else if(K.deck==="int"){ const ids=idx(CONVERSA); if(K.i>0&&Nos2.deck.remaining("nd.conv",ids)===0){ K.fim=true; Nos2.deck.reset("nd.conv"); return; }
-    const i=+Nos2.deck.draw("nd.conv",ids); K.c={n:i+1,t:CONVERSA[i][1],tag:CONVERSA[i][0]}; }
+  else if(K.deck==="int"){ const ids=CONVERSA_IDS; if(K.i>0&&Nos2.deck.remaining("nd.conv",ids)===0){ K.fim=true; Nos2.deck.reset("nd.conv"); return; }
+    const i=+Nos2.deck.draw("nd.conv",ids); K.c={n:i+1,id:CONVERSA[i][2],t:CONVERSA[i][1],tag:CONVERSA[i][0],titulo:CONVERSA[i][3]}; }
   else { const nv=cartasNivel(); if(!nv){ K.fim=true; for(let l=1;l<=K.max;l++) Nos2.deck.reset("nd.q"+l); return; }
-    const i=+Nos2.deck.draw("nd.q"+nv[0],nv[1]); K.c={n:i+1,t:QUENTES[i][1],l:QUENTES[i][0]}; }
+    const i=+Nos2.deck.draw("nd.q"+nv[0],nv[1]); K.c={n:i+1,id:QUENTES[i][2],t:QUENTES[i][1],l:QUENTES[i][0],titulo:QUENTES[i][3]}; }
   K.i++;
 }
 function cartasRender(){
   if(K.deck==="conv") return mcmRender();
+  if(!K.fim){ const rows=K.deck==="int"?CONVERSA:QUENTES, row=K.c&&rows[K.c.n-1]; if(!row||K.deck==="q"&&(row[0]>K.max||!quentePode(K.c.n-1,coincidencias()))) cartasTirar(); else K.c=K.deck==="int"?{n:K.c.n,id:row[2],t:row[1],tag:row[0],titulo:row[3]}:{n:K.c.n,id:row[2],t:row[1],l:row[0],titulo:row[3]}; }
   const int=K.deck==="int", volta=int?"cartasInit()":"quentesInit()";
   if(ROT&&K.lim&&(K.fim||K.i>K.lim)){ $("jogoArea").innerHTML=`${voltar}<h1 style="margin-top:12px">Esquentou?</h1><p>${K.lim} cartas feitas. Sigam quando os dois quiserem.</p>${proxEtapa()}`; return; }
   if(K.fim){ $("jogoArea").innerHTML=`${voltar}<h1 style="margin-top:12px">Acabaram as cartas</h1><p>Vocês passaram por todas. Na próxima vez, o baralho recomeça embaralhado.</p><button class="btn primary" onclick="${volta}">Jogar de novo</button>`; return; }
@@ -2257,11 +2289,7 @@ function cartasRender(){
     $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium"><h1>Cartas quentes</h1>
       <div class="eyebrow">Carta ${K.i} desta rodada</div>
       <p class="quentes-vez">Vez de ${esc(quem)}</p>
-      <div class="gcard quentes-frente">
-        <span class="quentes-marca" aria-hidden="true">◎</span><div class="k">${nivelTxt(c.l)}</div>
-        <div aria-hidden="true">${dots(c.l)}</div><div class="v">${txt}</div>
-        <span class="quentes-numero">${String(c.n).padStart(2,"0")}</span>
-      </div>
+      ${n2CardHTML({deck:"q",id:c.id,category:nivelTxt(c.l),title:c.titulo,text:c.t.replace(/seu par/g,outro),level:c.l})}
       <div class="two"><button class="btn gold" onclick="cartasProx()">Feito</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
       <p class="muted">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
       <div class="quentes-controles">${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="quentesInit()">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>
@@ -2269,17 +2297,14 @@ function cartasRender(){
     return;
   }
   $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">${int?"Cartas íntimas (+18)":"Cartas quentes"} · carta ${K.i} desta rodada</div><h1>Vez de ${esc(quem)}</h1>
-  <div class="game"><div class="gcard carta-premium" data-baralho="intimas" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span>
-    <div class="k">${int?c.tag:nivelTxt(c.l)}</div><div class="v">${txt}</div>
-    <div style="position:absolute;left:14px;bottom:12px;background:${int?"var(--gold)":"var(--wine)"};color:${int?"#1a1208":"#fff"};font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px">${String(c.n).padStart(2,"0")}</div>
-    ${!int?`<div style="position:absolute;right:14px;bottom:12px">${dots(c.l)}</div>`:""}</div>
+  <div class="game">${n2CardHTML({deck:"int",id:c.id,category:c.tag,title:c.titulo,text:c.t})}
    <div class="two"><button class="btn gold" onclick="cartasProx()">${int?"Respondi":"Feito"}</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
    <p class="muted" style="text-align:center">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
    ${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="${volta}">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>`;
 }
 /* ---- Me Conta Mais: partida cooperativa (pontos juntos, vez, pular, tempo) ---- */
 /* Baralho do Me Conta Mais: as 40 cartas aprovadas (js/mcm-data.js), no formato {id, cat, titulo, texto, ordem}. */
-const MCM_CARTAS=window.MCM_BARALHO.map(c=>Object.assign({n:c.id},c));
+const MCM_CARTAS=window.N2_CARTAS_FINAL.mcm.map(c=>({n:c.id,id:c.id,cat:c.category,titulo:c.title,texto:c.text,ordem:c.order}));
 const MCM_PRIMEIRA="R03"; // a primeira partida deste aparelho abre com “Entendi outra coisa”
 /* Histórico de cartas já exibidas em partidas anteriores, guardado no iPhone. Quando todas aparecerem, começa um novo ciclo. */
 function mcmVistas(){ return new Set(Nos2.store.get("mcm.vistas",[])); }
@@ -2328,6 +2353,7 @@ function mcmTick(){
 }
 function mcmRender(){
   ATIVO="mcm";
+  if(!K.fim){const c=K.c&&MCM_CARTAS.find(x=>x.id===K.c.id||x.id===K.c.n);if(!c)cartasTirar();else{K.c={n:c.n,id:c.id,t:c.texto,tag:c.cat,titulo:c.titulo};K.ultima=c;}}
   if(K.fim) return mcmFim(true);
   if(!K.t0){ K.t0=Date.now(); clearInterval(K.tid); K.tid=setInterval(mcmTick,500); } // a contagem começa com a primeira carta
   const c=K.c, quem=K.vez===0?eu():ele(), m=MCM_MODOS[K.modo];
@@ -2337,9 +2363,7 @@ function mcmRender(){
    <div class="muted">⏱ <span id="mcmTempo">${mcmRelogio()}</span> · até ${m.max} cartas</div></div>
   <h1>Vez de ${esc(quem)}</h1>
   ${K.tempoAcabou?`<div class="note" style="font-size:15px;color:var(--txt)">O tempo acabou. Podem terminar esta carta com calma.</div>`:""}
-  <div class="game"><div class="gcard carta-premium" data-baralho="me-conta-mais" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span>
-    <div class="k">${esc(c.tag)}</div>${c.titulo?`<div style="font-family:Georgia,serif;font-size:17px;color:var(--gold);margin-bottom:6px">${esc(c.titulo)}</div>`:""}<div class="v">${esc(c.t)}</div>
-    <div style="position:absolute;left:14px;bottom:12px;background:var(--gold);color:#1a1208;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px">${String(c.n).padStart(2,"0")}</div></div>
+  <div class="game">${n2CardHTML({deck:"mcm",id:c.id,category:c.tag,title:c.titulo,text:c.t})}
    <p class="muted" style="text-align:center">${esc(quem)} lê a carta e começa. O par também pode responder.</p>
    ${K.tempoAcabou?`<button class="btn gold" onclick="mcmConcluir('${c.n}')">Concluir carta</button><button class="btn ghost" onclick="mcmFim(false)">Encerrar</button></div>`
    :`<div class="two"><button class="btn gold" onclick="mcmConcluir('${c.n}')">Concluir carta</button><button class="btn ghost" onclick="mcmPular('${c.n}')">Pular carta</button></div>
@@ -2481,14 +2505,14 @@ const COMO={
   ex:`Escolham o tipo: <b class="w">relaxante, sensual, tântrica ou erótica</b>. Cada um tem um “Como fazer” e um roteiro. <b class="w">Exemplo:</b> etapa 3, <b class="w">Pés</b>, 3 minutos, com a dica na tela. Quando o tempo acaba, o app passa sozinho para a próxima etapa. Dá para pausar ou pular. No modo “os dois recebem”, os papéis trocam depois da última etapa.`},
  cartas:{svg:`<g transform="translate(92,82) rotate(-8)"><rect x="-46" y="-60" width="92" height="120" rx="10" fill="#f3ece3"/><text x="0" y="-22" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>Qual lembrança</text><text x="0" y="-8" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>nossa você</text><text x="0" y="6" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>revive?</text><rect x="-38" y="38" width="22" height="14" rx="2" fill="${C_G}"/><text x="-27" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#1a1208" ${fnt}>04</text></g>
    <g transform="translate(212,80) rotate(7)"><rect x="-46" y="-60" width="92" height="120" rx="10" fill="#f3ece3" stroke="${C_W}" stroke-width="2"/><text x="0" y="-22" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>Tire uma peça</text><text x="0" y="-8" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>do seu par só</text><text x="0" y="6" text-anchor="middle" font-size="11" fill="#2a2326" ${fnt}>com a boca.</text><rect x="-38" y="38" width="22" height="14" rx="2" fill="${C_W}"/><text x="-27" y="49" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" ${fnt}>16</text>${[0,1,2].map(i=>`<circle cx="${18+i*9}" cy="45" r="3.2" fill="${i<2?C_W:"#d9cfc4"}"/>`).join("")}</g>`,
-  ex:`<b class="w">Me Conta Mais:</b> 40 cartas de humor, conversa e carinho. <b class="w">Cartas íntimas (+18):</b> 36 perguntas dos grupos Nós, Desejo e Fantasia; a vez alterna e passar não tem castigo. As <b class="w">Cartas quentes</b> ficam em Esquentar.`},
+  ex:`<b class="w">Me Conta Mais:</b> ${MCM_CARTAS.length} cartas de humor, conversa e carinho. <b class="w">Cartas íntimas (+18):</b> ${CONVERSA_IDS.length} perguntas dos grupos Nós, Desejo e Fantasia; a vez alterna e passar não tem castigo. <b class="w">Cartas quentes:</b> ${QUENTES_IDS.length} ações, com nível escolhido em conjunto.`},
  pos:{svg:`${[0,1,2].map(i=>`<rect x="24" y="${18+i*44}" width="200" height="36" rx="8" fill="#1a1416" stroke="#3a2a2e"/><rect x="36" y="${28+i*44}" width="${[90,120,70][i]}" height="7" rx="3" fill="${C_T}" opacity=".8"/><rect x="36" y="${40+i*44}" width="${[140,100,120][i]}" height="5" rx="2" fill="${C_M}" opacity=".6"/>${[0,1,2].map(k=>`<circle cx="${190+k*9}" cy="${32+i*44}" r="3" fill="${k<=i?C_G:"#3a3134"}"/>`).join("")}`).join("")}
    <rect x="240" y="44" width="62" height="28" rx="14" fill="#2a2015" stroke="${C_G}"/><text x="271" y="62" text-anchor="middle" font-size="10" fill="${C_T}" ${fnt}>✓ Quero</text>
    <circle cx="271" cy="112" r="20" fill="${C_W}"/><path d="M262,112 h18 M275,106 l6,6 l-6,6" stroke="#fff" stroke-width="2.5" fill="none"/>`,
-  ex:`<b class="w">Como usar:</b> antes do encontro, cada um desliza as cartas em Responder › Posições (♥ Topo, ↑ Tentar ou ✕ Agora não). Depois da troca de códigos, a roleta sorteia entre as que <b class="w">os dois</b> marcaram. Na hora: escolha o nível e toque em <b class="w">Girar a roleta</b>.`},
+  ex:`<b class="w">Como usar:</b> antes do encontro, cada um desliza as cartas em Responder › Posições (♥ Topo, ↑ Tentar ou ✕ Agora não). Depois da sincronização das coincidências, a roleta sorteia entre as que <b class="w">os dois</b> marcaram. Na hora: escolha o nível e toque em <b class="w">Girar a roleta</b>.`},
  roleta:{svg:`<g transform="translate(160,80)">${Array.from({length:8},(_,i)=>{const a1=i*Math.PI/4,a2=(i+1)*Math.PI/4,r=62;return `<path d="M0,0 L${(r*Math.cos(a1)).toFixed(1)},${(r*Math.sin(a1)).toFixed(1)} A${r},${r} 0 0 1 ${(r*Math.cos(a2)).toFixed(1)},${(r*Math.sin(a2)).toFixed(1)}Z" fill="${i%2?C_W:C_G}" opacity="${i%2?.9:.85}"/>`}).join("")}<circle r="14" fill="#0e0b0c"/></g>
    <path d="M160,8 l-9,14 h18z" fill="${C_T}"/>`,
-  ex:`<b class="w">Exemplo:</b> toque em <b class="w">Sortear a noite</b> e sai, por exemplo, “Noite de motel ou hotel”. Só aparecem fantasias que os dois marcaram na Interseção, depois da troca de códigos.`},
+  ex:`<b class="w">Exemplo:</b> toque em <b class="w">Sortear a noite</b> e sai, por exemplo, “Noite de motel ou hotel”. Só aparecem fantasias que os dois marcaram na Interseção, depois da sincronização das coincidências.`},
 };
 function comoHtml(k,aberto){ const c=COMO[k]; return `<details class="g como" ${aberto?"open":""} style="margin-top:12px"><summary>Como jogar</summary><div><svg viewBox="0 0 320 160" role="img" aria-label="Como jogar">${c.svg}</svg><p>${c.ex}</p></div></details>`; }
 function renderThumbs(){ document.querySelectorAll("[data-thumb]").forEach(b=>{ if(b.querySelector("svg")) return; b.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 320 160" aria-hidden="true">${COMO[b.dataset.thumb].svg}</svg>`); }); }
@@ -2510,19 +2534,20 @@ function porHash(){ const h=location.hash.slice(1);
   if(s&&s.pagina==="nosdois.html") Nos2.store.del("pausa");
   porHash(); })();
 window.addEventListener("hashchange",porHash);
-// The same-origin laboratory injects its endpoint into a private fixture.
+// Keep the old interchange hidden unless explicitly requested; never show it as the primary flow.
 const relayEndpoint=document.querySelector('meta[name="nos2-relay-endpoint"]')?.content;
+const manualArea=$("trocaArea"), fallback=$("manualFallback");
+manualArea.hidden=true;
+fallback.onclick=()=>{if(manualArea.hidden&&!st.senha){toast("A alternativa histórica exige a senha do casal em Configurações.");return;}manualArea.hidden=!manualArea.hidden;fallback.setAttribute("aria-expanded",String(!manualArea.hidden));if(!manualArea.hidden)renderTroca();};
+function pairingUnavailable(){
+  const msg=$("pairingStatus");
+  if(msg)msg.textContent=navigator.onLine===false
+    ?"Sem internet. Suas escolhas continuam neste aparelho. A sincronização volta quando houver conexão e serviço disponível."
+    :"Sincronização automática indisponível nesta versão. Nenhum vínculo foi confirmado ou alterado.";
+}
 if(relayEndpoint){
-  import('./js/sync/pairing.mjs').then(({mountPairing})=>{
-    const ids=new Set(BASE.map(item=>item.id));
-    function snapshot(){
-      const latest=Nos2.store.get("nd",{});
-      const side=Nos2.settings.get().me;
-      if(side!=="A"&&side!=="B") throw Error("Escolha seu jogador.");
-      const resp=Object.fromEntries(Object.entries(latest.resp||{}).filter(([id])=>ids.has(id)));
-      return tokensDe({resp,pos:Object.keys(latest.pos||{}).filter(id=>Object.hasOwn(POS_BY,id)&&[1,2].includes(latest.pos[id])),
-        mapa:latest.mapa||{},hora:latest.hora,quem:{},av:{},posRep:{}},side);
-    }
+  Promise.all([import('./js/sync/pairing.mjs'),import('./js/sync/snapshot.mjs'),import('./js/sync/mutual-view.mjs'),import('./js/sync/position-images.mjs')]).then(([{mountPairing},{browserSnapshot},{projectMutual},{mountPositionImages}])=>{
+    autoProject=projectMutual;autoSnapshot=browserSnapshot;
     function titleFor(token){
       const [kind,id,a,b]=token.split("|");
       if(kind==="f"){const item=BASE.find(entry=>entry.id===id);return item&&(a!==undefined&&b!==undefined?item.t+" · A: "+item.r[+a]+" · B: "+item.r[+b]:item.t);}
@@ -2530,10 +2555,12 @@ if(relayEndpoint){
       if(kind==="m")return ZONAS.find(entry=>entry.id===id)?.t;
       if(kind==="h")return HORAS[+id];
     }
-    mountPairing({endpoint:relayEndpoint,root:$("pareamentoArea"),manual:$("trocaArea"),snapshot,titleFor,psi:NosPSI});
-  }).catch(()=>toast("Não consegui abrir a sincronização local."));
-}
+    mountPairing({endpoint:relayEndpoint,root:$("pareamentoArea"),manual:manualArea,fallback,
+      snapshot:()=>browserSnapshot().tokens,titleFor,psi:NosPSI,onMatches:receberMatches,onPhotoReader:read=>{remotePhotoReader=read;}});
+    mountPositionImages(n=>remotePhotoReader?.(n));
+  }).catch(pairingUnavailable);
+}else {pairingUnavailable();window.addEventListener("online",pairingUnavailable);window.addEventListener("offline",pairingUnavailable);}
 </script>
 <script src="./js/n2-dock.js" defer></script>
-</body>
+<script type="module" src="js/cinco-sentidos/entry.mjs"></script></body>
 </html>
