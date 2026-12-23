@@ -90,9 +90,9 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       onMatches(linked&&consent.checked&&Array.isArray(message.result)?message.result:null);
     }catch(e){
       if(!valid()) return;
-      clearMatches();photoState(false);linked=false;
+      clearMatches();if(!photoToken)photoState(false);linked=false;
       if(e.status===404){
-        linked=false;linkControls();photoState(false);
+        linked=false;linkControls();clearPhoto();
           status.textContent='Vínculo encerrado. Gere um novo convite após desvincular neste aparelho.';
       }else if(e.message!=='Aparelho sem vínculo.'){
         status.textContent='Sincronização pendente. Tente novamente quando os aparelhos estiverem conectados.';
@@ -103,7 +103,8 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
     const token=activationCode();
     if(!/^[a-f0-9]{64}$/.test(token??''))throw Error('Código inválido');
     const response=await fetch(address,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'photo-access'})});
-    if(!response.ok||(await response.json()).authorized!==true||!valid())return;
+    if(!response.ok||(await response.json()).authorized!==true)throw Error('Ativação recusada');
+    if(!valid())return;
     photoToken=token;photoState(true);status.textContent='Fotos autorizadas nesta sessão.';
   }):null;
   const inviteButton=button('Gerar convite único', async valid=>{
@@ -157,7 +158,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   linkControls();current=true;
   setInterval(update,15000);
   addEventListener('online',update);
-  addEventListener('offline',()=>{revision++;clearMatches();linked=false;photoState(false);status.textContent='Sem conexão. As coincidências não são confirmadas até a internet voltar.';});
+  addEventListener('offline',()=>{revision++;clearMatches();linked=false;clearPhoto();status.textContent='Sem conexão. As coincidências não são confirmadas até a internet voltar.';});
   addEventListener('nos2:preferencias-alteradas',()=>{
     revision++;
     clearMatches();
