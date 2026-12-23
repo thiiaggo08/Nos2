@@ -95,14 +95,14 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
     return sent;
   }
   const device={
-    readPosition:(position,photoEndpoint)=>serial(async()=>{
-      if(!state?.pair||!Number.isInteger(position)||position<1||position>491||position===442)return null;
+    readPosition:(position,photoEndpoint,individualToken)=>serial(async()=>{
+      if(!(state?.pair||keyPart.test(individualToken??''))||!Number.isInteger(position)||position<1||position>491||position===442)return null;
       // Local test only. Production URL is intentionally not wired to either homologation worker.
       const dest=new URL(photoEndpoint,endpoint);
       const relay=new URL(endpoint);
       if(dest.origin!==relay.origin||(!official&&!['localhost','127.0.0.1'].includes(dest.hostname))||dest.pathname!=='/position'||dest.search||dest.hash)return null;
       const response=await fetcher(dest,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),
-        headers:{'Content-Type':'application/json',Authorization:'Bearer '+state.token},body:JSON.stringify({pair:state.pair,position})});
+        headers:{'Content-Type':'application/json',Authorization:'Bearer '+(individualToken??state.token)},body:JSON.stringify(individualToken?{position}:{pair:state.pair,position})});
       check();if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg')return null;
       const blob=await response.blob();check();return blob;
     }),
