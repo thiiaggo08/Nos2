@@ -1,23 +1,40 @@
-name: V79 read-only publication check
+name: V79 Positions interface evidence
 on:
   push:
     branches: [recovery/nos2-v79]
 permissions:
   contents: read
-  pages: read
 jobs:
-  inspect:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect Pages configuration and live version
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - name: Positions interface only
         run: |
-          gh api repos/thiiaggo08/Nos2/pages --jq '{status,build_type,source,html_url}' || echo 'Pages API unavailable'
-          curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://thiiaggo08.github.io/Nos2/sw.js?qa=$(date +%s)" -o /tmp/live-sw.js
-          grep -m1 'VERSION' /tmp/live-sw.js
-          sha256sum /tmp/live-sw.js sw.js
-          curl -fsSL --max-time 30 https://thiiaggo08.github.io/Nos2/ -o /tmp/live-index.html
-          sha256sum /tmp/live-index.html index.html
+          python3 -m http.server 8765 >/tmp/n2-http.log 2>&1 &
+          mkdir -p qa-evidence
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await chromium.launch({args:['--no-sandbox']});
+          const page=await browser.newPage({viewport:{width:390,height:844}});
+          await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')&&!/\.(jpg|jpeg|webp)(\?|$)/i.test(r.request().url())?r.continue():r.abort());
+          await page.goto('http://127.0.0.1:8765/');
+          for(const k of '12341234')await page.locator('[data-k="'+k+'"]').click();
+          await page.locator('#v-home.on').waitFor();
+          await page.goto('http://127.0.0.1:8765/nosdois.html');
+          await page.locator('[data-t="responder"]').click();
+          await page.locator('[data-m="pos"]').click();
+          await page.screenshot({path:'qa-evidence/positions-layout-no-photos.png'});
+          assert.equal(await page.locator('[data-m="pos"]').getAttribute('aria-pressed'),'true');
+          console.log('PASS Positions interface opened; real images deliberately blocked');
+          await browser.close();
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: positions-layout-no-photos
+          path: qa-evidence/
+          retention-days: 3
