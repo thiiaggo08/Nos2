@@ -120,3 +120,12 @@ jobs:
           console.log('Remote unauthenticated GET status',response.status);
           assert.ok([400,401,403,404,405].includes(response.status),'Unexpected anonymous pairing response');
           JS
+
+
+      - name: Approved V73 identity baseline comparison
+        run: |
+          git fetch --depth=1 origin refs/heads/rollback/nos2-v73-before-v78
+          for f in icons/apple-touch-icon.png icons/icon-192.png icons/icon-512.png manifest.json; do
+            git show "FETCH_HEAD:$f" | cmp - "$f"
+            echo "PASS V73 identical $f"
+          done
