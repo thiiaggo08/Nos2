@@ -2237,7 +2237,7 @@ function mcmExemplo(passo){
 function mcmComecar(k){ Nos2.tela.iniciarSessao(); cartasComecar("conv",3,k); }
 function cartasInit(){
   mcmFechar();
-  $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Quebrar o gelo</div><h1>Cartas</h1>${comoHtml("cartas",true)}
+  $("jogoArea").innerHTML=`${voltar}<div class="eyebrow" style="margin-top:8px">Quebrar o gelo</div><h1>Cartas</h1>${comoHtml("cartas",false)}
   <div class="game"><div class="muted">Escolham o baralho:</div>
    <button class="btn gold n2-deck-choice" onclick="mcmInit()">${n2CardBackHTML("mcm")}<span>Me Conta Mais</span></button><div class="muted" style="text-align:center;margin-top:6px">${MCM_CARTAS.length} cartas de humor, conversa e carinho.</div>
    <button class="btn ghost n2-deck-choice" style="margin-top:14px" onclick="cartasComecar('int',3)">${n2CardBackHTML("int")}<span>Cartas íntimas (+18)</span></button><div class="muted" style="text-align:center;margin-top:6px">${CONVERSA_IDS.length} perguntas dos grupos Nós, Desejo e Fantasia.</div>
