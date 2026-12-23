@@ -125,7 +125,7 @@ jobs:
       - name: Approved V73 identity baseline comparison
         run: |
           git fetch --depth=1 origin refs/heads/rollback/nos2-v73-before-v78
-          for f in icons/apple-touch-icon.png icons/icon-192.png icons/icon-512.png manifest.json; do
+          for f in icons/apple-touch-icon.png icons/icon-192.png icons/icon-512.png manifest.webmanifest; do
             git show "FETCH_HEAD:$f" | cmp - "$f"
             echo "PASS V73 identical $f"
           done
