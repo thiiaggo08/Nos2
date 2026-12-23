@@ -129,3 +129,56 @@ jobs:
             git show "FETCH_HEAD:$f" | cmp - "$f"
             echo "PASS V73 identical $f"
           done
+
+
+      - name: Final isolated visual and photo lifecycle checks
+        run: |
+          git fetch --depth=1 origin refs/heads/rollback/nos2-v73-before-v78
+          mkdir -p /tmp/nos2-qa/baseline /tmp/nos2-qa/candidate
+          git archive FETCH_HEAD | tar -x -C /tmp/nos2-qa/baseline
+          git archive HEAD | tar -x -C /tmp/nos2-qa/candidate
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory /tmp/nos2-qa >/tmp/nos2-final-http.log 2>&1 &
+          mkdir -p qa-evidence
+          node --input-type=module <<'JS'
+          import {webkit} from 'playwright';
+          import assert from 'node:assert/strict';
+          const browser=await webkit.launch();
+          try{
+            for(const version of ['baseline','candidate']){
+              const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+              await page.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());
+              await page.goto('http://127.0.0.1:8766/'+version+'/index.html');
+              await page.locator('#v-pin.on').waitFor();
+              for(const digit of '12341234'){await page.keyboard.press(digit);await page.waitForTimeout(150);}
+              await page.locator('#v-home.on').waitFor();
+              await page.screenshot({path:'qa-evidence/'+version+'-home.png',fullPage:true});
+              console.log('HOME',version,JSON.stringify(await page.locator('#v-home').innerText()));
+              if(version==='candidate'){
+                const result=await page.evaluate(async()=>{
+                  const {mountPositionImages}=await import('./js/sync/position-images.mjs');
+                  const root=document.createElement('div');document.body.prepend(root);
+                  root.innerHTML='<div data-position-photo="1" style="width:80px;height:80px"><span>fallback</span></div>';
+                  const canvas=document.createElement('canvas');canvas.width=8;canvas.height=8;
+                  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg'));
+                  let reads=0;
+                  const lifecycle=mountPositionImages(async()=>{reads++;return blob},{root});
+                  const node=root.firstElementChild;
+                  for(let i=0;i<100&&!node.querySelector('img')?.naturalWidth;i++)await new Promise(r=>setTimeout(r,30));
+                  const loaded=!!node.querySelector('img')?.naturalWidth;
+                  window.dispatchEvent(new Event('nos2:bloqueio'));
+                  const removed=!node.querySelector('img')&&!node.firstElementChild.hidden;
+                  lifecycle.reset();root.remove();return {loaded,removed,reads};
+                });
+                assert.equal(result.loaded,true);assert.equal(result.removed,true);assert.equal(result.reads,1);
+                console.log('PASS synthetic JPEG lifecycle and lock cleanup',JSON.stringify(result));
+              }
+              await page.close();
+            }
+          }finally{await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v79-visual-evidence
+          path: qa-evidence/
+          retention-days: 1
