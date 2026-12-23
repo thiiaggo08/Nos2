@@ -98,3 +98,25 @@ jobs:
           } finally {await browser.close();}
           }
           JS
+
+
+      - name: Read-only integration boundary checks
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const origin='https://nos2-sync-oficial.thiiiaggo.workers.dev';
+          for(const file of ['index.html','nosdois.html']){
+            const html=fs.readFileSync(file,'utf8');
+            assert.ok(html.includes(origin+'/pair'),file+' pairing endpoint');
+            assert.ok(html.includes(origin),file+' remote origin');
+            console.log('PASS endpoint configuration',file);
+          }
+          const html=fs.readFileSync('nosdois.html','utf8');
+          assert.ok(html.includes('onPhotoReader:read=>{remotePhotoReader=read;}'));
+          assert.ok(html.includes('mountPositionImages(n=>remotePhotoReader?.(n))'));
+          console.log('PASS static authenticated photo reader wiring');
+          const response=await fetch(origin+'/pair',{method:'GET',redirect:'manual',signal:AbortSignal.timeout(15000)});
+          console.log('Remote unauthenticated GET status',response.status);
+          assert.ok([400,401,403,404,405].includes(response.status),'Unexpected anonymous pairing response');
+          JS
