@@ -48,4 +48,12 @@ html[data-page="cinco-sentidos"] #setup input:is([type=radio],[type=checkbox]){f
 html[data-page="cinco-sentidos"] #families{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
 @media(max-width:350px){html[data-page="cinco-sentidos"] #families{grid-template-columns:1fr}}
 html[data-page="cinco-sentidos"] #setup fieldset{padding:10px 12px;margin:10px 0}
-html[data-page="nosdois"] body:has(#jogoArea .back.n2-back):has(#s-jogar.on) .topbar.n2-header>a.n2-back{visibility:hidden}
+html[data-page="nosdois"] body:has(#s-jogar.on #jogoArea:not([style*="display:none"]):not([style*="display: none"]) .back.n2-back) .topbar.n2-header>a.n2-back{display:none}
+html[data-page="nosdois"] body:has(#s-jogar.on #jogoArea:not([style*="display:none"]):not([style*="display: none"]) .back.n2-back) .topbar.n2-header{justify-content:flex-end}
+
+/* V80: full card thumbnails; no clipping by button sizing. */
+html[data-page="nosdois"] .btn.n2-deck-choice{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:center;justify-items:center;gap:12px;height:auto;max-height:none;min-height:128px;padding:12px;overflow:visible;white-space:normal;text-transform:none;letter-spacing:.2px;font-size:16px}
+html[data-page="nosdois"] .btn.n2-deck-choice>.n2-card-back{display:block;width:64px;height:auto;aspect-ratio:465/751;max-height:none;margin:0;flex:none}
+html[data-page="nosdois"] .btn.n2-deck-choice>span:not(.n2-card-back){min-width:0;overflow-wrap:anywhere;text-align:center}
+html[data-page="nosdois"] .seg{flex-wrap:wrap;gap:4px}
+html[data-page="nosdois"] .seg>button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
