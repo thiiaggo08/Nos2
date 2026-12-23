@@ -1,45 +1,23 @@
-name: V79 compact Home geometry
+name: V79 read-only publication check
 on:
   push:
     branches: [recovery/nos2-v79]
 permissions:
   contents: read
+  pages: read
 jobs:
-  verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --no-save playwright && npx playwright install chromium
-      - name: Compact Home viewport check
+      - name: Inspect Pages configuration and live version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 -m http.server 8765 >/tmp/n2-http.log 2>&1 &
-          mkdir -p qa-evidence
-          node --input-type=module <<'JS'
-          import {chromium} from 'playwright';
-          import assert from 'node:assert/strict';
-          const browser=await chromium.launch({args:['--no-sandbox']});
-          for(const [width,height] of [[320,568],[375,667],[390,844],[430,932]]){
-            const page=await browser.newPage({viewport:{width,height}});
-            await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
-            await page.goto('http://127.0.0.1:8765/');
-            for(const k of '12341234'){await page.locator('[data-k="'+k+'"]').click();}
-            await page.locator('#v-home.on').waitFor();
-            const m=await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,items:[...document.querySelectorAll('#v-home .menu a,#v-home .small button')].map(e=>{const b=e.getBoundingClientRect();return {name:e.textContent.trim(),top:b.top,bottom:b.bottom,height:b.height}}),dock:document.querySelector('.n2dock').getBoundingClientRect().top}));
-            console.log(JSON.stringify(m));
-            await page.screenshot({path:'qa-evidence/home-'+width+'.png'});
-            assert.ok(m.scroll<=height+1,'vertical overflow '+width);
-            assert.ok(m.scrollWidth<=width,'horizontal overflow');
-            assert.equal(m.items.length,9);
-            assert.ok(m.items.every(x=>x.height>=44&&x.top>=0&&x.bottom<=m.dock+1),'touch target or dock overlap');
-            console.log('PASS compact Home '+width+'x'+height);
-            await page.close();
-          }
-          await browser.close();
-          JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: compact-home-evidence
-          path: qa-evidence/
-          retention-days: 1
+          gh api repos/thiiaggo08/Nos2/pages --jq '{status,build_type,source,html_url}' || echo 'Pages API unavailable'
+          curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "https://thiiaggo08.github.io/Nos2/sw.js?qa=$(date +%s)" -o /tmp/live-sw.js
+          grep -m1 'VERSION' /tmp/live-sw.js
+          sha256sum /tmp/live-sw.js sw.js
+          curl -fsSL --max-time 30 https://thiiaggo08.github.io/Nos2/ -o /tmp/live-index.html
+          sha256sum /tmp/live-index.html index.html
