@@ -57,3 +57,10 @@ html[data-page="nosdois"] .btn.n2-deck-choice>.n2-card-back{display:block;width:
 html[data-page="nosdois"] .btn.n2-deck-choice>span:not(.n2-card-back){min-width:0;overflow-wrap:anywhere;text-align:center}
 html[data-page="nosdois"] .seg{flex-wrap:wrap;gap:4px}
 html[data-page="nosdois"] .seg>button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+
+/* V80 final: consistent module navigation, preserve exclusive Pacto palette. */
+.n2p main>header,.n2-nav{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.n2p main>header>a:not(.n2-back),.n2p main>header>button,.n2-nav>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html[data-page="cinco-sentidos"] #families{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+html[data-page="nosdois"] .btn.n2-deck-choice{margin-top:8px!important;min-height:116px;padding:8px 12px}
+html[data-page="nosdois"] .btn.n2-deck-choice+.muted{margin:4px 0 10px!important;line-height:1.35}
