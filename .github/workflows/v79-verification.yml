@@ -45,6 +45,36 @@ jobs:
             for(const digit of '12341234') {await page.keyboard.press(digit);await page.waitForTimeout(150);}
             await page.waitForFunction(()=>window.Nos2?.pin.exists()&&window.Nos2?.lock.isUnlocked());
             console.log('PASS synthetic PIN creation');
+            await page.locator('#v-home.on').waitFor();
+            await page.locator('#btnCfg').click();
+            await page.locator('#v-cfg.on').waitFor();
+            await page.locator('#v-cfg [data-go="home"]').click();
+            await page.locator('#v-home.on').waitFor();
+            console.log('PASS settings and return navigation');
+            await page.evaluate(()=>localStorage.setItem('nos2.qa79.synthetic',JSON.stringify({value:79})));
+            const pinBefore=await page.evaluate(()=>localStorage.getItem('nos2.pin'));
+            await page.locator('#btnLock').click();
+            await page.locator('#v-pin.on').waitFor();
+            assert.equal(await page.evaluate(()=>Nos2.lock.isUnlocked()),false);
+            for(const digit of '0000'){await page.keyboard.press(digit);await page.waitForTimeout(150);}
+            await page.locator('#pinMsg').filter({hasText:'PIN errado'}).waitFor();
+            for(const digit of '1234'){await page.keyboard.press(digit);await page.waitForTimeout(150);}
+            await page.locator('#v-home.on').waitFor();
+            await page.reload();
+            await page.locator('#v-home.on').waitFor();
+            assert.equal(await page.evaluate(()=>localStorage.getItem('nos2.pin')),pinBefore);
+            assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nos2.qa79.synthetic')).value),79);
+            console.log('PASS lock, wrong PIN rejection, unlock and reload persistence');
+            await page.locator('.n2dock button[data-go="home"]').click();
+            await page.locator('#v-home.on').waitFor();
+            console.log('PASS late-rendered dock button');
+            await page.locator('#v-home a[href="nosso-pacto.html"]').click();
+            await page.waitForURL('**/nosso-pacto.html');
+            console.log('PASS actual Pacto navigation');
+            await page.goto('http://127.0.0.1:8765/nosdois.html');
+            await page.locator('#cinco-preview').waitFor({state:'visible'});
+            console.log('PASS Cinco Sentidos access gate');
+
             assert.deepEqual(errors,[]);
             console.log('PASS no uncaught page errors');
             for(const path of ['nosdois.html','conversa.html','rituais.html','espero.html','nosso-pacto.html','cinco-sentidos.html']){
