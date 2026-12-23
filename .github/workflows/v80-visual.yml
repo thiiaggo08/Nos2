@@ -1,0 +1,22 @@
+name: V80 isolated visual checks
+on:
+  push:
+    branches: [recovery/nos2-v80]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false playwright && npx playwright install chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          node qa/v80-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v80-visual-evidence
+          path: qa-evidence/
+          retention-days: 1
