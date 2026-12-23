@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-page="index">
-<head><meta name="nos2-relay-endpoint" content="https://nos2-sync-oficial.thiiiaggo.workers.dev/pair"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src https://nos2-sync-oficial.thiiiaggo.workers.dev; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
+<head><meta name="nos2-relay-endpoint" content="https://nos2-sync-oficial.thiiiaggo.workers.dev/pair"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://nos2-sync-oficial.thiiiaggo.workers.dev; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 
 
@@ -13,7 +13,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Nós 2</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=79">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
 <script src="js/core.js"></script>
 <style>
@@ -91,6 +91,22 @@ body{background:#101012}
 #v-home .backup-lembrete a{display:inline-flex;align-items:center;min-height:44px;flex:none}
 #v-home :focus-visible{scroll-margin-bottom:80px}
 </style><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
+<style>
+/* V79 Home only: fit available viewport; retain natural scrolling for accessibility. */
+html[data-page="index"] body:has(#v-home.on) .wrap{padding:8px 12px calc(62px + env(safe-area-inset-bottom));}
+#v-home.on{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 70px);}
+#v-home .n2-header{margin:0;min-height:44px;padding-bottom:2px}
+#v-home h2{margin:0 0 3px;font-size:clamp(19px,5vw,24px)}
+#v-home .menu{flex:1;grid-template-rows:repeat(4,minmax(48px,1fr));gap:6px}
+#v-home .menu a{min-height:48px;padding:5px 8px;gap:8px;overflow-wrap:normal}
+#v-home .menu a:last-child{grid-column:1/-1}
+#v-home .menu a b{font-size:clamp(15px,4.1vw,18px)}
+#v-home .menu a span{font-size:11px;line-height:1.15}
+#v-home .small{margin:0;gap:6px}
+#v-home .small button{min-height:44px}
+#v-home #avisos:empty{display:none}
+@media(max-height:650px){#v-home .menu a span{display:none}#v-home .menu a{min-height:44px}#v-home .menu{grid-template-rows:repeat(4,minmax(44px,1fr))}}
+</style>
 </head>
 <body>
 
@@ -117,7 +133,7 @@ body{background:#101012}
     <a href="nosdois.html#massagem" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><div><b>Massagens</b><span>Abrir massagem guiada</span></div></a>
     <a href="nosso-pacto.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico" aria-hidden="true">♡</i><div><b>Nosso Pacto</b><span>Acordos e acolhimento</span></div></a>
   </nav>
-  <p class="n2-lab">Laboratório R02 · apenas dados fictícios · sem conexão.</p><div id="avisos"></div>
+  <div id="avisos"></div>
   <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
 
 </section>
@@ -213,7 +229,7 @@ body{background:#101012}
 const {store,settings,esc,pin,lock,encrypt,decrypt,copyText}=Nos2;
 const $=id=>document.getElementById(id);
 function show(v){ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v)); scrollTo(0,0); if(v==="home") renderHome(); if(v==="cfg") renderCfg(); }
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.addEventListener("click", e=>{ const b=e.target.closest?.("[data-go]"); if(b && !b.disabled){ e.preventDefault(); show(b.dataset.go); } });
 
 /* ---------- PIN ---------- */
 let mode="enter", buf="", first="", busy=false, afterPin=null, tick=null;
