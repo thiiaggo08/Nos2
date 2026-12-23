@@ -21,8 +21,10 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   const authorize=()=>Nos2.lock.isUnlocked()&&!Nos2.sync.obsoleta()&&!wipePending(localStorage)?String(Nos2.lock.generation()):false;
   const device=createDevice({endpoint:address,storage:sessionVault(openVault({validateLegacy:validateLegacyLink}),authorize),authorize,protocol:args=>createCombined(psi,args)});
   let current=false, running=false, linked=false, joinCode="", revision=0;
+  let photoToken=null;
+  const clearPhoto=()=>{photoToken=null;photoState(false);};
   function photoState(active){window.dispatchEvent(new Event(active?'nos2:fotos-vinculo-ativo':'nos2:fotos-vinculo-encerrado'));}
-  onPhotoReader(position=>linked&&authorize()&&!document.hidden?device.readPosition(position,new URL('/position',address)):Promise.resolve(null));
+  onPhotoReader(position=>(linked||photoToken)&&authorize()&&!document.hidden?device.readPosition(position,new URL('/position',address),photoToken??undefined):Promise.resolve(null));
   const elem=(tag,text)=>{
     const node=document.createElement(tag);
     if(text) node.textContent=text;
@@ -97,6 +99,13 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       }
     }finally{running=false;}
   };
+  const photoButton=managed?button('Ativar fotos neste aparelho',async valid=>{
+    const token=activationCode();
+    if(!/^[a-f0-9]{64}$/.test(token??''))throw Error('Código inválido');
+    const response=await fetch(address,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'photo-access'})});
+    if(!response.ok||(await response.json()).authorized!==true||!valid())return;
+    photoToken=token;photoState(true);status.textContent='Fotos autorizadas nesta sessão.';
+  }):null;
   const inviteButton=button('Gerar convite único', async valid=>{
     const value=await device.invite(activationCode());
     if(!valid()) return;
@@ -127,7 +136,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
     clearMatches();
     consent.checked=false;
     localStorage.removeItem(consentKey);
-    linked=false;linkControls();photoState(false);
+    linked=false;linkControls();clearPhoto();
     status.textContent=receipt.revoked?'Vínculo revogado. Para trocar de aparelho, faça um novo pareamento.':'Nenhum vínculo armazenado neste aparelho. A revogação remota não foi verificada.';
   });
   consent.onchange=()=>{
@@ -140,7 +149,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   const recovery=elem('details');recovery.append(elem('summary','Troca ou perda de aparelho'),elem('p','Revogue o vínculo usando o outro aparelho ainda autorizado. Sem credencial válida, não é possível comprovar revogação. Restaure somente o backup pessoal, não copie o vínculo.'));
   root.replaceChildren(heading,status);
   if(managed){
-    activationLabel=elem('label','Ativação individual (somente no primeiro vínculo)');
+    activationLabel=elem('label','Código individual (fotos ou primeiro vínculo)');
     activationLabel.append(activation);
     root.append(activationLabel);
   }
@@ -155,7 +164,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
     void update();
   });
   addEventListener('storage',event=>{
-    if(event.key==='nos2-sync-wipe-pending-v1'){ revision++; clean(); clearMatches(); return; }
+    if(event.key==='nos2-sync-wipe-pending-v1'){ revision++; clean(); clearMatches(); clearPhoto(); return; }
     if(event.key===consentKey || event.key===null){
       consent.checked=localStorage.getItem(consentKey)==='1';
       revision++; clearMatches(); void update(); return;
@@ -166,8 +175,8 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       void update();
     }
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){revision++;clean();clearMatches();}else void update();});
-  addEventListener('nos2:bloqueio',()=>{revision++;clean();clearMatches();linked=false;photoState(false);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){revision++;clean();clearMatches();clearPhoto();}else void update();});
+  addEventListener('nos2:bloqueio',()=>{revision++;clean();clearMatches();linked=false;clearPhoto();});
   if(navigator.onLine===false)status.textContent='Sem conexão. Aguarde a internet para vincular ou sincronizar.';
   void update();
 }
