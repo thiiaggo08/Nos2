@@ -182,3 +182,41 @@ jobs:
           name: v79-visual-evidence
           path: qa-evidence/
           retention-days: 1
+
+
+      - name: Official relay synthetic pair and authenticated photo check
+        run: |
+          node --input-type=module <<'JS'
+          import {createDevice} from './js/sync/client.mjs';
+          import assert from 'node:assert/strict';
+          const endpoint='https://nos2-sync-oficial.thiiiaggo.workers.dev/pair';
+          const storage=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
+          const fetcher=(url,options)=>fetch(url,{...options,headers:{...options.headers,Origin:'https://thiiaggo08.github.io'}});
+          const a=createDevice({endpoint,storage:storage(),fetcher}),b=createDevice({endpoint,storage:storage(),fetcher});
+          let created=false;
+          try{
+            const invitation=await a.invite();created=true;
+            const code=await b.join(invitation);
+            await a.confirm(code);
+            assert.equal((await a.status()).active,true);
+            assert.equal((await b.status()).active,true);
+            console.log('PASS isolated synthetic pair');
+            for(const [sender,receiver,marker] of [[a,b,'teste:qa79 a'],[b,a,'teste:qa79 b']]){
+              await sender.enqueue(marker);await sender.flush();
+              const received=[];await receiver.receive((_,content)=>received.push(content));
+              assert.deepEqual(received,[marker]);
+              assert.equal(await receiver.receive(()=>{}),0);
+            }
+            console.log('PASS encrypted bidirectional transport and duplicate prevention');
+            for(const n of [1,491]){
+              const blob=await a.readPosition(n,new URL('/position',endpoint));
+              assert.equal(blob?.type,'image/jpeg');
+              assert.ok(blob.size>0);
+              console.log('PASS authenticated JPEG metadata',n);
+            }
+            assert.equal(await a.readPosition(442,new URL('/position',endpoint)),null);
+            console.log('PASS known missing position excluded');
+          }finally{
+            if(created){assert.equal((await a.revoke()).revoked,true);console.log('PASS synthetic pair revoked');}
+          }
+          JS
