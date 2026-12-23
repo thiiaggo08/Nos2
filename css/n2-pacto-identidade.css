@@ -58,3 +58,8 @@
 .n2p[data-view="pacto"] button.primary{background:#713045;border-color:#e6bf7d;color:#fff3e6}
 .n2p[data-view="pacto"] :is(a,button,select,input):focus-visible{outline-color:#ffdda0}
 @media(max-width:360px){.n2p[data-view="pacto"] section{padding:15px}.n2p[data-view="pacto"] .pacto-hero{gap:10px}}
+
+/* V80: keep the approved emblem and prevent controls from overlapping. */
+.n2p[data-view="pacto"] .pacto-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.n2p[data-view="pacto"] #pacto>a.button:not([hidden]),.n2p[data-view="pacto"] #pacto>a.n2-back{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 8px}
+.n2p[data-view="pacto"] #pacto-lock{margin-top:12px}
