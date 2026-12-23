@@ -40,3 +40,12 @@ html body .n2-back:active{background:#633448}
 
 /* Linked controls and fallback must honor hidden even when .btn declares display:block. */
 #s-trocar [hidden]{display:none!important}
+
+/* V80: compact native choices; retain consent and keyboard controls. */
+html[data-page="cinco-sentidos"] #setup fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;line-height:1.35}
+html[data-page="cinco-sentidos"] #setup fieldset label[hidden]{display:none!important}
+html[data-page="cinco-sentidos"] #setup input:is([type=radio],[type=checkbox]){flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--n2-gold)}
+html[data-page="cinco-sentidos"] #families{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+@media(max-width:350px){html[data-page="cinco-sentidos"] #families{grid-template-columns:1fr}}
+html[data-page="cinco-sentidos"] #setup fieldset{padding:10px 12px;margin:10px 0}
+html[data-page="nosdois"] body:has(#jogoArea .back.n2-back):has(#s-jogar.on) .topbar.n2-header>a.n2-back{visibility:hidden}
