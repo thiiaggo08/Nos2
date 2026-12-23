@@ -72,7 +72,10 @@ jobs:
             await page.waitForURL('**/nosso-pacto.html');
             console.log('PASS actual Pacto navigation');
             await page.goto('http://127.0.0.1:8765/nosdois.html');
+            await page.locator('button[data-t="jogar"]').click();
             await page.locator('#cinco-preview').waitFor({state:'visible'});
+            await page.locator('#cinco-preview').click();
+            await page.waitForURL('**/cinco-sentidos.html#jogar');
             console.log('PASS Cinco Sentidos access gate');
 
             assert.deepEqual(errors,[]);
