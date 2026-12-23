@@ -91,6 +91,22 @@ body{background:#101012}
 #v-home .backup-lembrete a{display:inline-flex;align-items:center;min-height:44px;flex:none}
 #v-home :focus-visible{scroll-margin-bottom:80px}
 </style><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
+<style>
+/* V79 Home only: fit available viewport; retain natural scrolling for accessibility. */
+html[data-page="index"] body:has(#v-home.on) .wrap{padding:8px 12px calc(62px + env(safe-area-inset-bottom));}
+#v-home.on{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 70px);}
+#v-home .n2-header{margin:0;min-height:44px;padding-bottom:2px}
+#v-home h2{margin:0 0 3px;font-size:clamp(19px,5vw,24px)}
+#v-home .menu{flex:1;grid-template-rows:repeat(4,minmax(48px,1fr));gap:6px}
+#v-home .menu a{min-height:48px;padding:5px 8px;gap:8px;overflow-wrap:normal}
+#v-home .menu a:last-child{grid-column:1/-1}
+#v-home .menu a b{font-size:clamp(15px,4.1vw,18px)}
+#v-home .menu a span{font-size:11px;line-height:1.15}
+#v-home .small{margin:0;gap:6px}
+#v-home .small button{min-height:44px}
+#v-home #avisos:empty{display:none}
+@media(max-height:650px){#v-home .menu a span{display:none}#v-home .menu a{min-height:44px}#v-home .menu{grid-template-rows:repeat(4,minmax(44px,1fr))}}
+</style>
 </head>
 <body>
 
