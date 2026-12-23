@@ -1,4 +1,4 @@
-name: V79 pending integration only
+name: V79 compact Home geometry
 on:
   push:
     branches: [recovery/nos2-v79]
@@ -6,43 +6,40 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Official relay synthetic pair and authenticated photo check
+      - run: npm install --no-save playwright && npx playwright install chromium
+      - name: Compact Home viewport check
         run: |
+          python3 -m http.server 8765 >/tmp/n2-http.log 2>&1 &
+          mkdir -p qa-evidence
           node --input-type=module <<'JS'
-          import {createDevice} from './js/sync/client.mjs';
+          import {chromium} from 'playwright';
           import assert from 'node:assert/strict';
-          const endpoint='https://nos2-sync-oficial.thiiiaggo.workers.dev/pair';
-          const storage=()=>{const m=new Map();return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
-          const fetcher=(url,options)=>fetch(url,{...options,headers:{...options.headers,Origin:'https://thiiaggo08.github.io'}});
-          const a=createDevice({endpoint,storage:storage(),fetcher}),b=createDevice({endpoint,storage:storage(),fetcher});
-          let created=false;
-          try{
-            const invitation=await a.invite();created=true;
-            const code=await b.join(invitation);
-            await a.confirm(code);
-            assert.equal((await a.status()).active,true);
-            assert.equal((await b.status()).active,true);
-            console.log('PASS isolated synthetic pair');
-            for(const [sender,receiver,marker] of [[a,b,'teste:qa79 a'],[b,a,'teste:qa79 b']]){
-              await sender.enqueue(marker);await sender.flush();
-              const received=[];await receiver.receive((_,content)=>received.push(content));
-              assert.deepEqual(received,[marker]);
-              assert.equal(await receiver.receive(()=>{}),0);
-            }
-            console.log('PASS encrypted bidirectional transport and duplicate prevention');
-            for(const n of [1,491]){
-              const blob=await a.readPosition(n,new URL('/position',endpoint));
-              assert.equal(blob?.type,'image/jpeg');
-              assert.ok(blob.size>0);
-              console.log('PASS authenticated JPEG metadata',n);
-            }
-            assert.equal(await a.readPosition(442,new URL('/position',endpoint)),null);
-            console.log('PASS known missing position excluded');
-          }finally{
-            if(created){assert.equal((await a.revoke()).revoked,true);console.log('PASS synthetic pair revoked');}
+          const browser=await chromium.launch({args:['--no-sandbox']});
+          for(const [width,height] of [[320,568],[375,667],[390,844],[430,932]]){
+            const page=await browser.newPage({viewport:{width,height}});
+            await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+            await page.goto('http://127.0.0.1:8765/');
+            for(const k of '12341234'){await page.locator('[data-k="'+k+'"]').click();}
+            await page.locator('#v-home.on').waitFor();
+            const m=await page.evaluate(()=>({height:innerHeight,scroll:document.documentElement.scrollHeight,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,items:[...document.querySelectorAll('#v-home .menu a,#v-home .small button')].map(e=>{const b=e.getBoundingClientRect();return {name:e.textContent.trim(),top:b.top,bottom:b.bottom,height:b.height}}),dock:document.querySelector('.n2dock').getBoundingClientRect().top}));
+            console.log(JSON.stringify(m));
+            await page.screenshot({path:'qa-evidence/home-'+width+'.png'});
+            assert.ok(m.scroll<=height+1,'vertical overflow '+width);
+            assert.ok(m.scrollWidth<=width,'horizontal overflow');
+            assert.equal(m.items.length,9);
+            assert.ok(m.items.every(x=>x.height>=44&&x.top>=0&&x.bottom<=m.dock+1),'touch target or dock overlap');
+            console.log('PASS compact Home '+width+'x'+height);
+            await page.close();
           }
+          await browser.close();
           JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-home-evidence
+          path: qa-evidence/
+          retention-days: 1
