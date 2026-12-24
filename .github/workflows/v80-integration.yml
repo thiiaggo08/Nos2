@@ -1,0 +1,30 @@
+name: V80 targeted integration
+on:
+  push:
+    branches: [recovery/nos2-v80]
+    paths: ['qa/v80-integration.mjs','.github/workflows/v80-integration.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/relaxed-curie-tx5gf5
+          path: baseline79
+      - run: npm install --no-save --package-lock=false playwright && npx playwright install chromium
+      - run: |
+          echo 79 >/tmp/n2-version
+          python3 - <<'PY' &
+          import http.server, os
+          root=os.getcwd()
+          class Handler(http.server.SimpleHTTPRequestHandler):
+              def translate_path(self,path):
+                  base=root+'/baseline79' if open('/tmp/n2-version').read().strip()=='79' else root
+                  return base+super().translate_path(path)[len(root):]
+          http.server.ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+          PY
+          node qa/v80-integration.mjs
