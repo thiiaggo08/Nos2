@@ -64,3 +64,6 @@ html[data-page="nosdois"] .seg>button{min-width:0;white-space:normal;overflow-wr
 html[data-page="cinco-sentidos"] #families{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 html[data-page="nosdois"] .btn.n2-deck-choice{margin-top:8px!important;min-height:116px;padding:8px 12px}
 html[data-page="nosdois"] .btn.n2-deck-choice+.muted{margin:4px 0 10px!important;line-height:1.35}
+
+/* V80 residual: explicitly retain approved sprite on deck thumbnails. */
+html[data-page="nosdois"] .btn.n2-deck-choice>.n2-card-back{background-image:url("../media/cartas/versos-premium-aprovados.png");background-size:330.32% 136.35%;background-position:var(--back-x,3.13%) 43.22%;background-repeat:no-repeat;background-color:#181314;align-self:center;opacity:1}
