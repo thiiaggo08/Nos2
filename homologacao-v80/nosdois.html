@@ -2066,7 +2066,7 @@ async function importarPacote(inp){
  finally{if(db)db.close();inp.value="";reRenderPos();}
 }
 const pacoteHtml=()=>{ const inp=`<input type="file" accept=".json,application/json" style="display:none" onchange="importarPacote(this)">`;
-  if(photoConfigured&&posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px">Fotos privadas: ative com o código individual em Conexão. · <label style="color:var(--gold);cursor:pointer">importar backup local${inp}</label></div>`;
+  if(photoConfigured&&posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px"><label style="color:var(--gold);cursor:pointer">importar backup local${inp}</label></div>`;
   if(posVista==="deslize"&&!nFotos()) return `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 Sem fotos</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de fotos${inp}</label></div>`;
   return nFotos()>0 ? `<div class="muted" style="margin-top:8px;font-size:13px"><span id="pacoteStatus">📷 ${nFotos()} de ${POS.length} com foto</span> · <label style="display:inline;color:var(--gold);cursor:pointer;margin:0;font-size:13px;letter-spacing:0;text-transform:none">importar pacote de novo${inp}</label></div>`
    : `<div class="note" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span id="pacoteStatus">📷 Nenhuma foto ainda. Importe o pacote de fotos (arquivo .json).</span><label class="chip" style="flex:none;margin:0;cursor:pointer;padding:9px 12px">Importar pacote de fotos${inp}</label></div>`; };
