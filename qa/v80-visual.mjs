@@ -17,6 +17,7 @@ await page.goto('http://127.0.0.1:8765/nosdois.html');
 await page.locator('button[data-t="jogar"]').click();
 await page.locator('button[onclick="abrirJogo(\'cartas\')"]').click();
 await page.locator('.n2-deck-choice').first().waitFor();
+const artwork=await page.locator('.n2-deck-choice .n2-card-back').evaluateAll(async es=>Promise.all(es.map(async e=>{const s=getComputedStyle(e);const url=s.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];if(!url)return {loaded:false};const img=new Image();img.src=url;await img.decode();return {loaded:img.naturalWidth===1536&&img.naturalHeight===1024,position:s.backgroundPosition,size:s.backgroundSize,opacity:s.opacity};})));assert.equal(artwork.length,3);assert.ok(artwork.every(x=>x.loaded&&x.opacity==='1'&&x.size==='330.32% 136.35%'),JSON.stringify(artwork));assert.equal(new Set(artwork.map(x=>x.position)).size,3);console.log('PASS approved sprite decoded and distinct crops',JSON.stringify(artwork));
 await capture('decks');
 const cards=await page.locator('.n2-deck-choice .n2-card-back').evaluateAll(es=>es.map(e=>({w:e.offsetWidth,h:e.offsetHeight,b:e.parentElement.getBoundingClientRect().height})));
 assert.equal(cards.length,3);for(const c of cards){assert.ok(c.h>=c.w*1.5&&c.b>=c.h,JSON.stringify(c))}
