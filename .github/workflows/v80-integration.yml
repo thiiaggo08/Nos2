@@ -17,6 +17,8 @@ jobs:
           path: baseline79
       - run: npm install --no-save --package-lock=false playwright && npx playwright install chromium
       - run: |
+          # Same checkout mtime on both trees makes the server answer 304 to the V80 sw.js update check.
+          find baseline79 -type f -exec touch -d '2000-01-01' {} +
           echo 79 >/tmp/n2-version
           python3 - <<'PY' &
           import http.server, os
