@@ -2,6 +2,10 @@ name: V80 isolated visual checks
 on:
   push:
     branches: [recovery/nos2-v80]
+    paths-ignore:
+      - 'qa/v80-integration.mjs'
+      - '.github/workflows/v80-integration.yml'
+      - '.github/workflows/v80-visual.yml'
 permissions:
   contents: read
 jobs:
