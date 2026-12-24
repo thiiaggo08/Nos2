@@ -1,5 +1,5 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-v80-recuperacao-r03";
+const VERSION = "nos2-v80-recuperacao-r04";
 const FILES = [
   "./cinco-sentidos.html",
   "./js/cinco-sentidos/ui.mjs",

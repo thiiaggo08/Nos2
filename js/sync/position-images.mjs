@@ -28,8 +28,9 @@ export function mountPositionImages(read,{root=document.body,page=document,event
  function reset(){for(const [n,e] of active)remove(n,e)}
  function refresh(){reset();scan()}
  new mutations(records=>{if(records.some(r=>[...r.addedNodes,...r.removedNodes].some(n=>n.matches?.(selector)||n.querySelector?.(selector))))scan()}).observe(root,{childList:true,subtree:true});
- for(const name of ['nos2:bloqueio','pagehide','offline','nos2:fotos-vinculo-encerrado'])events.addEventListener(name,reset);
- for(const name of ['online','nos2:fotos-vinculo-ativo'])events.addEventListener(name,refresh);
+ // Photos are open: pairing status changes must not clear them.
+ for(const name of ['nos2:bloqueio','pagehide','offline'])events.addEventListener(name,reset);
+ events.addEventListener('online',refresh);
  page.addEventListener('visibilitychange',()=>page.hidden?reset():scan());scan();
  return {reset,refresh};
 }

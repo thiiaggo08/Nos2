@@ -2086,6 +2086,7 @@ function renderPosLista(L){
   const abas=`<div class="row" style="margin-top:0"><button class="chip ${posVista==="deslize"?"on":""}" onclick="posVista='deslize';reRenderPos()">Deslizar</button><button class="chip ${posVista==="lista"?"on":""}" onclick="posVista='lista';reRenderPos()">Minhas escolhas</button></div>`;
   if(posVista==="lista"){ L.innerHTML=`<div id="posBox">${abas}${pacoteHtml()}${filtrosPosHtml(l=>l.filter(p=>marcouPos(p.id)).length)}${posListaHtml()}</div>`; return; }
   const fila=posFila(), p=fila[0], tot=posFiltrar(POS).length, feitas=tot-fila.length;
+  if(photoConfigured)setTimeout(()=>{for(const q of fila.slice(1,4))if(q.n!==442&&!FOTO[q.id])Promise.resolve(remotePhotoReader?.(q.n)).catch(()=>{});},300);
   let h=`<div id="posBox">${abas}${pacoteHtml()}${filtrosPosHtml(l=>l.filter(p=>!marcouPos(p.id)).length)}${(posFiltro.k!=="todas"||posFiltro.l)?`<div class="muted" style="font-size:13px">${feitas} de ${tot} respondidas neste filtro</div>`:""}`;
   if(!p) h+=`<div class="match" style="text-align:center"><div class="t">Acabou este baralho 🎉</div><p class="muted">Escolha outra categoria ou veja suas escolhas.</p><button class="btn ghost" onclick="posVista='lista';reRenderPos()">Ver minhas escolhas</button></div>`;
   else h+=`<div id="posCard" class="match" style="touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:transform .2s;padding:12px">
