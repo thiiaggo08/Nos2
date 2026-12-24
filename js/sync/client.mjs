@@ -101,6 +101,7 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
       const session=authorize();if(!session)throw Error('Sessão indisponível.');
       if(photoCache.session!==session){photoCache.session=session;photoCache.items.clear();}
       if(photoCache.items.has(position))return photoCache.items.get(position);
+      const pending=(async()=>{
       if(!Number.isInteger(position)||position<1||position>491||position===442)return null;
       // Local test only. Production URL is intentionally not wired to either homologation worker.
       const dest=new URL(photoEndpoint,endpoint);
@@ -111,7 +112,11 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
       if(authorize()!==session)throw Error('Sessão indisponível.');
       if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg')return null;
       const blob=await response.blob();if(authorize()!==session)throw Error('Sessão indisponível.');
-      photoCache.items.set(position,blob);return blob;
+      return blob;
+      })();
+      photoCache.items.set(position,pending);
+      pending.then(b=>{if(!b)photoCache.items.delete(position)},()=>photoCache.items.delete(position));
+      return pending;
     },
     invite:activation=>serial(async()=>{
       newDevice('a',null,hex(random(32)),activation);
