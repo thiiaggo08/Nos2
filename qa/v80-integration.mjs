@@ -14,17 +14,32 @@ await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
 const before=await page.evaluate(async()=>{localStorage.setItem('nos2.qa-upgrade',JSON.stringify({record:'ficticio',settings:{sound:false}}));return Object.fromEntries(Object.entries(localStorage));});
 assert.ok(await page.evaluate(async()=> (await caches.keys()).includes('nos2-v79-recuperacao-r01')));
 fs.writeFileSync('/tmp/n2-version','80');
-await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
-await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration()).waiting);
 assert.ok(await page.evaluate(()=>Nos2.VERSAO.startsWith('79')));
-await page.evaluate(async()=>{(await navigator.serviceWorker.getRegistration()).waiting.postMessage({tipo:'atualizar'});});
-await page.waitForFunction(async()=>!(await navigator.serviceWorker.getRegistration()).waiting);
-await page.reload();
+// Real app path: update check -> "Nova versão" banner -> user taps "Atualizar" -> controllerchange reload.
+await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
+const updateButton=page.locator('#nos2Upd button',{hasText:'Atualizar'});
+await updateButton.waitFor({timeout:30000});
+assert.ok(await page.evaluate(()=>Nos2.VERSAO.startsWith('79')),'no automatic update before the tap');
+const reloaded=page.waitForEvent('load',{timeout:30000});
+await updateButton.click();
+await reloaded;
+if(await page.locator('#v-pin.on').count()){for(const d of '1234'){await page.keyboard.press(d);await page.waitForTimeout(150);}}
 await page.waitForFunction(()=>window.Nos2?.VERSAO.startsWith('80'));
+assert.ok(await page.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).active.scriptURL&&!(await navigator.serviceWorker.getRegistration()).waiting));
 const after=await page.evaluate(()=>Object.fromEntries(Object.entries(localStorage)));
 for(const [k,v] of Object.entries(before))assert.equal(after[k],v,k);
 assert.ok(await page.evaluate(async()=>{const k=await caches.keys();return k.includes('nos2-v79-recuperacao-r01')&&k.includes('nos2-v80-recuperacao-r01')}));
-console.log('PASS upgrade V79 to V80 preserves local storage and rollback cache');
+// PIN preserved: lock, wrong PIN rejected, original PIN accepted.
+await page.locator('#v-home.on').waitFor();
+await page.locator('#btnLock').click();
+await page.locator('#v-pin.on').waitFor();
+for(const d of '9999'){await page.keyboard.press(d);await page.waitForTimeout(150);}
+await page.waitForTimeout(500);
+assert.equal(await page.locator('#v-home.on').count(),0,'wrong PIN rejected after update');
+await page.waitForFunction(()=>!document.querySelector('#v-pin button:disabled'),null,{timeout:35000}).catch(()=>{});
+for(const d of '1234'){await page.keyboard.press(d);await page.waitForTimeout(150);}
+await page.locator('#v-home.on').waitFor({timeout:10000});
+console.log('PASS upgrade V79 to V80 via real Atualizar button preserves PIN, records, settings and rollback cache');
 const p=await browser.newPage();
 await p.goto(base+'/index.html');
 const result=await p.evaluate(async()=>{
