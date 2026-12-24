@@ -16,9 +16,14 @@ assert.ok(await page.evaluate(async()=> (await caches.keys()).includes('nos2-v79
 fs.writeFileSync('/tmp/n2-version','80');
 assert.ok(await page.evaluate(()=>Nos2.VERSAO.startsWith('79')));
 // Real app path: update check -> "Nova versão" banner -> user taps "Atualizar" -> controllerchange reload.
-await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
 const updateButton=page.locator('#nos2Upd button',{hasText:'Atualizar'});
-await updateButton.waitFor({timeout:30000});
+const swState=()=>page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();const s=w=>w&&{url:w.scriptURL,state:w.state};return {installing:s(r?.installing),waiting:s(r?.waiting),active:s(r?.active),controller:!!navigator.serviceWorker.controller,caches:await caches.keys(),banner:!!document.getElementById('nos2Upd')};});
+for(let i=0;i<30&&!(await updateButton.count());i++){
+ await page.evaluate(async()=>{try{await (await navigator.serviceWorker.getRegistration()).update()}catch(e){console.warn('update',e.message)}});
+ await page.waitForTimeout(2000);
+}
+if(!(await updateButton.count()))throw Error('Atualizar banner not shown: '+JSON.stringify(await swState()));
+console.log('update detected',JSON.stringify(await swState()));
 assert.ok(await page.evaluate(()=>Nos2.VERSAO.startsWith('79')),'no automatic update before the tap');
 const reloaded=page.waitForEvent('load',{timeout:30000});
 await updateButton.click();
