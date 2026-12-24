@@ -94,8 +94,13 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
     }
     return sent;
   }
+  const photoCache={session:null,items:new Map()};
   const device={
-    readPosition:(position,photoEndpoint,individualToken)=>serial(async()=>{
+    // Open photos: parallel requests (no queue, no vault read); memory-only cache dropped when the session changes.
+    readPosition:async(position,photoEndpoint)=>{
+      const session=authorize();if(!session)throw Error('Sessão indisponível.');
+      if(photoCache.session!==session){photoCache.session=session;photoCache.items.clear();}
+      if(photoCache.items.has(position))return photoCache.items.get(position);
       if(!Number.isInteger(position)||position<1||position>491||position===442)return null;
       // Local test only. Production URL is intentionally not wired to either homologation worker.
       const dest=new URL(photoEndpoint,endpoint);
@@ -103,9 +108,11 @@ export function createDevice({ endpoint, storage, fetcher=fetch, protocol=null, 
       if(dest.origin!==relay.origin||(!official&&!['localhost','127.0.0.1'].includes(dest.hostname))||dest.pathname!=='/position'||dest.search||dest.hash)return null;
       const response=await fetcher(dest,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),
         headers:{'Content-Type':'application/json'},body:JSON.stringify({position})});
-      check();if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg')return null;
-      const blob=await response.blob();check();return blob;
-    }),
+      if(authorize()!==session)throw Error('Sessão indisponível.');
+      if(!response.ok||response.headers.get('Content-Type')!=='image/jpeg')return null;
+      const blob=await response.blob();if(authorize()!==session)throw Error('Sessão indisponível.');
+      photoCache.items.set(position,blob);return blob;
+    },
     invite:activation=>serial(async()=>{
       newDevice('a',null,hex(random(32)),activation);
       const invite=hex(random(32));
