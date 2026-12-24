@@ -13,7 +13,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   activation.setAttribute('aria-label','Código individual deste aparelho');
   const activationCode=()=>{
     if(!managed)return undefined;
-    const value=activation.value.trim().toLowerCase();
+    const value=activation.value.trim().toLowerCase()||photoToken||'';
     activation.value='';
     return value;
   };
@@ -21,8 +21,10 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   const authorize=()=>Nos2.lock.isUnlocked()&&!Nos2.sync.obsoleta()&&!wipePending(localStorage)?String(Nos2.lock.generation()):false;
   const device=createDevice({endpoint:address,storage:sessionVault(openVault({validateLegacy:validateLegacyLink}),authorize),authorize,protocol:args=>createCombined(psi,args)});
   let current=false, running=false, linked=false, joinCode="", revision=0;
+  let photoToken=null;
+  const clearPhoto=()=>{photoToken=null;photoState(false);};
   function photoState(active){window.dispatchEvent(new Event(active?'nos2:fotos-vinculo-ativo':'nos2:fotos-vinculo-encerrado'));}
-  onPhotoReader(position=>linked&&authorize()&&!document.hidden?device.readPosition(position,new URL('/position',address)):Promise.resolve(null));
+  onPhotoReader(position=>authorize()&&!document.hidden&&navigator.onLine?device.readPosition(position,new URL('/position',address),photoToken??undefined):Promise.resolve(null));
   const elem=(tag,text)=>{
     const node=document.createElement(tag);
     if(text) node.textContent=text;
@@ -46,7 +48,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   consentLabel.append(consent,document.createTextNode(' Sincronizar automaticamente minhas preferências positivas.'));
   const controls=elem('div');
   let activationLabel=null;
-  const linkControls=()=>{for(const e of [activationLabel,invite,confirm,inviteButton,joinButton,confirmButton,copyInvite])if(e)e.hidden=linked;};
+  const linkControls=()=>{for(const e of [activationLabel,photoButton,invite,confirm,inviteButton,joinButton,confirmButton,copyInvite])if(e)e.hidden=linked;};
   const clearMatches=()=>{onMatches(null);results.replaceChildren();};
   const clean=()=>{activation.value='';invite.value='';confirm.value='';joinCode="";};
   function button(text,operation){
@@ -80,7 +82,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       const message=await device.sync(inputSnapshot);
       if(!valid()) return;
       const changed=linked!==message.active;if(message.active&&!linked) clean();
-      linked=message.active;linkControls();if(changed)photoState(linked);
+      linked=message.active;linkControls();if(changed)photoState(linked||!!photoToken);
       status.textContent=!linked?(joinCode?'Mostre apenas esta confirmação ao seu par: '+joinCode:'Aguardando a confirmação do outro aparelho.'):consent.checked
         ?message.result===null?'Vinculado. Aguardando as duas escolhas.':'Coincidências atualizadas.'
         :'Vinculado. Compartilhamento pausado neste aparelho.';
@@ -88,15 +90,23 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       onMatches(linked&&consent.checked&&Array.isArray(message.result)?message.result:null);
     }catch(e){
       if(!valid()) return;
-      clearMatches();photoState(false);linked=false;
+      clearMatches();if(!photoToken)photoState(false);linked=false;
       if(e.status===404){
-        linked=false;linkControls();photoState(false);
+        linked=false;linkControls();clearPhoto();
           status.textContent='Vínculo encerrado. Gere um novo convite após desvincular neste aparelho.';
       }else if(e.message!=='Aparelho sem vínculo.'){
         status.textContent='Sincronização pendente. Tente novamente quando os aparelhos estiverem conectados.';
       }
     }finally{running=false;}
   };
+  const photoButton=null&&button('Ativar fotos neste aparelho',async valid=>{
+    const token=activationCode();
+    if(!/^[a-f0-9]{64}$/.test(token??''))throw Error('Código inválido');
+    const response=await fetch(address,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'photo-access'})});
+    if(!response.ok||(await response.json()).authorized!==true)throw Error('Ativação recusada');
+    if(!valid())return;
+    photoToken=token;photoState(true);status.textContent='Fotos autorizadas nesta sessão.';
+  });
   const inviteButton=button('Gerar convite único', async valid=>{
     const value=await device.invite(activationCode());
     if(!valid()) return;
@@ -127,7 +137,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
     clearMatches();
     consent.checked=false;
     localStorage.removeItem(consentKey);
-    linked=false;linkControls();photoState(false);
+    linked=false;linkControls();clearPhoto();
     status.textContent=receipt.revoked?'Vínculo revogado. Para trocar de aparelho, faça um novo pareamento.':'Nenhum vínculo armazenado neste aparelho. A revogação remota não foi verificada.';
   });
   consent.onchange=()=>{
@@ -140,22 +150,30 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   const recovery=elem('details');recovery.append(elem('summary','Troca ou perda de aparelho'),elem('p','Revogue o vínculo usando o outro aparelho ainda autorizado. Sem credencial válida, não é possível comprovar revogação. Restaure somente o backup pessoal, não copie o vínculo.'));
   root.replaceChildren(heading,status);
   if(managed){
-    activationLabel=elem('label','Ativação individual (somente no primeiro vínculo)');
+    activationLabel=elem('label','Código individual (primeiro vínculo)');
     activationLabel.append(activation);
     root.append(activationLabel);
   }
   root.append(consentLabel,invite,confirm,controls,recovery,results);
   linkControls();current=true;
-  setInterval(update,15000);
+  async function verifyPhoto(){
+    const token=photoToken, session=authorize();
+    if(!token||!session||document.hidden||!navigator.onLine)return;
+    try{
+      const response=await fetch(address,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'photo-access'})});
+      if(photoToken===token&&authorize()===session&&(!response.ok||(await response.json()).authorized!==true)&&photoToken===token)clearPhoto();
+    }catch{if(photoToken===token)clearPhoto();}
+  }
+  setInterval(()=>{void update();void verifyPhoto();},15000);
   addEventListener('online',update);
-  addEventListener('offline',()=>{revision++;clearMatches();linked=false;photoState(false);status.textContent='Sem conexão. As coincidências não são confirmadas até a internet voltar.';});
+  addEventListener('offline',()=>{revision++;clearMatches();linked=false;clearPhoto();status.textContent='Sem conexão. As coincidências não são confirmadas até a internet voltar.';});
   addEventListener('nos2:preferencias-alteradas',()=>{
     revision++;
     clearMatches();
     void update();
   });
   addEventListener('storage',event=>{
-    if(event.key==='nos2-sync-wipe-pending-v1'){ revision++; clean(); clearMatches(); return; }
+    if(event.key==='nos2-sync-wipe-pending-v1'){ revision++; clean(); clearMatches(); clearPhoto(); return; }
     if(event.key===consentKey || event.key===null){
       consent.checked=localStorage.getItem(consentKey)==='1';
       revision++; clearMatches(); void update(); return;
@@ -166,8 +184,8 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       void update();
     }
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){revision++;clean();clearMatches();}else void update();});
-  addEventListener('nos2:bloqueio',()=>{revision++;clean();clearMatches();linked=false;photoState(false);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){revision++;clean();clearMatches();clearPhoto();}else void update();});
+  addEventListener('nos2:bloqueio',()=>{revision++;clean();clearMatches();linked=false;clearPhoto();});
   if(navigator.onLine===false)status.textContent='Sem conexão. Aguarde a internet para vincular ou sincronizar.';
   void update();
 }
