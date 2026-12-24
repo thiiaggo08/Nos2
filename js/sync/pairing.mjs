@@ -13,7 +13,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   activation.setAttribute('aria-label','Código individual deste aparelho');
   const activationCode=()=>{
     if(!managed)return undefined;
-    const value=activation.value.trim().toLowerCase();
+    const value=activation.value.trim().toLowerCase()||photoToken||'';
     activation.value='';
     return value;
   };
@@ -48,7 +48,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   consentLabel.append(consent,document.createTextNode(' Sincronizar automaticamente minhas preferências positivas.'));
   const controls=elem('div');
   let activationLabel=null;
-  const linkControls=()=>{for(const e of [activationLabel,invite,confirm,inviteButton,joinButton,confirmButton,copyInvite])if(e)e.hidden=linked;};
+  const linkControls=()=>{for(const e of [activationLabel,photoButton,invite,confirm,inviteButton,joinButton,confirmButton,copyInvite])if(e)e.hidden=linked;};
   const clearMatches=()=>{onMatches(null);results.replaceChildren();};
   const clean=()=>{activation.value='';invite.value='';confirm.value='';joinCode="";};
   function button(text,operation){
@@ -82,7 +82,7 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
       const message=await device.sync(inputSnapshot);
       if(!valid()) return;
       const changed=linked!==message.active;if(message.active&&!linked) clean();
-      linked=message.active;linkControls();if(changed)photoState(linked);
+      linked=message.active;linkControls();if(changed)photoState(linked||!!photoToken);
       status.textContent=!linked?(joinCode?'Mostre apenas esta confirmação ao seu par: '+joinCode:'Aguardando a confirmação do outro aparelho.'):consent.checked
         ?message.result===null?'Vinculado. Aguardando as duas escolhas.':'Coincidências atualizadas.'
         :'Vinculado. Compartilhamento pausado neste aparelho.';
@@ -156,7 +156,15 @@ export function mountPairing({ endpoint, root, manual, fallback, snapshot, title
   }
   root.append(consentLabel,invite,confirm,controls,recovery,results);
   linkControls();current=true;
-  setInterval(update,15000);
+  async function verifyPhoto(){
+    const token=photoToken, session=authorize();
+    if(!token||!session||document.hidden||!navigator.onLine)return;
+    try{
+      const response=await fetch(address,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000),headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action:'photo-access'})});
+      if(photoToken===token&&authorize()===session&&(!response.ok||(await response.json()).authorized!==true)&&photoToken===token)clearPhoto();
+    }catch{if(photoToken===token)clearPhoto();}
+  }
+  setInterval(()=>{void update();void verifyPhoto();},15000);
   addEventListener('online',update);
   addEventListener('offline',()=>{revision++;clearMatches();linked=false;clearPhoto();status.textContent='Sem conexão. As coincidências não são confirmadas até a internet voltar.';});
   addEventListener('nos2:preferencias-alteradas',()=>{
