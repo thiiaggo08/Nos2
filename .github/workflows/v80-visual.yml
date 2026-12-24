@@ -10,6 +10,15 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Candidate identity and syntax
+        run: |
+          node --check js/core.js
+          node --check sw.js
+          node --check js/sync/pairing.mjs
+          node --check js/sync/client.mjs
+          node --check js/sync/position-images.mjs
+          grep -q '80-recuperacao-r01' js/core.js
+          grep -q 'nos2-v80-recuperacao-r01' sw.js
       - run: npm install --no-save --package-lock=false playwright && npx playwright install chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 &
