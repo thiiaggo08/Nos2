@@ -1,0 +1,44 @@
+/* Navegação comum a Início e Nós Dois. */
+.n2dock {position:fixed;inset:auto 0 0;margin:auto;width:min(100%,560px);box-sizing:border-box;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#151215;border-top:1px solid #503f3a;padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));}
+.n2dock > * {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:3px 0;border:0;border-radius:10px;background:none;color:#b9adaa;text-transform:none;text-decoration:none;font:500 clamp(10px,2.75vw,13px)/1.12 system-ui,sans-serif}
+.n2dock svg {width:20px;height:20px;display:block;flex:none}
+.n2dock [aria-current="page"] {background:#2d2427;color:#e1c38d}
+.n2dock :focus-visible {outline:2px solid #e1c38d;outline-offset:-2px}
+
+/* Estrutura comum das telas principais. */
+:root{--n2-surface:#101012;--n2-edge:#503f3a;--n2-accent:#e1c38d;--n2-side:16px;--n2-dock-space:58px}
+html[data-page="index"],html[data-page="nosdois"],
+html[data-page="index"] body,html[data-page="nosdois"] body{background:var(--n2-surface)}
+html[data-page="index"] body,html[data-page="nosdois"] body{
+  min-height:100dvh;padding:env(safe-area-inset-top) 0 0;color:#efe7e1;
+}
+html[data-page="index"] .wrap,html[data-page="nosdois"] .wrap{
+  padding:12px var(--n2-side) calc(var(--n2-dock-space) + 12px + env(safe-area-inset-bottom));
+}
+#v-home{padding-bottom:0}
+body:has(#v-home:not(.on)) > .n2dock{display:none}
+.n2dock{inset:auto 0 0;translate:0 var(--n2-dock-shift,0px)}
+.n2-header,#v-home .n2-header{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  min-height:49px;margin:0 0 12px;padding:0 0 4px;border-bottom:1px solid var(--n2-edge);
+}
+.n2-header .n2-brand,#v-home .n2-header .n2-brand{
+  display:inline-flex;align-items:center;gap:8px;margin:0;color:var(--n2-accent);
+  font:24px/1.15 Georgia,serif;text-decoration:none;
+}
+#v-home .n2-header .n2-brand::before{content:none}
+.n2-brand svg{width:32px;height:22px;flex:none}
+.n2-header .n2-lock{
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;margin:0;padding:4px 0;
+  border:0;background:none;color:var(--n2-accent);font:600 14px system-ui;
+}
+.n2-header .n2-lock svg{margin-right:0!important}
+#s-jogar .n2-sound{float:right;margin:0 0 0 8px}
+#s-jogar .n2-sound[open]{float:none}
+#s-jogar .n2-sound summary{border:1px solid var(--n2-edge);border-radius:10px;font-size:13px}
+#jogoMenu .noite{padding:12px;border-radius:14px;margin-top:10px}
+#jogoMenu>p,#jogoMenu .noite>p{font-size:14px;line-height:1.4}
+#jogoMenu .noite .btn{min-height:44px;padding:8px 10px;letter-spacing:.3px;text-transform:none}
+#jogoMenu .noite .btn.primary{background:#c9a26a;color:#211810}
+#jogoMenu .noite .chip{padding:6px 4px;min-height:44px}
+#fantCard,#posCard{min-height:clamp(184px,28svh,260px)!important;border-radius:16px}

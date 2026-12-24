@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-page="index">
+<head><meta name="nos2-relay-endpoint" content="https://nos2-sync-oficial.thiiiaggo.workers.dev/pair"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://nos2-sync-oficial.thiiiaggo.workers.dev; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nós 2">
+<meta name="theme-color" content="#0f0c0e">
+<meta name="robots" content="noindex,nofollow">
+<title>Nós 2</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=79">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<script src="js/core.js"></script>
+<style>
+:root{/* base comum (DSG-01) */--bg:#0f0c0e;--card:#1a1518;--line:#2e262b;--mute:#a89c98;--ink:#efe7e1;--acc:#c9a26a;--wine:#8e2a3e;--ok:#5f9f7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0}
+h1{font-size:30px}h2{font-size:22px;margin:22px 0 8px}h3{font-size:18px;margin:16px 0 6px}
+p{margin:6px 0 10px;color:var(--mute)}
+.view{display:none}.view.on{display:block}
+button,.btn{font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
+button.sel{border-color:var(--acc);background:#2a2216}
+button.warn{border-color:#7a2a2a;color:#ffb4b4}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.full{width:100%;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input,textarea{width:100%;font:16px -apple-system,system-ui,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.hint{font-size:14px;color:var(--mute);margin:8px 0 0}
+.msg{min-height:22px;font-size:14px;color:var(--acc);margin-top:8px}
+/* PIN */
+#v-pin{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+#v-pin.on{display:flex}
+#pinTitle{font-size:16px;color:var(--mute);text-align:center;min-height:24px}
+.dots{display:flex;justify-content:center;gap:16px;margin:18px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mute)}.dots i.f{background:var(--ink);border-color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center}
+.pad button{width:72px;height:72px;border-radius:50%;font-size:26px;font-weight:400;padding:0}
+.pad span{display:block}
+.pinlinks{margin-top:22px;text-align:center}
+.pinlinks button{background:none;border:0;color:var(--mute);font-weight:400;font-size:14px}
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center}
+.menu{display:grid;gap:10px;margin-top:16px}
+.menu a{display:flex;gap:14px;align-items:center;border-left:4px solid var(--faixa,#3a2f36)!important;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#221b20,#17141a);border:1px solid #3a2f36;border-radius:16px;padding:18px 16px;min-height:72px}
+/* DSG-05: ícone e faixa na cor de cada módulo */
+.menu .ico{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--cor);background:color-mix(in srgb,var(--faixa) 18%,transparent)}
+.menu .ico svg{width:24px;height:24px}
+.menu a b{display:block;font-family:Georgia,serif;font-weight:400;font-size:22px}
+.menu a span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.small{display:flex;gap:8px;margin-top:18px}.small>*{flex:1}
+.aviso{border-left:3px solid var(--acc);background:#1f1a17;border-radius:10px;padding:12px;margin-top:12px;font-size:15px}
+.aviso a{color:var(--acc)}
+/* DSG-06: Trancar igual em todas as telas */
+#btnLock.tranca{background:none;border:0;color:var(--acc);font:600 15px -apple-system,system-ui,sans-serif;min-height:44px;padding:0 0 0 8px}
+.back{background:none;border:0;color:var(--acc);padding:4px 0;font-weight:600}
+.como li{margin-bottom:6px;color:var(--mute)}
+.como b{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="css/acessibilidade-comum.css">
+<style>
+body{background:#101012}
+#v-home{color:#fff4e9}
+#v-home h2{font:clamp(21px,5.5vw,27px)/1.12 Georgia;margin:6px 0 10px}
+#v-home .menu{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#v-home .menu a{
+  display:flex;align-items:center;gap:7px;min-height:55px;padding:6px 7px;
+  min-width:0;overflow-wrap:anywhere;border-radius:11px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--faixa) 13%,#211b1e),#1a1619);
+}
+#v-home .menu .ico{width:25px;height:25px;border-radius:7px}
+#v-home .menu .ico svg{width:16px;height:16px}
+#v-home .menu a b{font-size:clamp(15px,4.2vw,18px);line-height:1.08}
+#v-home .menu a span{font-size:11px;line-height:1.15;margin-top:2px}
+#v-home .small{margin-top:6px;gap:8px}
+#v-home .small button{padding:4px 6px;background:transparent;border-color:transparent;color:#e1c38d;font-size:12px}
+#v-home #avisos > *{margin:5px 0 0;padding:6px 8px;font-size:12px;line-height:1.28}
+#v-home #avisos .backup-lembrete{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#v-home .backup-lembrete a{display:inline-flex;align-items:center;min-height:44px;flex:none}
+#v-home :focus-visible{scroll-margin-bottom:80px}
+</style><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
+<style>
+/* V79 Home only: fit available viewport; retain natural scrolling for accessibility. */
+html[data-page="index"] body:has(#v-home.on) .wrap{padding:8px 12px calc(62px + env(safe-area-inset-bottom));}
+#v-home.on{display:flex;flex-direction:column;gap:6px;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 70px);}
+#v-home .n2-header{margin:0;min-height:44px;padding-bottom:2px}
+#v-home h2{margin:0 0 3px;font-size:clamp(19px,5vw,24px)}
+#v-home .menu{flex:1;grid-template-rows:repeat(4,minmax(48px,1fr));gap:6px}
+#v-home .menu a{min-height:48px;padding:5px 8px;gap:8px;overflow-wrap:normal}
+#v-home .menu a:last-child{grid-column:1/-1}
+#v-home .menu a b{font-size:clamp(15px,4.1vw,18px)}
+#v-home .menu a span{font-size:11px;line-height:1.15}
+#v-home .small{margin:0;gap:6px}
+#v-home .small button{min-height:44px}
+#v-home #avisos:empty{display:none}
+@media(max-height:650px){#v-home .menu a span{display:none}#v-home .menu a{min-height:44px}#v-home .menu{grid-template-rows:repeat(4,minmax(44px,1fr))}}
+</style>
+</head>
+<body>
+
+<!-- PIN: tela neutra -->
+<section class="view" id="v-pin">
+  <div id="pinTitle" role="heading" aria-level="1">Digite o PIN</div>
+  <div class="dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="msg" id="pinMsg" role="status" aria-live="polite" aria-atomic="true" style="text-align:center"></div>
+  <div class="pad" id="pad"></div>
+  <div class="pinlinks" id="pinLinks"></div>
+</section>
+
+<div class="wrap">
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="top n2-header"><h1 class="n2-brand"><svg aria-hidden="true" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="11" r="8"/><circle cx="22" cy="11" r="8"/></svg>Nós 2</h1><button id="btnLock" class="tranca n2-lock"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
+  <h2>Nosso mundo particular</h2>
+  <nav class="menu" aria-label="Experiências">
+    <a href="espero.html" style="--faixa:#a31d40;--cor:#e8909f"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Espero Você</b><span>missões secretas</span></div></a>
+    <a href="nosdois.html" style="--faixa:#b8955a;--cor:#c9a26a"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></i><div><b>Nós Dois</b><span>desejos em comum e plano da noite</span></div></a>
+    <a href="conversa.html" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/></svg></i><div><b>Conversa</b><span>para conversar com calma</span></div></a>
+    <a href="rituais.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.2 2.5 3.8 1.6 5.2a1.9 1.9 0 0 1-3.2 0C9.5 6.8 10 5.2 12 3z"/><rect x="9" y="11" width="6" height="10" rx="1"/></svg></i><div><b>Rituais</b><span>momentos guiados do casal</span></div></a>
+    <a href="nosdois.html#cartas" style="--faixa:#b8955a;--cor:#d6ba85"><i class="ico" aria-hidden="true">◇</i><div><b>Cartas</b><span>Escolher baralho</span></div></a>
+    <a href="nosdois.html#massagem" style="--faixa:#7cc0b6;--cor:#7cc0b6"><i class="ico" aria-hidden="true">✦</i><div><b>Massagens</b><span>Abrir massagem guiada</span></div></a>
+    <a href="nosso-pacto.html" style="--faixa:#b5526a;--cor:#d9a873"><i class="ico" aria-hidden="true">♡</i><div><b>Nosso Pacto</b><span>Acordos e acolhimento</span></div></a>
+  </nav>
+  <div id="avisos"></div>
+  <div class="small"><button id="btnComo">Como funciona</button><button id="btnCfg">Configurações</button></div>
+
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section class="view" id="v-cfg">
+  <button class="back n2-back" data-go="home" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button>
+  <h1>Configurações</h1>
+  <div class="box">
+    <label>Neste celular, eu sou</label>
+    <div class="row"><button id="meA">Jogador A</button><button id="meB">Jogador B</button></div>
+    <p class="hint">Um celular é A e o outro é B.</p>
+    <div class="row"><div><label for="nA">Nome do Jogador A</label><input id="nA" autocomplete="off" placeholder="Jogador A"></div><div><label for="nB">Nome do Jogador B</label><input id="nB" autocomplete="off" placeholder="Jogador B"></div></div>
+    <label>Meu par é</label>
+    <div class="row"><button id="prEla">Ela</button><button id="prEle">Ele</button></div>
+    <label for="pass">Senha do casal (igual nos dois celulares)</label>
+    <div class="row"><input id="pass" type="password" autocomplete="off" placeholder="Combinem pessoalmente"><button id="passShow" style="flex:0 0 auto">Mostrar</button></div>
+    <p class="hint">Mínimo de 6 caracteres. Ela cifra os códigos que vocês trocam (AES-GCM) e o backup. Quem tiver um código e a senha consegue abri-lo, então combinem a senha pessoalmente, não por mensagem.</p>
+    <button class="pri full" id="cfgSave">Salvar</button>
+    <div class="msg" id="cfgMsg"></div>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Trocar PIN</h3>
+    <p class="hint">O PIN é só deste celular. Cada um tem o seu.</p>
+    <button class="full" id="pinChange">Trocar PIN</button>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Backup</h3>
+    <p class="hint">Um arquivo cifrado com a senha do casal, com os dados do app neste celular, menos o PIN e as fotos das posições (guarde o pacote de fotos para importar de novo).</p>
+    <button class="full" id="bkExport">Exportar backup</button>
+    <button class="full" id="bkCopy">Copiar backup como texto</button>
+    <label for="bkFile">Importar backup</label>
+    <input type="file" id="bkFile" accept=".nos2,.txt,text/plain,application/octet-stream">
+    <label for="bkText">ou cole o texto do backup</label>
+    <textarea id="bkText" placeholder="NOS2BK-…"></textarea>
+    <label for="bkPass">Senha do casal usada no backup</label>
+    <input id="bkPass" type="password" autocomplete="off" placeholder="Deixe vazio para usar a atual">
+    <button class="full" id="bkImport">Importar</button>
+    <div class="msg" id="bkMsg"></div>
+    <p class="hint" id="bkUltimo"></p>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Apagar todos os dados</h3>
+    <p class="hint">Apaga respostas, partidas, conversas, configurações, as fotos das posições e o PIN deste celular. Não tem volta.</p>
+    <button class="warn full" id="wipeBtn">Apagar tudo</button>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Sobre este aparelho</h3>
+    <p class="hint" id="sobreDados"></p>
+    <p class="hint" id="sobreVersao"></p>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="view como" id="v-como">
+  <button class="back n2-back" data-go="home" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></button>
+  <h1>Como funciona</h1>
+  <div class="box">
+    <h3 style="margin-top:0">O app</h3>
+    <ul>
+      <li><b>Sem internet:</b> depois da primeira abertura, tudo funciona em modo avião. Não há servidor nem conta.</li>
+      <li><b>Dados só no aparelho:</b> tudo fica guardado neste celular. Para levar para outro, use o backup em Configurações.</li>
+      <li><b>PIN:</b> cada celular tem o seu. O app pede o PIN ao abrir, depois de 2 minutos fora da tela e no botão Trancar.</li>
+      <li><b>Senha do casal:</b> igual nos dois celulares. Ela sincroniza os sorteios e cifra os códigos que vocês trocam.</li>
+      <li><b>Códigos:</b> para comparar respostas ou placares, um celular gera um código e o outro cola. Use “Copiar texto” e cole onde quiser.</li>
+    </ul>
+    <h3>Os modos</h3>
+    <ul>
+      <li><b>Espero Você:</b> missões secretas, em Partida rápida (24 ou 48 horas) ou Semana (3 a 7 dias, com Bingo do casal).</li>
+      <li><b>Nós Dois:</b> cada um responde sozinho, vocês trocam códigos e o app mostra só o que coincide.</li>
+      <li><b>Conversa:</b> uma sessão de 30 a 45 minutos para abrir, escutar e combinar.</li>
+      <li><b>Rituais:</b> momentos guiados do casal.</li>
+    </ul>
+    <h3>O que o app protege (e o que não protege)</h3>
+    <ul>
+      <li>O PIN impede que alguém abra o app no seu celular. Os dados guardados no aparelho não são cifrados pelo PIN.</li>
+      <li>Os códigos são cifrados com a senha do casal. Quem tiver o código e a senha consegue ler o que ele leva.</li>
+      <li>Esqueceu o PIN? Só dá para apagar tudo e recomeçar. Exporte um backup antes, enquanto lembra.</li>
+    </ul>
+    <h3>Instalar no iPhone</h3>
+    <ul>
+      <li>Abra o link no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</li>
+      <li>Para atualizar, abra o app com internet, feche (arraste para cima) e abra de novo.</li>
+    </ul>
+  </div>
+</section>
+
+
+</div>
+
+<script>
+(function(){
+const {store,settings,esc,pin,lock,encrypt,decrypt,copyText}=Nos2;
+const $=id=>document.getElementById(id);
+function show(v){ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v)); scrollTo(0,0); if(v==="home") renderHome(); if(v==="cfg") renderCfg(); }
+document.addEventListener("click", e=>{ const b=e.target.closest?.("[data-go]"); if(b && !b.disabled){ e.preventDefault(); show(b.dataset.go); } });
+
+/* ---------- PIN ---------- */
+let mode="enter", buf="", first="", busy=false, afterPin=null, tick=null;
+function setPinMode(m,title){ mode=m; buf=""; first=""; $("pinTitle").textContent=title; $("pinMsg").textContent=""; drawDots(); drawLinks(); }
+function drawDots(){ $("pinDots").innerHTML=[0,1,2,3].map(i=>`<i class="${i<buf.length?"f":""}"></i>`).join(""); }
+function drawLinks(){
+  const L=$("pinLinks");
+  if(mode==="enter") L.innerHTML=`<button id="forgot">Esqueci o PIN</button>`;
+  else if(mode==="change-old"||mode==="change-new"||mode==="change-confirm") L.innerHTML=`<button id="pinCancel">Cancelar</button>`;
+  else L.innerHTML="";
+  const f=$("forgot"); if(f) f.onclick=forgot;
+  const c=$("pinCancel"); if(c) c.onclick=()=>show("cfg");
+}
+$("pad").innerHTML=[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(k=>k===""?"<span></span>":`<button data-k="${k}" aria-label="${k==="⌫"?"Apagar":k}">${k}</button>`).join("");
+$("pad").querySelectorAll("button").forEach(b=>b.onclick=()=>press(b.dataset.k));
+document.addEventListener("keydown",e=>{ if(!$("v-pin").classList.contains("on")) return; if(/^[0-9]$/.test(e.key)) press(e.key); else if(e.key==="Backspace") press("⌫"); });
+function waiting(){ const f=pin.fails(); return f.until>Date.now()?Math.ceil((f.until-Date.now())/1000):0; }
+function runWait(){
+  clearInterval(tick);
+  const upd=()=>{ const w=waiting(); if(mode==="wipe-pending"){clearInterval(tick);return;} if(w>0){ const text=`Muitas tentativas. Aguarde ${w>=120?Math.ceil(w/60)+" min":w+" s"}.`; if($("pinMsg").textContent!==text) $("pinMsg").textContent=text; } else { $("pinMsg").textContent=""; clearInterval(tick); } };
+  upd(); tick=setInterval(upd,500);
+}
+async function press(k){
+  if(busy||mode==="wipe-pending"||localStorage.getItem("nos2-sync-wipe-pending-v1")!==null) return;
+  if(mode==="enter"&&waiting()) return runWait();
+  if(k==="⌫"){ buf=buf.slice(0,-1); drawDots(); return; }
+  if(buf.length>=4) return;
+  buf+=k; drawDots();
+  if(buf.length<4) return;
+  busy=true; const v=buf;
+  try{
+    if(mode==="enter"||mode==="change-old"){
+      if(await pin.check(v)){ pin.ok(); if(mode==="enter"){ lock.unlock(); afterUnlock(); } else setPinMode("change-new","Digite o novo PIN"); }
+      else { buf=""; drawDots(); if(mode==="enter"){ const f=pin.fail(); if(f.until>Date.now()) runWait(); else $("pinMsg").textContent="PIN errado."; } else $("pinMsg").textContent="PIN errado."; }
+    } else if(mode==="create"||mode==="change-new"){
+      first=v; buf=""; mode=mode==="create"?"create-confirm":"change-confirm"; $("pinTitle").textContent="Digite o PIN de novo para confirmar"; $("pinMsg").textContent=""; drawDots();
+    } else if(mode==="create-confirm"||mode==="change-confirm"){
+      if(v===first){ const wasChange=mode==="change-confirm"; await pin.set(v); lock.unlock(); if(wasChange){ show("cfg"); $("cfgMsg").textContent="PIN trocado."; } else afterUnlock(); }
+      else { const back=mode==="create-confirm"?"create":"change-new"; setPinMode(back,"Os PINs não conferem. Crie de novo"); }
+    }
+  } finally { busy=false; }
+}
+function afterUnlock(){
+  let r=null; try{ r=sessionStorage.getItem("nos2.retorno"); sessionStorage.removeItem("nos2.retorno"); }catch(e){}
+  if(r&&/^[a-z]+\.html(\?[\w=&%.#-]*)?(#[a-z]+)?$/i.test(r)&&!/^index\.html/.test(r)){ location.replace("./"+r); return; } // volta para onde estava
+  showEntrada();
+}
+let wipeArm=0;
+function forgot(){
+  const L=$("pinLinks");
+  L.innerHTML=`<p style="max-width:300px;margin:0 auto 10px">Não há como recuperar o PIN. A única saída é apagar tudo deste celular e recomeçar.</p><button id="w1" class="warn" style="color:#ffb4b4;font-weight:600">Apagar tudo e recomeçar</button><br><button id="wc">Cancelar</button>`;
+  $("wc").onclick=drawLinks;
+  $("w1").onclick=()=>{ L.innerHTML=`<p style="max-width:300px;margin:0 auto 10px"><b style="color:var(--ink)">Tem certeza?</b> Respostas, partidas, conversas e configurações deste celular serão apagadas.</p><button id="w2" class="warn" style="color:#ffb4b4;font-weight:600">Sim, apagar tudo</button><br><button id="wc2">Cancelar</button>`;
+    $("wc2").onclick=drawLinks; $("w2").onclick=()=>apagarDados($("w2")); };
+}
+function pendingWipe(){
+  const phase=localStorage.getItem('nos2-sync-wipe-pending-v1');
+  if(phase===null) return false;
+  lock.lock(false); show('pin'); mode='wipe-pending'; buf=''; first=''; drawDots();
+  $('pinTitle').textContent='Exclusão pendente'; $('pad').hidden=true; $('pad').style.display='none';
+  $('pinMsg').textContent=phase==='local-erased'?'Dados locais apagados. Falta confirmar a revogação remota; conecte-se à internet.':'A exclusão ainda não foi confirmada. Tente novamente.';
+  $('pinLinks').innerHTML='<button id="retryWipe" class="warn">Retomar exclusão</button>';
+  $('retryWipe').onclick=()=>apagarDados($('retryWipe'));
+  return true;
+}
+function showEntrada(){
+  const page=location.hash.slice(1);
+  if(page==="cfg"||page==="como"){
+    history.replaceState(history.state,"",location.pathname+location.search);
+    show(page);
+  } else show("home");
+}
+function start(){
+  if(pendingWipe()) return;
+  if(!pin.exists()){ show("pin"); setPinMode("create","Crie um PIN de 4 dígitos"); return; }
+  if(lock.isUnlocked()){ showEntrada(); return; }
+  show("pin"); setPinMode("enter","Digite o PIN"); if(waiting()) runWait();
+}
+window.Nos2Index={recheck(){ if(pendingWipe()) return; if(!$("v-pin").classList.contains("on")&&!lock.isUnlocked()){ show("pin"); setPinMode("enter","Digite o PIN"); } }};
+$("btnLock").onclick=()=>{ lock.lock(false); show("pin"); setPinMode("enter","Digite o PIN"); };
+
+/* ---------- HOME ---------- */
+function fmtD(iso){ return new Date(iso+"T12:00").toLocaleDateString("pt-BR"); }
+function hhmm(ms){ return new Date(ms).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+/* PWA-03: lembrete de backup (o backup é a única proteção real dos dados locais) */
+function marcarBackup(){ store.set("ultimoBackup",Date.now()); renderBackupInfo(); }
+function temDados(){ const nd=store.get("nd",null), ev=store.get("espero",null), cv=store.get("conversa",null);
+  return !!((nd&&(Object.keys(nd.resp||{}).length||Object.keys(nd.pos||{}).length||Object.keys(nd.quem||{}).length))||(ev&&((ev.history||[]).length||ev.partida))||(cv&&Object.keys(cv).length)); }
+function diasDesde(ts){ return Math.floor((Date.now()-ts)/86400000); }
+function renderBackupInfo(){ const u=store.get("ultimoBackup",0), el=$("bkUltimo"); if(!el) return; el.textContent=u?`Último backup: ${diasDesde(u)===0?"hoje":"há "+diasDesde(u)+(diasDesde(u)===1?" dia":" dias")}.`:"Nenhum backup feito neste aparelho ainda."; }
+async function renderSobre(){ $("sobreVersao").textContent="Versão "+Nos2.VERSAO+".";
+  const r=await Nos2.pedirPersistencia(); store.set("persist",r);
+  $("sobreDados").textContent=r==="sim"?"Dados protegidos pelo sistema: o iPhone não deve apagá-los sozinho. Mesmo assim, faça backup.":r==="nao"?"O sistema pode limpar os dados do app se ficar sem uso ou sem espaço. Faça backup de vez em quando.":"Este navegador não informa se os dados ficam protegidos. Faça backup de vez em quando."; }
+function renderHome(){
+  const out=[], today=new Date().toISOString().slice(0,10), now=Date.now();
+  { const u=store.get("ultimoBackup",0); if(temDados()&&(!u||diasDesde(u)>=30)) out.push(`<div class="aviso backup-lembrete"><span>${u?"Backup com mais de 30 dias":"Backup ainda não feito"}</span><a href="#" id="avisoBk">Fazer backup</a></div>`); }
+  const rit=store.get("ritual.sessao",null);
+  if(rit&&rit.savedAt&&Date.now()-rit.savedAt<12*3600*1000&&(rit.fase==="pausa"||rit.fase==="passo")) out.push(`<div class="aviso">Um ritual ficou pausado. <a href="rituais.html">Continuar</a></div>`);
+  const pz=store.get("pausa",null);
+  if(pz&&pz.savedAt&&Date.now()-pz.savedAt<12*3600*1000&&/^(nosdois|conversa)\.html$/.test(pz.pagina)) out.push(`<div class="aviso">${esc(pz.nome||"Uma atividade")} ficou pausada. <a href="${pz.pagina}">Continuar</a></div>`);
+  const cv=store.get("conversa",{}); const due=(cv.combinados||[]).filter(c=>c.ativo!==false&&c.revisao&&c.revisao<=today);
+  if(due.length) out.push(`<div class="aviso">${due.length===1?"Um combinado chegou":"Combinados chegaram"} na data de revisão. <a href="conversa.html#revisao">Revisar agora</a></div>`);
+  const ev=store.get("espero",{}); const p=ev.partida;
+
+  if(ev.proxima&&ev.proxima>=today&&!(p&&!p.done)) out.push(`<div class="aviso">Próxima partida do Espero Você sugerida para ${fmtD(ev.proxima)}.</div>`);
+  $("avisos").innerHTML=out.join("");
+}
+$("btnComo").onclick=()=>show("como");
+$("btnCfg").onclick=()=>show("cfg");
+
+/* ---------- CONFIGURAÇÕES ---------- */
+let draft;
+function renderCfg(){ renderBackupInfo(); renderSobre();
+  draft=settings.get();
+  $("nA").value=draft.nameA; $("nB").value=draft.nameB; $("pass").value=draft.pass;
+  paintCfg();
+}
+function paintCfg(){ $("meA").classList.toggle("sel",draft.me==="A"); $("meB").classList.toggle("sel",draft.me==="B"); $("prEla").classList.toggle("sel",draft.pron==="Ela"); $("prEle").classList.toggle("sel",draft.pron==="Ele"); }
+$("meA").onclick=()=>{draft.me="A";paintCfg()}; $("meB").onclick=()=>{draft.me="B";paintCfg()};
+$("prEla").onclick=()=>{draft.pron="Ela";paintCfg()}; $("prEle").onclick=()=>{draft.pron="Ele";paintCfg()};
+$("passShow").onclick=()=>{ const i=$("pass"); i.type=i.type==="password"?"text":"password"; $("passShow").textContent=i.type==="password"?"Mostrar":"Ocultar"; };
+$("cfgSave").onclick=()=>{
+  draft.nameA=$("nA").value.trim(); draft.nameB=$("nB").value.trim(); draft.pass=$("pass").value;
+  if(!draft.me){ $("cfgMsg").textContent="Escolha se este celular é o Jogador A ou B."; return; }
+  if(draft.pass.length<6){ $("cfgMsg").textContent="A senha do casal precisa ter pelo menos 6 caracteres."; return; }
+  settings.save(draft); $("cfgMsg").textContent="Salvo.";
+  setTimeout(()=>show("home"),600);
+};
+$("pinChange").onclick=()=>{ show("pin"); setPinMode("change-old","Digite o PIN atual"); };
+
+/* backup */
+function backupData(){ if(!lock.isUnlocked()||Nos2.sync.obsoleta()) throw "Sessão indisponível. Reabra o aplicativo antes de exportar."; const data={}; store.keys().forEach(k=>{ if(k==="nos2.pin"||k==="nos2.pinfail") return; data[k]=localStorage.getItem(k); }); return {app:"nos2",v:Nos2.SCHEMA_VERSION,date:new Date().toISOString(),data}; }
+async function makeBackup(){ const session=lock.generation(); const s=settings.get(); if(!s.pass||s.pass.length<6) throw "Defina a senha do casal antes de exportar."; const result=await encrypt(backupData(),s.pass,"NOS2BK-"); if(!lock.isUnlocked()||Nos2.sync.obsoleta()||lock.generation()!==session) throw "Sessão indisponível."; return result; }
+$("avisos").addEventListener("click",e=>{ if(e.target&&e.target.id==="avisoBk"){ e.preventDefault(); show("cfg"); setTimeout(()=>{ const b=$("bkExport"); if(b) b.scrollIntoView({block:"center"}); },50); } });
+$("bkExport").onclick=async()=>{
+  try{ const txt=await makeBackup(); const blob=new Blob([txt],{type:"application/octet-stream"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="nos2-backup-"+new Date().toISOString().slice(0,10)+".nos2"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000); marcarBackup(); $("bkMsg").textContent="Backup gerado. Guarde o arquivo num lugar seguro."; }
+  catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; }
+};
+$("bkCopy").onclick=async()=>{ try{ const txt=await makeBackup(); const ok=await copyText(txt); if(ok) marcarBackup(); $("bkMsg").textContent=ok?"Backup copiado. Cole num lugar seguro.":"Não foi possível copiar neste aparelho."; }catch(e){ $("bkMsg").textContent=typeof e==="string"?e:"Não foi possível gerar o backup."; } };
+$("bkFile").onchange=async e=>{ const f=e.target.files&&e.target.files[0]; if(f) $("bkText").value=(await f.text()).trim(); };
+let impArm=0;
+for(const id of ["bkText","bkPass","bkFile"])$(id).addEventListener("input",()=>{impArm=0;});
+$("bkImport").onclick=async()=>{
+  const txt=$("bkText").value.trim(); if(!txt){ $("bkMsg").textContent="Escolha o arquivo ou cole o texto do backup."; return; }
+  const pass=$("bkPass").value||settings.get().pass;
+  if(!pass){ $("bkMsg").textContent="Digite a senha do casal usada no backup."; return; }
+  if(Date.now()-impArm>4000){ impArm=Date.now(); $("bkMsg").textContent="Importar substitui os dados deste celular (o PIN continua o mesmo). Toque de novo em Importar para confirmar."; return; }
+  $("bkImport").disabled=true; $("bkMsg").textContent="Abrindo…";
+  try{
+    const session=lock.generation();
+    const obj=await decrypt(txt,pass,"NOS2BK-");
+    if(!lock.isUnlocked()||lock.generation()!==session) throw "locked";
+    await Nos2.restoreBackup(obj,session);
+    $("bkText").value=$("bkPass").value="";
+    $("bkMsg").textContent="Backup restaurado."; setTimeout(()=>{ if(lock.isUnlocked()){renderCfg(); show("home");} },800);
+  }catch(e){
+    $("bkMsg").textContent=e==="journal"?"Recuperação pendente. Libere espaço sem apagar os dados do app e abra novamente.":
+      e?.name==="QuotaExceededError"?"Espaço insuficiente. Os dados anteriores foram preservados.":
+      e==="senha"?"Não foi possível abrir o backup. Confira a senha e se o arquivo está completo.":
+      e==="wipe-pending"?"Conclua a exclusão pendente antes de restaurar.":
+      e==="stale"?"Reabra o aplicativo antes de restaurar.":
+      e==="locked"?"Desbloqueie o aplicativo para restaurar.":
+      e?.name==="TimeoutError"?"Outra aba está usando os dados. Feche a outra aba e tente novamente.":
+      e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para restaurar com segurança.":"Backup inválido ou incompatível. Os dados anteriores foram preservados.";
+  }finally{ $("bkImport").disabled=false; impArm=0; }
+};
+async function apagarDados(botao){
+  botao.disabled=true;
+  try{ await store.wipe({localFirst:true}); location.replace("./index.html"); }
+  catch(e){
+    if(pendingWipe()) return;
+    botao.disabled=false;
+    botao.textContent="Tentar apagar novamente";
+    alert(e?.message==="trava-indisponivel"?"Este navegador não oferece o bloqueio necessário para apagar com segurança.":"A exclusão ainda não foi confirmada. Se houver um vínculo, conecte-se à internet para revogá-lo; feche as outras abas e tente novamente.");
+  }
+}
+let wipeTs=0;
+$("wipeBtn").onclick=()=>{
+  if(Date.now()-wipeTs>4000){ wipeTs=Date.now(); $("wipeBtn").textContent="Toque de novo para apagar tudo"; setTimeout(()=>$("wipeBtn").textContent="Apagar tudo",4000); return; }
+  if(!confirm("Apagar todos os dados deste celular? Sem internet, a confirmação da revogação do vínculo ficará pendente. Não tem volta.")) return;
+  apagarDados($("wipeBtn"));
+};
+
+// Prepare code only. No credentials are read until an authorized action.
+void Nos2.prepararExclusao().catch(()=>{});
+start();
+})();
+</script>
+<nav class="n2dock" aria-label="Principal"><button type="button" data-go="home" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Início</button><a href="nosdois.html#responder"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Responder</a><a href="nosdois.html#trocar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"/><path d="M15 4l4 4-4 4"/><path d="M20 16H6"/><path d="M9 12l-4 4 4 4"/></svg>Conexão</a><a href="nosdois.html#matches"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Encontro</a><a href="nosdois.html#jogar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Jogar</a></nav>
+<script src="./js/n2-dock.js" defer></script>
+</body>
+</html>

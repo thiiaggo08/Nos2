@@ -1,0 +1,69 @@
+/* Candidate tokens: reuse gold/wine/dark from v73. Scope excludes PIN and settings. */
+:root{--n2-bg:#101012;--n2-panel:#1c181d;--n2-border:#503f3a;--n2-ink:#efe7e1;--n2-muted:#b9adaa;--n2-gold:#e1c38d;--n2-wine:#713045;--n2-radius:16px;--n2-gap:12px;--n2-page:560px}
+body:not(:has(#v-pin.on)) .gcard,body:not(:has(#v-pin.on)) .carta-premium{max-width:100%;box-sizing:border-box;border-radius:var(--n2-radius);border-color:var(--n2-border);overflow-wrap:anywhere}
+body:not(:has(#v-pin.on)) .game{max-width:100%;min-width:0;box-sizing:border-box}
+body:not(:has(#v-pin.on)) .game button,body:not(:has(#v-pin.on)) .game .btn{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body:not(:has(#v-pin.on)) .game button:focus-visible,.n2p button:focus-visible,.n2p input:focus-visible,.n2p select:focus-visible,.n2p a:focus-visible{outline:2px solid var(--n2-gold);outline-offset:3px}
+.n2p{margin:0;background:var(--n2-bg);color:var(--n2-ink);font:16px/1.5 system-ui,sans-serif;min-height:100dvh;box-sizing:border-box}
+.n2p *{box-sizing:border-box;min-width:0}.n2p main{width:min(100%,var(--n2-page));margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+.n2p header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--n2-border);color:var(--n2-gold)}
+.n2p .brand{display:flex;align-items:center;gap:8px;font:24px Georgia,serif;color:var(--n2-gold)}.n2p .logo{width:32px;height:22px;display:inline-block}
+.n2p h1,.n2p h2{font-family:Georgia,serif;font-weight:400;margin:8px 0;color:var(--n2-ink);line-height:1.2}.n2p h1{font-size:32px}.n2p h2{font-size:23px}
+.n2p p{margin:8px 0;color:var(--n2-muted)}.n2p small{color:var(--n2-muted);font-size:13px}
+.n2p section,.n2p fieldset{margin:14px 0;padding:16px;border-radius:var(--n2-radius);border:1px solid var(--n2-border);background:var(--n2-panel);min-width:0}
+.n2p legend{padding:0 6px;color:var(--n2-gold)}.n2p .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.n2p .row>*{flex:1 1 125px}
+.n2p button,.n2p .button,.n2p select{min-height:44px;max-width:100%;font:600 15px system-ui,sans-serif;color:var(--n2-ink);background:#2d2427;border:1px solid var(--n2-border);border-radius:12px;padding:10px 12px;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.n2p button.primary{background:var(--n2-wine);border-color:#a7677b}.n2p button[aria-pressed=true]{color:var(--n2-gold);border-color:var(--n2-gold)}.n2p button:disabled{opacity:.5;cursor:not-allowed}
+.n2p a{color:var(--n2-gold);text-decoration:none}.n2p .notice{border-left:3px solid var(--n2-gold);padding-left:10px}.n2p .stack{display:grid;gap:10px}.n2p label{display:grid;gap:4px;color:var(--n2-muted)}
+.n2p label.check{display:flex;align-items:center;gap:10px;min-height:44px}.n2p input[type=checkbox]{width:20px;height:20px;accent-color:var(--n2-wine)}
+.n2p [hidden]{display:none!important} @media(prefers-reduced-motion:reduce){.n2p *{animation:none!important;transition:none!important}}
+
+.n2-lab{font-size:13px;line-height:1.4;color:var(--n2-muted);margin:12px 0}
+.n2p #levels,.n2p #questions .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.n2p #side{margin-bottom:10px}
+
+/* N2-UI-FINAL: same explicit return target on each page. No PIN, dock or card changes. */
+html body a.n2-back,html body button.n2-back{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  box-sizing:border-box;min-height:48px;min-width:104px;max-width:100%;
+  padding:10px 14px;border:1px solid #855363;border-radius:12px;
+  background:#43232f;color:#ef9fad;font:600 16px/1.25 system-ui,-apple-system,sans-serif;
+  text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;flex:none;
+}
+.n2-back .n2-back-icon{width:18px;height:18px;position:relative;display:inline-block;flex:0 0 18px}
+.n2-back .n2-back-icon::before{content:"";position:absolute;left:2px;top:8px;width:14px;border-top:2px solid currentColor}
+.n2-back .n2-back-icon::after{content:"";position:absolute;left:2px;top:4px;width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+html body .n2-back:focus-visible{outline:2px solid #efc5b4;outline-offset:3px}
+html body .n2-back:active{background:#633448}
+
+.n2p .n2-pacto-responder{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+
+/* Linked controls and fallback must honor hidden even when .btn declares display:block. */
+#s-trocar [hidden]{display:none!important}
+
+/* V80: compact native choices; retain consent and keyboard controls. */
+html[data-page="cinco-sentidos"] #setup fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;line-height:1.35}
+html[data-page="cinco-sentidos"] #setup fieldset label[hidden]{display:none!important}
+html[data-page="cinco-sentidos"] #setup input:is([type=radio],[type=checkbox]){flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--n2-gold)}
+html[data-page="cinco-sentidos"] #families{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+@media(max-width:350px){html[data-page="cinco-sentidos"] #families{grid-template-columns:1fr}}
+html[data-page="cinco-sentidos"] #setup fieldset{padding:10px 12px;margin:10px 0}
+html[data-page="nosdois"] body:has(#s-jogar.on #jogoArea:not([style*="display:none"]):not([style*="display: none"]) .back.n2-back) .topbar.n2-header>a.n2-back{display:none}
+html[data-page="nosdois"] body:has(#s-jogar.on #jogoArea:not([style*="display:none"]):not([style*="display: none"]) .back.n2-back) .topbar.n2-header{justify-content:flex-end}
+
+/* V80: full card thumbnails; no clipping by button sizing. */
+html[data-page="nosdois"] .btn.n2-deck-choice{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:center;justify-items:center;gap:12px;height:auto;max-height:none;min-height:128px;padding:12px;overflow:visible;white-space:normal;text-transform:none;letter-spacing:.2px;font-size:16px}
+html[data-page="nosdois"] .btn.n2-deck-choice>.n2-card-back{display:block;width:64px;height:auto;aspect-ratio:465/751;max-height:none;margin:0;flex:none}
+html[data-page="nosdois"] .btn.n2-deck-choice>span:not(.n2-card-back){min-width:0;overflow-wrap:anywhere;text-align:center}
+html[data-page="nosdois"] .seg{flex-wrap:wrap;gap:4px}
+html[data-page="nosdois"] .seg>button{min-width:0;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+
+/* V80 final: consistent module navigation, preserve exclusive Pacto palette. */
+.n2p main>header,.n2-nav{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.n2p main>header>a:not(.n2-back),.n2p main>header>button,.n2-nav>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+html[data-page="cinco-sentidos"] #families{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+html[data-page="nosdois"] .btn.n2-deck-choice{margin-top:8px!important;min-height:116px;padding:8px 12px}
+html[data-page="nosdois"] .btn.n2-deck-choice+.muted{margin:4px 0 10px!important;line-height:1.35}
+
+/* V80 residual: explicitly retain approved sprite on deck thumbnails. */
+html[data-page="nosdois"] .btn.n2-deck-choice>.n2-card-back{background-image:url("../media/cartas/versos-premium-aprovados.png");background-size:330.32% 136.35%;background-position:var(--back-x,3.13%) 43.22%;background-repeat:no-repeat;background-color:#181314;align-self:center;opacity:1}
