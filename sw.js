@@ -1,6 +1,23 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-v80-recuperacao-r04";
+const VERSION = "nos2-v80-r04-renovacao-lab";
 const FILES = [
+  "./css/n2-renovacao.css",
+  "./css/n2-master-07.css",
+  "./css/ativos/tato.webp",
+  "./css/ativos/visao.webp",
+  "./css/ativos/mascara.webp",
+  "./css/ativos/aneis.webp",
+  "./css/ativos/ampulheta.webp",
+  "./css/ativos/paladar.webp",
+  "./css/ativos/vela.webp",
+  "./css/ativos/moldura.svg",
+  "./css/ativos/audicao.webp",
+  "./css/ativos/envelope.webp",
+  "./css/ativos/livro.webp",
+  "./css/ativos/multissensorial.webp",
+  "./css/ativos/perfume.webp",
+  "./css/ativos/olfato.webp",
+
   "./cinco-sentidos.html",
   "./js/cinco-sentidos/ui.mjs",
   "./js/cinco-sentidos/catalogo.mjs",
