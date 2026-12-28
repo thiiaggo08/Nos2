@@ -4,9 +4,10 @@ const root=document.getElementById('pacto-editorial'), panel=document.getElement
 const ok=()=>allowed(location,window.Nos2)&&!document.hidden;
 const el=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n};
 const btn=(t,f)=>{const n=el('button',t);n.type='button';n.onclick=()=>{if(ok())f();else clear()};return n};
-function clear(){panel.replaceChildren();panel.hidden=true;root.hidden=true}
-function home(){if(!ok())return clear();root.hidden=false;panel.hidden=true;panel.replaceChildren();menu.hidden=false}
-function show(title,back=home){menu.hidden=true;const heading=el('h2',title);panel.replaceChildren(heading);panel.hidden=false;panel.append(btn('Voltar',back));heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
+function exitView(){document.body.classList.remove('pacto-editorial-open');panel.classList.remove('pacto-card-view');}
+function clear(){exitView();panel.replaceChildren();panel.hidden=true;root.hidden=true}
+function home(){exitView();if(!ok())return clear();root.hidden=false;panel.hidden=true;panel.replaceChildren();menu.hidden=false}
+function show(title,back=home){document.body.classList.add('pacto-editorial-open');panel.classList.remove('pacto-card-view');menu.hidden=true;const heading=el('h2',title);panel.replaceChildren(heading);panel.hidden=false;panel.append(btn('Voltar',back));heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
 const names=['Domínio & Entrega','Desejos Proibidos','Comandos & Desafios','Mistério & Antecipação','Cinco Sentidos','Rituais de Entrega','Nosso Código','Reconexão'];
 
 function card(category, cards, index) {
