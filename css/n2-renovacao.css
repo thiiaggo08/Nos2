@@ -1,0 +1,34 @@
+/* Renovação visual incremental. Sem alterações de estado ou comportamento. */
+html[data-page="index"] #v-home .menu a{background:linear-gradient(125deg,color-mix(in srgb,var(--faixa,#b8955a) 16%,#171216),#171216 75%);border:1px solid color-mix(in srgb,var(--faixa,#b8955a) 55%,#21191d);border-radius:18px;min-height:76px;box-shadow:0 5px 16px #0003}
+html[data-page="index"] #v-home .menu .ico{border-radius:14px;background:color-mix(in srgb,var(--faixa,#b8955a) 20%,#161216);color:var(--cor,#e1c38d)}
+html[data-page="index"] #v-home h2{font-family:Georgia,serif;color:#e1c38d;letter-spacing:.025em}
+html[data-page="index"] #v-cfg .box{border-radius:16px;border-color:#665348;box-shadow:0 4px 12px #0002}
+html[data-page="nosdois"] .game{border-radius:20px;border-color:#665348;box-shadow:0 6px 18px #0003}
+html[data-page="nosdois"] .game.capa h1{font-family:Georgia,serif;color:#e1c38d}
+html[data-page="nosdois"] .game .stat{border-radius:12px;padding:8px 10px;background:#ffffff08}
+html[data-page="nosdois"] .game .btn{border-radius:13px;line-height:1.35}
+html[data-page="nosdois"] .game .gcard{box-shadow:0 8px 22px #0005}
+html[data-page="nosdois"] .die{border-radius:18px;box-shadow:inset 0 0 0 1px #d6ba8566,0 6px 14px #0005}
+html[data-page="espero"]{--lab-accent:#dca1a8;--lab-panel:#301b27;--lab-border:#805363}
+html[data-page="conversa"]{--lab-accent:#a8d0c4;--lab-panel:#1d302e;--lab-border:#527a70}
+html[data-page="rituais"]{--lab-accent:#e1b989;--lab-panel:#35271e;--lab-border:#8b6947}
+html[data-page="massagens"]{--lab-accent:#b5d1bd;--lab-panel:#23332c;--lab-border:#587561}
+html:is([data-page="espero"],[data-page="conversa"],[data-page="rituais"],[data-page="massagens"]) h1{font-family:Georgia,serif;color:var(--lab-accent)}
+html:is([data-page="espero"],[data-page="conversa"]) .box,html[data-page="espero"] .mcard,html[data-page="rituais"] .card,html[data-page="massagens"] section{background:linear-gradient(145deg,var(--lab-panel),#171519);border:1px solid var(--lab-border);border-radius:18px;box-shadow:0 6px 18px #0003}
+html[data-page="cartas"] #decks button{border-radius:16px;min-height:76px;overflow-wrap:anywhere}
+html[data-page="cartas"] #panel{border-radius:20px;box-shadow:inset 0 0 0 3px #171519,0 8px 20px #0004}
+html[data-page="cinco-sentidos"] #session .stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-page="cinco-sentidos"] #session .stack #end{grid-column:1/-1}
+html[data-page="cinco-sentidos"] #card p{line-height:1.6}
+html[data-page="nosso-pacto"] #profile #questions .row{gap:8px}
+html[data-page="nosso-pacto"] #profile #questions button{min-height:44px;overflow-wrap:anywhere}
+@media(max-width:350px){html[data-page="cinco-sentidos"] #session .stack{grid-template-columns:1fr}}
+
+/* Dedicated editorial view; existing approved Pacto assets. */
+body.pacto-editorial-open main> :not(#pacto),body.pacto-editorial-open #pacto> :not(#pacto-editorial),body.pacto-editorial-open #pacto-editorial> :not(#pacto-editorial-panel){display:none!important}
+body.pacto-editorial-open #pacto-editorial{margin:0;padding:12px;border:0;box-shadow:none;background:transparent}
+body.pacto-editorial-open #pacto-editorial-panel{min-height:75dvh;align-content:start;padding:8px 0}
+.pacto-editorial-card{position:relative;overflow:hidden;border:1px solid #d6b16b;border-radius:18px;padding:22px;text-align:center;background:radial-gradient(ellipse at top,#64192d,#17090f 75%);box-shadow:inset 0 0 0 4px #17090f,inset 0 0 0 5px #a77936}
+.pacto-editorial-card:before{content:'';display:block;height:28px;background:url(ativos/moldura.svg) center/contain no-repeat}
+.pacto-editorial-card img{display:block;width:100%;height:180px;object-fit:cover;border-radius:10px;border:1px solid #a77936}
+.pacto-editorial-card p{line-height:1.65;color:#f6e9d3;font-size:18px}
