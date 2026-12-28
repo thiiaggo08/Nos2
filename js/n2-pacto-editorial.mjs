@@ -7,9 +7,51 @@ const btn=(t,f)=>{const n=el('button',t);n.type='button';n.onclick=()=>{if(ok())
 function clear(){panel.replaceChildren();panel.hidden=true;root.hidden=true}
 function home(){if(!ok())return clear();root.hidden=false;panel.hidden=true;panel.replaceChildren();menu.hidden=false}
 function show(title,back=home){menu.hidden=true;const heading=el('h2',title);panel.replaceChildren(heading);panel.hidden=false;panel.append(btn('Voltar',back));heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
-function card(c){show(c[1],collection);const p=el('p',c[2]);panel.append(p,btn('Adaptar',()=>p.textContent=c[3]),btn('Pausar',()=>{p.textContent='Pausa. Retomem se quiserem.'}),btn('Retomar',()=>p.textContent=c[2]),btn('Passar / Encerrar',home))}
 const names=['Domínio & Entrega','Desejos Proibidos','Comandos & Desafios','Mistério & Antecipação','Cinco Sentidos','Rituais de Entrega','Nosso Código','Reconexão'];
-function collection(){show('Cartas do Pacto');names.forEach((name,i)=>{if(i===4){const a=el('a','Cinco Sentidos');a.href='cinco-sentidos.html#pacto';a.className='button';panel.append(a);return}panel.append(btn(name,()=>{show(name,collection);const cards=D.cards.filter(c=>c[0].startsWith('NP0'+(i+1)));cards.forEach(c=>panel.append(btn(c[1],()=>card(c))));if(!cards.length)panel.append(el('p','Nenhuma carta disponível nesta categoria.'))}))})}
+
+function card(category, cards, index) {
+  const [,title,body,alternative]=cards[index];
+  show(title,collection);
+  const article=el('article','');
+  article.className='stack';
+  const progress=el('p',`${category} · Carta ${index+1} de ${cards.length}`);
+  const content=el('p',body);
+  content.setAttribute('aria-live','polite');
+  article.append(progress,content);
+  const actions=el('div','');
+  actions.className='stack';
+  if(index>0) actions.append(btn('Carta anterior',()=>card(category,cards,index-1)));
+  if(index+1<cards.length) actions.append(btn('Próxima carta',()=>card(category,cards,index+1)));
+  actions.append(
+    btn('Adaptar',()=>content.textContent=alternative),
+    btn('Pausar',()=>content.textContent='Pausa. Retomem se quiserem.'),
+    btn('Retomar',()=>content.textContent=body),
+    btn('Passar / Encerrar',home)
+  );
+  panel.append(article,actions);
+}
+
+function collection() {
+  show('Cartas do Pacto');
+  names.forEach((name,index)=>{
+    if(index===4){
+      const link=el('a',name);
+      link.href='cinco-sentidos.html#pacto';
+      link.className='button';
+      panel.append(link);
+      return;
+    }
+    const cards=D.cards.filter(entry=>entry[0].startsWith(`NP${String(index+1).padStart(2,'0')}-`));
+    panel.append(btn(name,()=>{
+      if(cards.length){
+        card(name,cards,0);
+        return;
+      }
+      show(name,collection);
+      panel.append(el('p','Nenhuma carta disponível nesta categoria.'));
+    }));
+  });
+}
 function story(s,prelude=false){show(s[0],()=>stories(prelude));const lines=s[1].split('\n').filter(Boolean);let i=0;const p=el('p',lines[0]);panel.append(p);if(!prelude){panel.append(btn('Próximo',()=>{if(i<lines.length-1)p.textContent=lines[++i];else home()}),btn('Anterior',()=>{if(i>0)p.textContent=lines[--i]}),btn('Pausar',()=>p.textContent='Pausa. Retomem se quiserem.'),btn('Retomar',()=>p.textContent=lines[i]),btn('Pistas sensoriais opcionais',()=>{const box=el('div','');D.variants.forEach(v=>{box.append(el('h3',v[0]),el('p',v[1]),el('p',v[2]))});panel.append(box)}))}panel.append(btn('Encerrar',home))}
 function stories(prelude){show(prelude?'Prelúdio':'Histórias');D.stories.forEach(s=>panel.append(btn(s[0],()=>story(s,prelude))))}
 const menu=el('div','');menu.className='stack';if(root&&panel){menu.append(btn('Cartas do Pacto',collection),btn('Histórias',()=>stories(false)),btn('Prelúdio',()=>stories(true)));root.insertBefore(menu,panel);home();window.addEventListener('nos2:bloqueio',clear);window.addEventListener('pagehide',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else home()});window.addEventListener('pageshow',home)}
