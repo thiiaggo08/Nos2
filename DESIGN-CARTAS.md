@@ -1,7 +1,13 @@
-# Referência visual das cartas do Nós 2
+# Referências visuais das cartas do Nós 2
 
-A referência é a última imagem da revisão de 30/12/2026, com a carta “Envelope particular”: arte bordô com rosa, fita e vela, moldura dourada ornamental e texto serifado itálico na área inferior. O ativo versionado é `media/cartas/pacto-moldura-premium.webp`. As duas capturas de Cartas Quentes com moldura fina documentam a divergência anterior.
+O pacote N2-DESIGN-INTEGRACAO-R01.zip, de 21/12/2026, registra três identidades próprias para Me Conta Mais, Cartas Íntimas e Cartas Quentes. As evidências visuais estão em evidencias/N2-DESIGN-INTEGRACAO-baralhos.jpg e evidencias/N2-DESIGN-INTEGRACAO-pacto.jpg. O sprite em media/cartas/versos-premium-aprovados.png e os seletores por baralho em css/cartas-final.css mantêm essas diferenças.
 
-A face é implementada pelo componente `js/card-component.js` e pelo estilo `css/cartas-final.css`. Título e instrução são texto da carta, com duração, código e nível quando disponíveis. O texto de amostra gravado na arte fica fora das áreas visíveis. O corpo cresce quando necessário. Controles de percurso, regras dos baralhos e catálogo são independentes da face.
+| Jogo | Referência de layout |
+| --- | --- |
+| Me Conta Mais | Verde, com a frente e o verso correspondentes do pacote R01. |
+| Cartas Íntimas | Vinho, com a frente e o verso correspondentes do pacote R01. |
+| Cartas Quentes | Ônix e rubi, com a frente e o verso correspondentes do pacote R01. A duração aparece nas cartas que a têm. |
+| Cartas do Pacto | Captura de Envelope particular (IMG_9845(2).webp). A composição integral vem do commit 553028df888afc18e40f64cc578d1eedf26bd265: cabeçalho com anéis, arte bordô, moldura ornamental contínua, tipografia itálica e botões abaixo. |
+| Verdade ou Desafio, Preliminares, Espero Você, Conversa, Cinco Sentidos | Mantêm as variantes próprias do checkpoint anterior à aplicação de uma moldura única, fd56fac1d935f99a8743f60243ebfd0a534aa573. A confirmação visual individual segue pendente. |
 
-Antes de homologar um novo deploy, compare a face aberta de Cartas Quentes e Cartas do Pacto com esta referência. Confira imagem, moldura, tipografia, leitura de uma carta longa sem cortes, duração e acesso aos controles no iPhone. Teste abrir outra carta na mesma página. Sintaxe, catálogo e resposta HTTP são verificações técnicas. O aceite visual exige a conferência no iPhone.
+A moldura de Envelope particular pertence às Cartas do Pacto. Alterações de face exigem comparação por jogo no iPhone. Verificar abertura, leitura, troca na mesma página e acesso aos controles. Registro técnico e teste de arquivos publicados não substituem a confirmação visual.
