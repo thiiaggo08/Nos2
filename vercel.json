@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/envelope.html",
+      "destination": "/nosso-pacto.html"
+    }
+  ]
+}
