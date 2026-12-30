@@ -4,6 +4,6 @@ const themes={mcm:'me-conta-mais',int:'intimas',q:'quentes',pacto:'pacto',vd:'ve
 window.n2CardBackHTML=function(deck){return '<span class="n2-card-back" data-baralho="'+(themes[deck]||themes.mcm)+'" aria-hidden="true"></span>'};
 window.n2CardHTML=function({deck,id,category,title,text,level=0,duration=0}){
 const theme=themes[deck]||themes.mcm;
-return '<article class="n2-card" data-baralho="'+theme+'" aria-label="Carta'+(id?' '+esc(id):'')+'"><span class="n2-marca" aria-hidden="true">◎</span><span class="n2-cat">'+esc(category)+'</span>'+(title?'<div class="n2-title">'+esc(title)+'</div>':'')+(text?'<p class="n2-text">'+esc(text)+'</p>':'')+(duration>0?'<span class="n2-duration">Duração sugerida · '+esc(duration)+' min</span>':'')+(id?'<span class="n2-id">'+esc(id)+'</span>':'')+(level?'<span class="n2-level" aria-label="Nível '+level+'">'+('●'.repeat(level))+'</span>':'')+'</article>';
+return '<article class="n2-card n2-card--ornate" data-baralho="'+theme+'" aria-label="Carta'+(id?' '+esc(id):'')+'"><div class="n2-face-copy"><span class="n2-cat">'+esc(category)+'</span>'+(title?'<div class="n2-title">'+esc(title)+'</div>':'')+(text?'<p class="n2-text">'+esc(text)+'</p>':'')+(duration>0?'<span class="n2-duration">Duração sugerida · '+esc(duration)+' min</span>':'')+'<div class="n2-face-meta">'+(id?'<span class="n2-id">'+esc(id)+'</span>':'')+(level?'<span class="n2-level" aria-label="Nível '+level+'">'+('●'.repeat(level))+'</span>':'')+'</div></div></article>';
 };
 })();
