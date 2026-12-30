@@ -11,3 +11,7 @@ O pacote N2-DESIGN-INTEGRACAO-R01.zip, de 21/12/2026, registra três identidades
 | Verdade ou Desafio, Preliminares, Espero Você, Conversa, Cinco Sentidos | Mantêm as variantes próprias do checkpoint anterior à aplicação de uma moldura única, fd56fac1d935f99a8743f60243ebfd0a534aa573. A confirmação visual individual segue pendente. |
 
 A moldura de Envelope particular pertence às Cartas do Pacto. Alterações de face exigem comparação por jogo no iPhone. Verificar abertura, leitura, troca na mesma página e acesso aos controles. Registro técnico e teste de arquivos publicados não substituem a confirmação visual.
+
+## Piloto da prancha aprovada em 30/12/2026
+
+[Seis cartas românticas em veludo e ouro.png](https://chatgpt.com/library?file_id=libfile_5bbd290330c4819182153790e1e71607&account_id=personal) é a referência aprovada, combinando Luxo em Vermelho e Ouro e Luxo e Conexão. A primeira integração é Envelope particular (NP02-P01). A arte é independente da cópia. Os textos e controles do catálogo continuam em HTML. As outras cinco opções ficam em revisão de integração após aceite visual do piloto.

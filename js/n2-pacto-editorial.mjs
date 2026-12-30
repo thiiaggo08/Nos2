@@ -11,7 +11,7 @@ function show(title,back=home){document.body.classList.add('pacto-editorial-open
 const names=['Domínio & Entrega','Desejos Proibidos','Comandos & Desafios','Mistério & Antecipação','Cinco Sentidos','Rituais de Entrega','Nosso Código','Reconexão'];
 
 function card(category, cards, index) {
-  const [,title,body,alternative]=cards[index];
+  const [id,title,body,alternative]=cards[index];
   document.body.classList.add('pacto-editorial-open');
   panel.classList.add('pacto-card-view');
   menu.hidden=true;
@@ -25,6 +25,7 @@ function card(category, cards, index) {
 
   const article=el('article','');
   article.className='pacto-editorial-card';
+  if(id==='NP02-P01')article.classList.add('pacto-card-envelope');
   const copy=el('div','');
   copy.className='pacto-card-copy';
   const heading=el('h2',title);

@@ -116,3 +116,15 @@ body.pacto-editorial-open #pacto-editorial-panel{min-height:75dvh;align-content:
   outline-offset: 2px;
 }
 .pacto-card-back { justify-self: center; }
+
+/* Pilot NP02-P01. Artwork is text-free; the original card text stays in the DOM. */
+.pacto-card-view .pacto-editorial-card.pacto-card-envelope {
+  background-image: url("../media/cartas/pacto-envelope-particular.webp");
+  border-radius: 5%;
+}
+.pacto-card-view .pacto-card-envelope .pacto-card-copy {
+  box-sizing: border-box;
+  min-height: 62cqw;
+  margin: 80cqw 9% 8cqw;
+  background: transparent;
+}

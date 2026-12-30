@@ -1,6 +1,7 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-referencia-envelope";
+const VERSION = "nos2-design-premium-02-envelope-piloto";
 const FILES = [
+  "./media/cartas/pacto-envelope-particular.webp",
   "./media/cartas/pacto-moldura-premium.webp",
   "./media/cartas/pacto-emblema-premium.webp",
   "./js/n2-pacto-editorial.mjs",
