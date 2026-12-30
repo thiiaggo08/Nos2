@@ -11,44 +11,34 @@ function show(title,back=home){document.body.classList.add('pacto-editorial-open
 const names=['Domínio & Entrega','Desejos Proibidos','Comandos & Desafios','Mistério & Antecipação','Cinco Sentidos','Rituais de Entrega','Nosso Código','Reconexão'];
 
 function card(category, cards, index) {
-  const [,title,body,alternative]=cards[index];
+  const [id,title,body,alternative]=cards[index];
   document.body.classList.add('pacto-editorial-open');
   panel.classList.add('pacto-card-view');
   menu.hidden=true;
 
-  const brand=el('div','');
-  brand.className='pacto-card-brand';
-  const emblem=el('img','');
-  emblem.src='media/cartas/pacto-emblema-premium.webp';
-  emblem.alt='';
-  brand.append(emblem,el('p','Nosso Pacto'));
-
-  const article=el('article','');
-  article.className='pacto-editorial-card';
-  const copy=el('div','');
-  copy.className='pacto-card-copy';
-  const heading=el('h2',title);
+  const template=document.createElement('template');
+  template.innerHTML=window.n2CardHTML({deck:'pacto',id,category,title,text:body});
+  const article=template.content.firstElementChild;
+  const heading=article.querySelector('.n2-title');
+  heading.setAttribute('role','heading');
+  heading.setAttribute('aria-level','2');
   heading.tabIndex=-1;
-  const rule=el('div','');
-  rule.className='pacto-card-rule';
-  rule.setAttribute('aria-hidden','true');
-  const content=el('p',body);
+  const content=article.querySelector('.n2-text');
   content.setAttribute('aria-live','polite');
-  copy.append(heading,rule,content);
-  article.append(copy);
 
   const progress=el('p',`${category} · Carta ${index+1} de ${cards.length}`);
   progress.className='pacto-card-progress';
   const navigation=el('div','');
-  navigation.className='pacto-card-controls';
+  navigation.className='n2-controls pacto-card-controls';
   const previous=btn('Anterior',()=>card(category,cards,index-1));
   const next=btn('Próxima',()=>card(category,cards,index+1));
   previous.disabled=index===0;
   next.disabled=index===cards.length-1;
+  next.className='pacto-card-primary';
   navigation.append(previous,next);
 
   const actions=el('div','');
-  actions.className='pacto-card-controls';
+  actions.className='n2-controls pacto-card-controls';
   actions.append(
     btn('Adaptar',()=>content.textContent=alternative),
     btn('Pausar',()=>content.textContent='Pausa. Retomem se quiserem.'),
@@ -57,10 +47,10 @@ function card(category, cards, index) {
   );
   const back=btn('Voltar às categorias',collection);
   back.className='pacto-card-back';
-  panel.replaceChildren(brand,article,progress,navigation,actions,back);
+  panel.replaceChildren(article,progress,navigation,actions,back);
   panel.hidden=false;
   heading.focus({preventScroll:true});
-  brand.scrollIntoView({block:'start'});
+  article.scrollIntoView({block:'start'});
 }
 
 function collection() {

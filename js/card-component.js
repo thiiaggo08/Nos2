@@ -1,6 +1,6 @@
 (function(){
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const themes={mcm:'me-conta-mais',int:'intimas',q:'quentes'};
+const themes={mcm:'me-conta-mais',int:'intimas',q:'quentes',pacto:'pacto'};
 window.n2CardBackHTML=function(deck){return '<span class="n2-card-back" data-baralho="'+(themes[deck]||themes.mcm)+'" aria-hidden="true"></span>'};
 window.n2CardHTML=function({deck,id,category,title,text,level=0}){
 const theme=themes[deck]||themes.mcm;

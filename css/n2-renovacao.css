@@ -29,90 +29,26 @@ body.pacto-editorial-open main> :not(#pacto),body.pacto-editorial-open #pacto> :
 body.pacto-editorial-open #pacto-editorial{margin:0;padding:12px;border:0;box-shadow:none;background:transparent}
 body.pacto-editorial-open #pacto-editorial-panel{min-height:75dvh;align-content:start;padding:8px 0}
 
-/* Face premium de Cartas do Pacto. A área de texto cresce com a leitura. */
+/* Cartas do Pacto usam a mesma face e controles dos baralhos do app. */
 #pacto-editorial-panel.pacto-card-view {
   width: min(100%, 430px);
   margin-inline: auto;
-  gap: 12px;
-  font-family: Georgia, "Times New Roman", serif;
+  gap: 10px;
   text-align: center;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
-.pacto-card-brand {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-}
-.pacto-card-brand img { width: 62px; height: auto; }
-#pacto-editorial-panel .pacto-card-brand p {
-  margin: 0;
-  font-size: clamp(20px, 6vw, 26px);
-  color: #e4bd75;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.pacto-card-brand::after {
-  content: "";
-  width: 65%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #d6b16b, transparent);
-}
-.pacto-card-view .pacto-editorial-card {
-  width: min(100%, 340px);
-  margin: 0 auto;
-  padding: 0;
-  border: 0;
-  border-radius: 8%;
-  overflow: hidden;
-  container-type: inline-size;
-  background: #190708 url("../media/cartas/pacto-moldura-premium.webp") center / 100% 100% no-repeat;
-  box-shadow: 0 8px 22px #09030788;
-}
-.pacto-card-view .pacto-card-copy {
-  display: grid;
-  align-content: center;
-  gap: 8px;
-  min-height: 57cqw;
-  margin: 78cqw 8% 18.45cqw;
-  padding: 8px 6px;
-  background: radial-gradient(ellipse at center, #350a10, #190708);
-  overflow-wrap: anywhere;
-}
-#pacto-editorial-panel .pacto-card-copy h2 {
-  margin: 0;
-  font: italic 400 clamp(20px, 8.5cqw, 32px)/1.1 Georgia, serif;
-  color: #e4bd75;
-}
-#pacto-editorial-panel .pacto-card-copy p {
-  margin: 0;
-  font: italic 400 clamp(16px, 5.5cqw, 20px)/1.35 Georgia, serif;
-  color: #f6e9d3;
-}
-.pacto-card-rule {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #d6b16b, transparent);
-}
-#pacto-editorial-panel .pacto-card-progress {
-  margin: 0;
-  color: #d9bc93;
-  font-size: .875rem;
-}
-.pacto-card-controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
+#pacto-editorial-panel.pacto-card-view .n2-card { width: 100%; margin: 0; }
+#pacto-editorial-panel .pacto-card-progress { margin: 0; color: #d9bc93; font-size: .875rem; }
+#pacto-editorial-panel .pacto-card-controls { margin: 0; }
 #pacto-editorial-panel.pacto-card-view button {
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid #d6b16b;
-  border-radius: 999px;
-  background: #420d1b;
-  color: #f6e9d3;
-  font: inherit;
+  min-height: 48px;
+  margin: 0;
+  border-radius: 12px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 600;
 }
-#pacto-editorial-panel.pacto-card-view button:disabled { opacity: .45; }
-#pacto-editorial-panel.pacto-card-view button:focus-visible {
-  outline: 2px solid #fff0bc;
-  outline-offset: 2px;
-}
-.pacto-card-back { justify-self: center; }
+#pacto-editorial-panel .pacto-card-primary { background: #e4bd75; border-color: #e4bd75; color: #1b1010; }
+#pacto-editorial-panel button:disabled { opacity: .45; }
+#pacto-editorial-panel button:focus-visible { outline: 2px solid #fff0bc; outline-offset: 2px; }
+#pacto-editorial-panel .pacto-card-back { justify-self: center; }

@@ -44,3 +44,7 @@
 .n2-card[data-baralho="quentes"]::before{background-position:center,center,center,88% 24%}
 .n2-card .n2-marca{width:54px;height:35px;background:url("../media/cartas/versos-premium-aprovados.png") 11.55% 41.68% / 648.10% 669.28% no-repeat;mask-image:radial-gradient(ellipse,#000 58%,transparent 77%)}
 .n2-card .n2-marca::before,.n2-card .n2-marca::after{display:none}
+
+.n2-card[data-baralho="pacto"]{--carta-luz:#47202c;--carta-sombra:#130e13}
+.n2-card[data-baralho="pacto"]::before{background-position:center,center,center,49.5% 24%}
+.n2-card[data-baralho="pacto"]::after{display:none}
