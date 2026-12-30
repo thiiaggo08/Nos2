@@ -684,7 +684,7 @@ const QUENTES_ORIGINAL=[
  [2,"Tire uma peça do seu par usando só a boca."],[2,"Beije o corpo do seu par, dos pés até a cintura."],[2,"Massageie as costas do seu par com óleo por 2 minutos."],[2,"Vende os olhos do seu par e beije três lugares-surpresa."],[2,"Beije a parte interna das coxas do seu par."],[2,"Tire a sua roupa íntima de um jeito provocante e entregue ao seu par."],[2,"Provoque seu par por cima da roupa íntima por 1 minuto."],[2,"Deixe seu par guiar sua mão, mostrando como gosta."],[2,"Fique com as mãos para trás enquanto seu par te beija por 1 minuto."],[2,"Passe gelo pelo corpo do seu par e aqueça com a boca."],[2,"Morda de leve onde o seu par pedir."],[2,"Beije os dedos do seu par, um de cada vez."],[2,"Conte uma fantasia sua enquanto toca seu par."],[2,"Seu par fica parado(a) enquanto você provoca por 1 minuto."],[2,"Escolham uma posição do guia e experimentem por 2 minutos."],
  [3,"Faça oral no seu par por 1 minuto."],[3,"Peça para o seu par fazer oral em você por 1 minuto."],[3,"Vende os olhos do seu par e faça oral."],[3,"Mande seu par beijar todo o seu corpo, dos pés à cabeça."],[3,"Leve seu par quase ao limite e pare."],[3,"Se toque na frente do seu par por 1 minuto."],[3,"Use um brinquedo no seu par por 2 minutos."],[3,"Você escolhe onde e como vai ser a próxima transa."],[3,"Mãos presas, com soltura rápida combinada: seu par decide os próximos 3 minutos."],[3,"Diga em voz alta, em detalhes, o que você vai fazer com seu par."],[3,"Sorteiem uma posição de nível 3 do guia."],[3,"Seu par manda: obedeça à próxima ordem."],[3,"Deixe seu par excitado(a) sem usar as mãos."],[3,"Façam um 69 por 2 minutos."],[3,"Última carta: os dois decidem juntos como o jogo termina."],
 ];
-const QUENTES=Array(45).fill(null); window.N2_CARTAS_FINAL.q.forEach(c=>{ QUENTES[c.index]=[c.level,c.text,c.id,c.title]; });
+const QUENTES=Array(QUENTES_ORIGINAL.length).fill(null); window.N2_CARTAS_FINAL.q.forEach(c=>{ QUENTES[c.index]=[c.level,c.text,c.id,c.title]; });
 const QUENTES_IDS=QUENTES.map((c,i)=>c?i:-1).filter(i=>i>=0);
 
 const ZONAS = [
@@ -2255,8 +2255,8 @@ function quentesInit(){
       <button class="btn gold" type="submit">Começar</button>
     </form></section>`;
 }
-const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente/,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
-function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test(QUENTES_ORIGINAL[i][1])); return req.every(r=>liberado(r[1],C)); }
+const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente|m\*sturb\*/i,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
+function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test((QUENTES_ORIGINAL[i]?.[1]??''))); return req.every(r=>liberado(r[1],C)); }
 function cartasNivel(){ const C=coincidencias(); for(let l=1;l<=K.max;l++){ const ids=QUENTES.map((c,i)=>c&&c[0]===l&&quentePode(i,C)?i:-1).filter(i=>i>=0); if(ids.length&&Nos2.deck.remaining("nd.q"+l,ids)>0) return [l,ids]; } return null; }
 function cartasComecar(deck,max,modo){
   mcmFechar();

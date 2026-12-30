@@ -696,6 +696,15 @@ window.N2_CARTAS_FINAL={
       "level": 3,
       "order": 0,
       "index": 44
+    },
+    {
+      "id": "QUE-046",
+      "text": "Ela se m*sturb* de 4 pra você.\nDuração sugerida: 2 minutos. Qualquer pessoa pode passar ou parar.",
+      "title": "Dois minutos",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 45
     }
   ]
 };
