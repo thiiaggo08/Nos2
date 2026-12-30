@@ -1,6 +1,11 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-envelope-acesso";
+const VERSION = "nos2-design-premium-02-pacto-seis-artes";
 const FILES = [
+  "./media/cartas/pacto-perto.webp",
+  "./media/cartas/pacto-ritual.webp",
+  "./media/cartas/pacto-meianoite.webp",
+  "./media/cartas/pacto-perfume.webp",
+  "./media/cartas/pacto-toque.webp",
   "./media/cartas/pacto-envelope-particular.webp",
   "./media/cartas/pacto-moldura-premium.webp",
   "./media/cartas/pacto-emblema-premium.webp",
@@ -569,7 +574,7 @@ self.addEventListener("fetch",event=>{
   const req=event.request,url=new URL(req.url);
   if(req.method!=="GET" || url.origin!==scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const navigation=req.mode==="navigate";
-  const envelopeAsset=url.search==="?v=envelope"&&["./css/n2-renovacao.css","./js/n2-pacto-editorial.mjs","./js/cinco-sentidos/gate.mjs"].some(path=>new URL(path,scope).pathname===url.pathname);
+  const envelopeAsset=url.search==="?v=pactosix"&&["./css/n2-renovacao.css","./js/n2-pacto-editorial.mjs","./js/cinco-sentidos/gate.mjs"].some(path=>new URL(path,scope).pathname===url.pathname);
   if(url.search&&!envelopeAsset&&(!navigation||!(url.pathname.endsWith(".html")||url.pathname===scope.pathname))) return;
   url.search="";url.hash="";
   if(!staticURLs.has(url.href))return;

@@ -118,13 +118,35 @@ body.pacto-editorial-open #pacto-editorial-panel{min-height:75dvh;align-content:
 .pacto-card-back { justify-self: center; }
 
 /* Pilot NP02-P01. Artwork is text-free; the original card text stays in the DOM. */
-.pacto-card-view .pacto-editorial-card.pacto-card-envelope {
-  background-image: url("../media/cartas/pacto-envelope-particular.webp");
+/* Individual artwork is selected from the existing card or hint identity. */
+#pacto-editorial-panel .pacto-editorial-card.pacto-card-illustrated {
+  width: min(100%, 340px);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
   border-radius: 5%;
+  overflow: hidden;
+  container-type: inline-size;
+  text-align: center;
+  background: #190708 var(--pacto-card-art) center / 100% 100% no-repeat;
+  box-shadow: 0 8px 22px #09030788;
 }
-.pacto-card-view .pacto-card-envelope .pacto-card-copy {
+#pacto-editorial-panel .pacto-card-illustrated .pacto-card-copy {
   box-sizing: border-box;
   min-height: 62cqw;
   margin: 80cqw 9% 8cqw;
   background: transparent;
 }
+
+#pacto-editorial-panel .pacto-card-copy h3 {
+  margin: 0;
+  font: italic 400 clamp(20px,8.5cqw,32px)/1.1 Georgia,serif;
+  color: #e4bd75;
+}
+.pacto-sensory-hints { display: grid; gap: 10px; }
+.pacto-card-art-envelope { --pacto-card-art: url("../media/cartas/pacto-envelope-particular.webp"); }
+.pacto-card-art-perto { --pacto-card-art: url("../media/cartas/pacto-perto.webp"); }
+.pacto-card-art-ritual { --pacto-card-art: url("../media/cartas/pacto-ritual.webp"); }
+.pacto-card-art-meianoite { --pacto-card-art: url("../media/cartas/pacto-meianoite.webp"); }
+.pacto-card-art-perfume { --pacto-card-art: url("../media/cartas/pacto-perfume.webp"); }
+.pacto-card-art-toque { --pacto-card-art: url("../media/cartas/pacto-toque.webp"); }

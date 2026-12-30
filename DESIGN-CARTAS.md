@@ -15,3 +15,15 @@ A moldura de Envelope particular pertence às Cartas do Pacto. Alterações de f
 ## Piloto da prancha aprovada em 30/12/2026
 
 [Seis cartas românticas em veludo e ouro.png](https://chatgpt.com/library?file_id=libfile_5bbd290330c4819182153790e1e71607&account_id=personal) é a referência aprovada, combinando Luxo em Vermelho e Ouro e Luxo e Conexão. A primeira integração é Envelope particular (NP02-P01). A arte é independente da cópia. Os textos e controles do catálogo continuam em HTML. As outras cinco opções ficam em revisão de integração após aceite visual do piloto.
+
+## Aplicação após o aceite do piloto
+
+O aceite do piloto Envelope particular foi confirmado no iPhone. As demais artes foram vinculadas a conteúdos existentes. A prancha é referência de arte, e os títulos e textos no app vêm do catálogo.
+
+| Arte da prancha | Conteúdo existente | Caminho |
+| --- | --- | --- |
+| Perto de você | Uma lembrança boa (NP08-P02) | Cartas do Pacto, Reconexão |
+| Nosso ritual | A abertura (NP06-P02) | Cartas do Pacto, Rituais de Entrega |
+| Depois da meia-noite | A mensagem incompleta (NP04-P02) | Cartas do Pacto, Mistério & Antecipação |
+| Vestígio de perfume | Jardim noturno | Histórias, Pistas sensoriais opcionais |
+| Toque da descoberta | Veludo e seda | Histórias, Pistas sensoriais opcionais |
