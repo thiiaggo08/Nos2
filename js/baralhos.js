@@ -759,6 +759,15 @@ window.N2_CARTAS_FINAL={
       "level": 3,
       "order": 0,
       "index": 51
+    },
+    {
+      "id": "QUE-053",
+      "text": "Chupe os seios do seu par por 2 minutos, se os dois quiserem. Comece devagar e ajuste a pressão conforme seu par pedir.",
+      "title": "Devagar nos seios",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 52
     }
   ]
 };
