@@ -1,0 +1,4 @@
+N2-DESIGN-PREMIUM-01
+Base RECOVERY-04. Camada CSS comum nas nove páginas; cores do protótipo aprovado, Georgia em títulos e cartas, foco visível, movimento reduzido. Preserva artes existentes, fluxos e scripts. Não é homologação visual; pendente renderização e refinamento individual. Editorial adiado. Não publicar.
+
+PREMIUM-02: refinamento específico por página; Home em duas colunas com Nosso Pacto em destaque. Escolha de composição feita nesta implementação, sujeita à validação visual. Sem alteração de HTML, scripts funcionais, dados ou ativos. CSS analisado por tinycss2 (44 regras de topo, sem erros de parsing); sw.js node --check aprovado. Chromium headless about:blank excedeu 10 segundos; nenhuma captura ou homologação visual realizada. Safari/iPhone pendentes. Editorial adiado; não publicar.
