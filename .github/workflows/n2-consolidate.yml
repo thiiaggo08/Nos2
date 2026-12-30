@@ -1,0 +1,40 @@
+name: Consolidate premium preview
+on:
+  push:
+    branches: [homologacao-premium-02]
+    paths: ['.github/workflows/n2-consolidate.yml']
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Restore manifest paths
+        run: |
+          python - <<'PY'
+          import pathlib, hashlib, shutil
+          root=pathlib.Path('.')
+          files=list(root.glob('N2-Complemento-Lote-*'))
+          count=0
+          for line in pathlib.Path('SHA256SUMS.txt').read_text().splitlines():
+              if not line.strip(): continue
+              digest, name=line.split(maxsplit=1)
+              p=pathlib.Path(name.lstrip('*'))
+              assert not p.is_absolute() and '..' not in p.parts and not any(x.startswith('.') for x in p.parts), name
+              candidates=[p]+[d/p for d in files]+[root/p.name]
+              good=next((q for q in candidates if q.is_file() and hashlib.sha256(q.read_bytes()).hexdigest()==digest),None)
+              if good is None: raise RuntimeError('Missing or mismatched: '+name)
+              if good!=p:
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(good,p)
+              count+=1
+          print('Verified manifest entries:',count)
+          PY
+          git diff --stat
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore verified premium paths'
+            git push origin HEAD:homologacao-premium-02
+          fi
