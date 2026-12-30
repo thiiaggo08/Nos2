@@ -12,24 +12,55 @@ const names=['Domínio & Entrega','Desejos Proibidos','Comandos & Desafios','Mis
 
 function card(category, cards, index) {
   const [,title,body,alternative]=cards[index];
-  show(title,collection);
+  document.body.classList.add('pacto-editorial-open');
+  panel.classList.add('pacto-card-view');
+  menu.hidden=true;
+
+  const brand=el('div','');
+  brand.className='pacto-card-brand';
+  const emblem=el('img','');
+  emblem.src='media/cartas/pacto-emblema-premium.webp';
+  emblem.alt='';
+  brand.append(emblem,el('p','Nosso Pacto'));
+
   const article=el('article','');
-  article.className='stack';
-  const progress=el('p',`${category} · Carta ${index+1} de ${cards.length}`);
+  article.className='pacto-editorial-card';
+  const copy=el('div','');
+  copy.className='pacto-card-copy';
+  const heading=el('h2',title);
+  heading.tabIndex=-1;
+  const rule=el('div','');
+  rule.className='pacto-card-rule';
+  rule.setAttribute('aria-hidden','true');
   const content=el('p',body);
   content.setAttribute('aria-live','polite');
-  article.append(progress,content);
+  copy.append(heading,rule,content);
+  article.append(copy);
+
+  const progress=el('p',`${category} · Carta ${index+1} de ${cards.length}`);
+  progress.className='pacto-card-progress';
+  const navigation=el('div','');
+  navigation.className='pacto-card-controls';
+  const previous=btn('Anterior',()=>card(category,cards,index-1));
+  const next=btn('Próxima',()=>card(category,cards,index+1));
+  previous.disabled=index===0;
+  next.disabled=index===cards.length-1;
+  navigation.append(previous,next);
+
   const actions=el('div','');
-  actions.className='stack';
-  if(index>0) actions.append(btn('Carta anterior',()=>card(category,cards,index-1)));
-  if(index+1<cards.length) actions.append(btn('Próxima carta',()=>card(category,cards,index+1)));
+  actions.className='pacto-card-controls';
   actions.append(
     btn('Adaptar',()=>content.textContent=alternative),
     btn('Pausar',()=>content.textContent='Pausa. Retomem se quiserem.'),
     btn('Retomar',()=>content.textContent=body),
     btn('Passar / Encerrar',home)
   );
-  panel.append(article,actions);
+  const back=btn('Voltar às categorias',collection);
+  back.className='pacto-card-back';
+  panel.replaceChildren(brand,article,progress,navigation,actions,back);
+  panel.hidden=false;
+  heading.focus({preventScroll:true});
+  brand.scrollIntoView({block:'start'});
 }
 
 function collection() {
