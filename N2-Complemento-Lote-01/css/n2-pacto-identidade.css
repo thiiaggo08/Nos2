@@ -1,0 +1,65 @@
+/* N2-DESIGN-PACTO: identity scoped only to Nosso Pacto. Shared navigation remains. */
+.n2p[data-view="pacto"] {
+  --p-bg:#100d13;--p-surface:#1d1521;--p-raised:#301d39;--p-border:#9875a5;
+  --p-ink:#ebdce9;--p-muted:#c5b4cb;--p-accent:#b998c8;--p-soft:#241d29;
+  --p-wine:#713045;--p-success:#a7e6b4;--p-warning:#f5ca82;--p-error:#ffb4c0;
+  --n2-bg:var(--p-bg);--n2-panel:var(--p-surface);--n2-border:var(--p-border);
+  --n2-ink:var(--p-ink);--n2-muted:var(--p-muted);--n2-gold:var(--p-accent);
+  background:radial-gradient(ellipse at 50% 5%,#291b30 0,#100d13 450px);
+  color-scheme:dark;
+}
+.n2p[data-view="pacto"] main{max-width:520px;padding-inline:18px}
+.n2p[data-view="pacto"] header{border-bottom:1px solid #533f5b;padding-bottom:14px}
+.n2p[data-view="pacto"] .pacto-hero{text-align:center;padding:25px 0 20px}
+.n2p[data-view="pacto"] .pacto-emblem{width:72px;height:72px;position:relative;margin:0 auto 13px;border:1px solid #755981;border-radius:50%;background:radial-gradient(circle,#3e2849,#211929);box-shadow:0 0 28px #54316630}
+.n2p[data-view="pacto"] .pacto-emblem i{position:absolute;top:25px;width:31px;height:21px;border:2px solid var(--p-accent);border-radius:50%;transform:rotate(-32deg)}
+.n2p[data-view="pacto"] .pacto-emblem i:first-child{left:13px}
+.n2p[data-view="pacto"] .pacto-emblem i:last-child{right:13px}
+.n2p[data-view="pacto"] h1{font:400 clamp(28px,7vw,36px)/1.14 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;margin:0;color:var(--p-ink)}
+.n2p[data-view="pacto"] #subtitle{font:italic 17px/1.5 Georgia,serif;letter-spacing:.02em;color:var(--p-accent);margin:9px 0 0}
+.n2p[data-view="profile"] .pacto-emblem{display:none}
+.n2p[data-view="pacto"] .notice{border:1px solid #57435f;border-left:3px solid var(--p-accent);border-radius:8px;padding:9px 12px;margin:0 0 16px;background:#211929}
+.n2p[data-view="pacto"] .notice small{color:var(--p-muted);font-size:13px;line-height:1.5}
+.n2p[data-view="pacto"] .pacto-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.n2p[data-view="pacto"] .pacto-tabs button{min-height:48px;font-size:15px;font-weight:600;padding:11px 8px}
+.n2p[data-view="pacto"] section{background:linear-gradient(140deg,#241a2a,#1d1521);border-color:#6b5277;border-radius:18px;margin:16px 0;padding:18px;box-shadow:0 12px 30px #00000020}
+.n2p[data-view="pacto"] h2{font:400 25px/1.2 Georgia,serif;color:var(--p-ink);margin:0 0 15px}
+.n2p[data-view="pacto"] label{color:var(--p-muted);font-size:15px;gap:6px}
+.n2p[data-view="pacto"] .stack{gap:14px}
+.n2p[data-view="pacto"] button,.n2p[data-view="pacto"] select{background:#301d39;border:1px solid var(--p-border);color:var(--p-ink);min-height:48px;border-radius:12px;font-size:15px}
+.n2p[data-view="pacto"] select{width:100%;padding:10px 12px}
+.n2p[data-view="pacto"] button[aria-pressed="true"]{border:2px solid var(--p-accent);background:#493252;color:#f4e7f4}
+.n2p[data-view="pacto"] button.primary{background:var(--p-wine);border-color:#f1adbe;color:#fff3f8;font-size:16px}
+.n2p[data-view="pacto"] input[type=checkbox]{accent-color:var(--p-accent)}
+.n2p[data-view="pacto"] .check{min-height:48px}
+.n2p[data-view="pacto"] :is(a,button,select,input):focus-visible{outline:3px solid #d5b2e3;outline-offset:3px}
+.n2p[data-view="pacto"] button:active:not(:disabled){filter:brightness(1.15)}
+.n2p[data-view="pacto"] #agreement-status{display:inline-block;padding:7px 11px;border:1px solid var(--p-border);border-radius:8px;background:#301d39;font-weight:650;color:var(--p-accent)}
+.n2p[data-view="pacto"] #agreement-status[data-state="active"]{color:var(--p-success)}
+.n2p[data-view="pacto"] #agreement-status[data-state="paused"]{color:var(--p-warning)}
+.n2p[data-view="pacto"] #agreement-status[data-state="ended"],.n2p[data-view="pacto"] #agreement-status[data-state="expired"]{color:var(--p-error)}
+.n2p[data-view="pacto"] button.pacto-stop{background:#3a202b;border-color:#d991a3;color:#ffd9e0}
+.n2p[data-view="pacto"] #reset{background:transparent;border-color:#9875a5;color:var(--p-muted);font-size:14px}
+.n2p[data-view="pacto"] #care-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.n2p[data-view="pacto"] #care-actions button:last-child{grid-column:1/-1}
+.n2p[data-view="pacto"] #message:empty{display:none}
+@media(max-width:360px){.n2p[data-view="pacto"] main{padding-inline:12px}.n2p[data-view="pacto"] section{padding:14px}.n2p[data-view="pacto"] .pacto-hero{padding:21px 0 16px}.n2p[data-view="pacto"] .pacto-tabs button{font-size:14px}}
+
+/* Approved Nosso Pacto art; front stays an interactive, live-text form. */
+.n2p[data-view="pacto"]{--p-gold:#e6bf7d;--p-accent:#e6bf7d;--p-border:#b48b55;background:radial-gradient(ellipse at 50% 0,#37203b 0,#160e1a 390px,#100d13 770px)}
+.n2p[data-view="pacto"] .pacto-hero{display:grid;grid-template-columns:clamp(84px,25vw,118px) minmax(0,1fr);align-items:center;gap:16px;text-align:left;padding:18px 0}
+.n2p[data-view="pacto"] .pacto-emblem{width:100%;height:auto;aspect-ratio:480/829;border:0;border-radius:5.5%;margin:0;background:url("../media/cartas/pacto-premium-aprovado.png") 3.70% 48.67% / 212.50% 186.01% no-repeat;box-shadow:0 8px 20px #0008;grid-row:1/3}
+.n2p[data-view="pacto"] .pacto-emblem i{display:none}
+.n2p[data-view="pacto"] h1{align-self:end;font-size:clamp(23px,6vw,32px);color:var(--p-gold);letter-spacing:.055em}
+.n2p[data-view="pacto"] #subtitle{align-self:start;margin:0;color:#e7c8ad}
+.n2p[data-view="pacto"] section{border:1px solid #c29962;box-shadow:inset 0 0 0 3px #160f19,inset 0 0 0 4px #6f4e37,0 12px 28px #0005;background:radial-gradient(ellipse at 0 0,#3a1d35,#1d1521 65%);padding:20px}
+.n2p[data-view="pacto"] h2{color:#f5d9a3}
+.n2p[data-view="pacto"] button[aria-pressed="true"]{border-color:var(--p-gold);background:#493252}
+.n2p[data-view="pacto"] button.primary{background:#713045;border-color:#e6bf7d;color:#fff3e6}
+.n2p[data-view="pacto"] :is(a,button,select,input):focus-visible{outline-color:#ffdda0}
+@media(max-width:360px){.n2p[data-view="pacto"] section{padding:15px}.n2p[data-view="pacto"] .pacto-hero{gap:10px}}
+
+/* V80: keep the approved emblem and prevent controls from overlapping. */
+.n2p[data-view="pacto"] .pacto-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.n2p[data-view="pacto"] #pacto>a.button:not([hidden]),.n2p[data-view="pacto"] #pacto>a.n2-back{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 8px}
+.n2p[data-view="pacto"] #pacto-lock{margin-top:12px}

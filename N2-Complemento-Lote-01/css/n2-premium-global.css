@@ -1,0 +1,47 @@
+/* N2-DESIGN-PREMIUM-01 — derived from approved local card prototype. */
+:root{--np-bg:#10090b;--np-panel:#211016;--np-gold:#e4bd75;--np-border:#a77936;--np-ink:#f6e9d3;--np-muted:#d9bc93;--np-wine:#420d1b;--bg:var(--np-bg);--card:var(--np-panel);--line:#76542f;--ink:var(--np-ink);--txt:var(--np-ink);--mute:var(--np-muted);--gold:var(--np-gold);--wine:#64192d}
+body:not(.dim){background:radial-gradient(ellipse at 0 0,#420d1b,transparent 520px),var(--np-bg);color:var(--np-ink)}
+body:not(:has(#v-pin.on)) :is(h1,h2){font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--np-gold);overflow-wrap:anywhere}
+body:not(:has(#v-pin.on)) :is(.box,.noite,.gcard,.mcard,.match,.menu>a,.menu>button,.jlista>button,.card){border-color:var(--np-border);border-radius:16px;box-shadow:inset 0 0 0 2px #190708,0 5px 16px #10080a55}
+body:not(:has(#v-pin.on)) :is(.box,.noite,.match,.menu>a,.menu>button,.jlista>button,.card):not(.carta-premium){background:linear-gradient(145deg,#35121e,#190b10)}
+body:not(:has(#v-pin.on)) :is(.gcard.carta-premium,.mcard.carta-premium){--carta-luz:#420d1b;--carta-sombra:#190708;border:1px solid var(--np-gold);box-shadow:inset 0 0 0 3px #190708,inset 0 0 0 4px #a77936,0 8px 18px #10080a}
+body:not(:has(#v-pin.on)) :is(.gcard .v,.mcard .mbody){font-family:Georgia,serif;line-height:1.45;overflow-wrap:anywhere}
+body:not(:has(#v-pin.on)) :is(button.pri,button.primary,.btn.primary,.btn.pri){background:#64192d;color:var(--np-ink);border:1px solid var(--np-gold);border-radius:999px;min-height:44px;box-shadow:inset 0 0 0 2px #190708}
+html body :is(a,button).n2-back{background:#420d1b;color:var(--np-gold);border-color:var(--np-border);border-radius:999px}
+body:not(:has(#v-pin.on)) :is(button,a,input,select,textarea):focus-visible{outline:3px solid #fff0bc;outline-offset:3px}
+body:not(:has(#v-pin.on)) :is(button,select){touch-action:manipulation;overflow-wrap:anywhere}
+html[data-page=cartas] body:not(.discreto) section,html[data-page=massagens] body:not(.dim) section{background:linear-gradient(145deg,#35121e,#190b10);border:1px solid var(--np-border);box-shadow:inset 0 0 0 3px #190708}
+html[data-page=cartas] body.discreto section{background:#171719!important}
+.n2p :is(h1,h2){color:var(--np-gold)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+
+/* PREMIUM-02: page-specific refinement; no changes to data or navigation. */
+html[data-page=index] #v-home h2{font-size:clamp(23px,6vw,30px);text-align:center;line-height:1.25;margin:24px 0 20px;letter-spacing:.025em}
+html[data-page=index] #v-home h2::after{content:'';display:block;width:65%;height:1px;margin:15px auto 0;background:linear-gradient(90deg,transparent,#d6b16b,transparent)}
+html[data-page=index] #v-home .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-page=index] #v-home .menu>a{min-width:0;min-height:126px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:14px;border:1px solid #a77936;background:radial-gradient(ellipse at top left,#492031,#190b10 85%);box-shadow:inset 0 0 0 3px #190b10,inset 0 0 0 4px #76542f}
+html[data-page=index] #v-home .menu>a:last-child{grid-column:1/-1;min-height:112px;flex-direction:row;align-items:center;justify-content:flex-start;background:linear-gradient(90deg,#210e16 35%,#210e16b8),url(ativos/mascara.webp) right center/auto 100% no-repeat}
+html[data-page=index] #v-home .menu>a b{font:400 19px/1.2 Georgia,serif;color:#f6e9d3}
+html[data-page=index] #v-home .menu>a span{display:block;color:#e1c8b6;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+html[data-page=index] #v-home .menu>a .ico{flex:none;color:#e4bd75}
+html[data-page=index] #v-cfg .box{padding:18px;margin-block:14px}
+html[data-page=nosdois] :is(#s-inicio,#s-responder,#s-trocar,#s-matches,#s-jogar) .eyebrow{color:#e4bd75;letter-spacing:.12em}
+html[data-page=nosdois] :is(.seg,.jlista){gap:8px}
+html[data-page=nosdois] :is(.seg button,.jlista button){min-height:44px}
+html[data-page=nosdois] .match{padding:16px;overflow-wrap:anywhere}
+html[data-page=nosdois] :is(.gcard.carta-premium,.mcard.carta-premium){padding-inline:clamp(16px,5vw,24px);border-radius:20px}
+html[data-page=cartas] body:not(.discreto) #panel{padding:clamp(16px,5vw,24px);border-radius:20px;box-shadow:inset 0 0 0 4px #190708,inset 0 0 0 5px #a77936}
+html[data-page=cartas] body:not(.discreto) #name{font-size:clamp(22px,6vw,30px);line-height:1.3}
+html[data-page=cartas] #controls button{min-height:44px}
+html[data-page=nosso-pacto] .pacto-hero{padding:20px 16px;text-align:center;border-radius:20px;border:1px solid #a77936;box-shadow:inset 0 0 0 4px #190708,inset 0 0 0 5px #76542f}
+html[data-page=nosso-pacto] #n2-bdsm-lab :is(details,article){border:1px solid #76542f;border-radius:12px;padding:12px;margin-block:10px;background:#211016;overflow-wrap:anywhere}
+html[data-page=nosso-pacto] #n2-bdsm-lab summary{color:#e4bd75;min-height:44px;line-height:1.5;padding-block:8px;cursor:pointer}
+html[data-page=nosso-pacto] #n2-bdsm-lab label{display:block;margin-block:10px;line-height:1.5}
+html[data-page=nosso-pacto] #n2-bdsm-lab select{display:block;width:100%;min-height:44px;margin-top:6px}
+html[data-page=cinco-sentidos] #card{font-family:Georgia,serif;line-height:1.6;box-shadow:inset 0 0 0 4px #190708,inset 0 0 0 5px #a77936}
+html[data-page=massagens] body:not(.dim) #cover{border-radius:16px;border:1px solid #a77936;max-width:100%}
+html[data-page=massagens] body:not(.dim) #cue{font:400 clamp(19px,5vw,24px)/1.5 Georgia,serif}
+html[data-page=rituais] #area :is(h2,h3){font-family:Georgia,serif;color:#e4bd75;line-height:1.35}
+html[data-page=espero] #t-cartas :is(h2,h3){font-family:Georgia,serif;color:#e4bd75}
+html[data-page=conversa] #main :is(h2,h3){font-family:Georgia,serif;color:#e4bd75;line-height:1.4}
+@media(max-width:360px){html[data-page=index] #v-home .menu{gap:8px}html[data-page=index] #v-home .menu>a{padding:12px}html[data-page=index] #v-home .menu>a b{font-size:17px}}
