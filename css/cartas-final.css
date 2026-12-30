@@ -48,3 +48,13 @@
 .n2-card[data-baralho="pacto"]{--carta-luz:#47202c;--carta-sombra:#130e13}
 .n2-card[data-baralho="pacto"]::before{background-position:center,center,center,49.5% 24%}
 .n2-card[data-baralho="pacto"]::after{display:none}
+
+/* Shared face across decks; deck labels and turn controls remain contextual. */
+.n2-card .n2-text{white-space:pre-line}
+.n2-card[data-baralho="verdade"]{--carta-luz:#402c1d;--carta-sombra:#17120f}
+.n2-card[data-baralho="preliminares"]{--carta-luz:#54273c;--carta-sombra:#201019}
+.n2-card[data-baralho="espero"]{--carta-luz:#52283a;--carta-sombra:#1b1119}
+.n2-card[data-baralho="conversa"]{--carta-luz:#233d37;--carta-sombra:#111517}
+.n2-card[data-baralho="cinco-sentidos"]{--carta-luz:#353047;--carta-sombra:#171322}
+.n2-card:is([data-baralho="verdade"],[data-baralho="preliminares"],[data-baralho="espero"],[data-baralho="conversa"],[data-baralho="cinco-sentidos"])::after{display:none}
+#session #card .n2-card .n2-text{line-height:1.38}

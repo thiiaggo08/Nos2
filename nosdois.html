@@ -1666,7 +1666,7 @@ function vdRender(){
     h+=`<div class="gcard"><div class="k">Vez de ${vdNome(V.vez)}</div><div class="v">Verdade ou desafio?</div></div>
     <div class="two"><button class="btn gold" onclick="vdTirar('v')">Verdade</button><button class="btn primary" onclick="vdTirar('d')">Desafio</button></div>`;
   } else {
-    h+=`<div class="gcard carta-premium" data-baralho="verdade"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${V.carta.tipo==="v"?"Verdade":"Desafio"} · ${vdNome(V.vez)}</div><div class="v">${V.carta.t}</div></div>
+    h+=`${n2CardHTML({deck:"vd",category:V.carta.tipo==="v"?"Verdade":"Desafio",text:V.carta.t,level:V.nivel})}
     <div class="two"><button class="btn gold" onclick="vdFeito()">Feito</button><button class="btn ghost" onclick="vdFeito()">Passo</button></div>
     <p class="muted" style="text-align:center">Passar encerra a rodada sem castigo.</p>`;
   }
@@ -1743,10 +1743,8 @@ function prelRender(){
     <button class="btn primary" onclick="pararTimer();prelProxima()">Próxima carta</button>
     <button class="btn ghost" id="btnPausa" onclick="pausarTimer()">${T&&!T.run?"Continuar":"Pausar"}</button>`;
   } else {
-    h+=`<div class="gcard carta-premium" data-baralho="preliminares" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${esc(quemC)} conduz · ${esc(quemR)} recebe</div><div class="v">${c.t}</div>
-      ${c.d?`<div class="muted" style="margin-top:10px;font-size:14px">${c.d}</div>`:""}${c.v?`<div class="muted" style="margin-top:6px;font-size:12px">Só com a soltura rápida combinada</div>`:""}
-      <div style="position:absolute;right:14px;bottom:12px">${dots(c.nivel)}</div>
-      <button onclick="prelFav()" aria-label="Favoritar" style="position:absolute;left:10px;bottom:6px;background:none;border:0;font-size:22px;color:${fav?"#c43a52":"#5a4e48"}">${fav?"♥":"♡"}</button></div>
+    h+=`${n2CardHTML({deck:"prel",category:`${quemC} conduz · ${quemR} recebe`,title:c.t,text:[c.d,c.v?"Só com a soltura rápida combinada":""].filter(Boolean).join("\n"),level:c.nivel})}
+    <button class="btn ghost" onclick="prelFav()" aria-pressed="${fav}" aria-label="Favoritar">${fav?"♥":"♡"}</button>
     <div class="timer" id="tmr"></div>
     <div class="two"><button class="btn ghost" id="btnPausa" onclick="pausarTimer()">${T&&!T.run?"Continuar":"Pausar"}</button><button class="btn ghost" onclick="prelTrocar()">Trocar carta</button></div>
     <button class="btn primary" onclick="pararTimer();prelTempo()">Terminamos esta</button>
@@ -2225,7 +2223,7 @@ const MCM_EXEMPLO={carta:"Que coisa pequena você queria me contar e acabou deix
 function mcmExemplo(passo){
   const A=Nos2.settings.name("A"), B=Nos2.settings.name("B"), E=MCM_EXEMPLO;
   const fala=(quem,t)=>`<div class="match"><div class="eyebrow">${esc(quem)}</div><div class="t" style="margin-top:6px">“${esc(t)}”</div></div>`;
-  let corpo=`<div class="gcard" style="min-height:180px"><div class="k">Exemplo</div><div class="v">${esc(E.carta)}</div></div>
+  let corpo=`${n2CardHTML({deck:"mcm",category:"Exemplo",text:E.carta})}
    <p class="muted" style="text-align:center">Vez de ${esc(A)}: quem está na vez lê a carta e começa. O par também pode responder.</p>`;
   if(passo>=1) corpo+=fala(A,E.a);
   if(passo>=2) corpo+=fala(B,E.b);

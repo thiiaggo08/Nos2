@@ -52,7 +52,7 @@ textarea{min-height:70px}
 </style>
 <link rel="stylesheet" href="css/acessibilidade-comum.css">
 <link rel="stylesheet" href="css/n2-ui-integrado.css">
-<link rel="stylesheet" href="css/n2-premium-global.css"></head>
+<link rel="stylesheet" href="css/n2-premium-global.css"><link rel="stylesheet" href="css/cartas-final.css"><script src="js/card-component.js"></script></head>
 <body>
 <header>
   <div class="hbar"><a href="index.html" class="n2-back" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></a><button id="lockBtn"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
@@ -129,7 +129,7 @@ function pergunta(){
   const q=S.abertas[S.i], quem=S.i%2===0?"A":"B";
   const mins=Math.floor((Date.now()-S.t0)/60000);
   view(`${prog(1)}<span class="tag">1 · Abrir · pergunta ${S.i+1} de ${S.abertas.length}</span>
-  <div class="box"><span class="tag">${esc(q.tag)}</span><div class="q">${esc(q.t)}</div>
+  <div class="box">${n2CardHTML({deck:"conversa",id:q.id,category:q.tag,title:q.titulo,text:q.t})}
   <p class="mute small">Lê em voz alta e responde primeiro: <b>${esc(nm(quem))}</b>. Quem ouve não comenta, só agradece.</p></div>
   <div class="row"><button id="pular">Pular</button><button class="pri" id="prox">Próxima</button></div>
   <p class="mute small">${CV.intro_ab}</p><p class="mute small">${mins} min nesta etapa (sugestão: 10).</p>
