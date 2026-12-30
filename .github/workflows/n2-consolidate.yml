@@ -22,7 +22,7 @@ jobs:
               if not line.strip(): continue
               digest, name=line.split(maxsplit=1)
               p=pathlib.Path(name.lstrip('*'))
-              assert not p.is_absolute() and '..' not in p.parts and not any(x.startswith('.') for x in p.parts), name
+              assert not p.is_absolute() and '..' not in p.parts and (p.as_posix()=='.nojekyll' or not any(x.startswith('.') for x in p.parts)), name
               candidates=[p]+[d/p for d in files]+[root/p.name]
               good=next((q for q in candidates if q.is_file() and hashlib.sha256(q.read_bytes()).hexdigest()==digest),None)
               if good is None: raise RuntimeError('Missing or mismatched: '+name)
