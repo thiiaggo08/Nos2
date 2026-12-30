@@ -735,7 +735,7 @@ window.N2_CARTAS_FINAL={
     },
     {
       "id": "QUE-050",
-      "text": "Quem está na vez escolhe onde quer receber um beijo e mostra ao par como começar. Durante o beijo, pode pedir mais devagar, indicar outro lugar ou convidar o par a trocar de vez.\n2 min sugeridos.",
+      "text": "Apoie a mão na cintura do seu par e dê um beijo lento na lateral do pescoço. Faça uma pausa antes do próximo beijo. Se os dois quiserem continuar, troquem de vez.\n2 min sugeridos.",
       "title": "Mais perto",
       "category": "3",
       "level": 3,
@@ -744,7 +744,7 @@ window.N2_CARTAS_FINAL={
     },
     {
       "id": "QUE-051",
-      "text": "Encostem os corpos. Quem conduz propõe um movimento pequeno e lento, e o par acompanha. A cada mudança de ritmo, confirmem se os dois querem continuar. Depois, troquem quem conduz.\n2 min sugeridos.",
+      "text": "Pouse as duas mãos na cintura do seu par, por cima da roupa. Deslize devagar até a parte baixa das costas e volte à cintura. Repita mais uma vez e troquem de vez se os dois quiserem.\n2 min sugeridos.",
       "title": "No meu ritmo",
       "category": "3",
       "level": 3,
@@ -753,7 +753,7 @@ window.N2_CARTAS_FINAL={
     },
     {
       "id": "QUE-052",
-      "text": "Cada pessoa escolhe se quer tirar uma peça de roupa. Quem quiser pode pedir ajuda e mostrar por onde começar. Façam uma pausa antes de decidir juntos o próximo passo.\n1 min sugerido.",
+      "text": "Se os dois quiserem, quem está na vez afasta a gola da própria roupa para liberar um ombro. O par toca o topo desse ombro com a ponta dos dedos e desliza até a base do pescoço. Façam uma pausa e troquem de vez se quiserem.\n1 min sugerido.",
       "title": "Uma camada a menos",
       "category": "3",
       "level": 3,
