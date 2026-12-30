@@ -1,0 +1,1 @@
+Academia: 55 tópicos; 7 novos fundamentos, 4 ampliados. Invalidação de resultado local após edição do perfil A. Teste de protocolo existente em memória: 8 verificações. Sem sincronização real BDSM, auditoria integral dos jogos, rubrica editorial ou navegador. Nenhum CSS ou código de transporte alterado.

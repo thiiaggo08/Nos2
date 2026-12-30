@@ -1,8 +1,7 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-v80-r04-pacto-editorial-lab-r4";
+const VERSION = "nos2-design-premium-02-lab";
 const FILES = [
-  "./js/n2-pacto-editorial.mjs",
-  "./css/n2-renovacao.css",
+  "./css/n2-premium-global.css",
   "./css/n2-master-07.css",
   "./css/ativos/tato.webp",
   "./css/ativos/visao.webp",

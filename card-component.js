@@ -1,0 +1,9 @@
+(function(){
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const themes={mcm:'me-conta-mais',int:'intimas',q:'quentes'};
+window.n2CardBackHTML=function(deck){return '<span class="n2-card-back" data-baralho="'+(themes[deck]||themes.mcm)+'" aria-hidden="true"></span>'};
+window.n2CardHTML=function({deck,id,category,title,text,level=0}){
+const theme=themes[deck]||themes.mcm;
+return '<article class="n2-card" data-baralho="'+theme+'" aria-label="Carta '+esc(id)+'"><span class="n2-marca" aria-hidden="true">◎</span><span class="n2-cat">'+esc(category)+'</span>'+(title?'<div class="n2-title">'+esc(title)+'</div>':'')+'<p class="n2-text">'+esc(text)+'</p><span class="n2-id">'+esc(id)+'</span>'+(level?'<span class="n2-level" aria-label="Nível '+level+'">'+('●'.repeat(level))+'</span>':'')+'</article>';
+};
+})();

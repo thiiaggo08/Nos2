@@ -1,0 +1,16 @@
+/* V80 r04: scoped visual overlay, no JS or DOM changes. */
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) body.n2p {--n2-bg:#10090b;--n2-panel:#211016;--n2-border:#a77936;--n2-ink:#f6e9d3;--n2-muted:#e1c8b6;--n2-gold:#e4bd75;--n2-wine:#64192d;--p-ink:#f6e9d3;--p-muted:#e1c8b6;--p-accent:#e4bd75;--p-border:#a77936;background:radial-gradient(ellipse at top,#420d1b,#10090b 650px);color-scheme:dark}
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) .n2p :is(h1,h2,legend){color:#e4bd75;font-family:Georgia,serif}
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) .n2p :is(section,fieldset){background:linear-gradient(145deg,#36101e,#180b10);border:1px solid #a77936;box-shadow:inset 0 0 0 3px #180b10,inset 0 0 0 4px #76542f;border-radius:16px}
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) .n2p :is(button,select,.button){min-height:44px;background:#35121e;border-color:#a77936;color:#f6e9d3}
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) .n2p button.primary{background:#64192d;border-color:#e4bd75}
+html:is([data-page="nosso-pacto"],[data-page="cinco-sentidos"]) .n2p button[aria-pressed="true"]{background:#64192d;border:2px solid #e4bd75}
+html[data-page="cinco-sentidos"] #setup #families label{min-height:84px;padding:12px;border:1px solid #a77936;border-radius:14px;background-color:#190b10;background-repeat:no-repeat;background-position:right center;background-size:auto 100%;color:#f6e9d3;text-shadow:0 1px 4px #000}
+html[data-page="cinco-sentidos"] #setup #families label:has(input:checked){outline:2px solid #e4bd75;outline-offset:1px}
+html[data-page="cinco-sentidos"] #card{padding:20px;border:1px solid #a77936;border-radius:16px;background:#210e16;overflow-wrap:anywhere}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="VIS"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/visao.webp)}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="AUD"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/audicao.webp)}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="TAT"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/tato.webp)}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="OLF"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/olfato.webp)}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="PAL"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/paladar.webp)}
+html[data-page="cinco-sentidos"] #setup #families label:has(input[value="MUL"]){background-image:linear-gradient(90deg,#190b10 48%,transparent),url(ativos/multissensorial.webp)}

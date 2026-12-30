@@ -1,0 +1,16 @@
+{
+  "cards": 45,
+  "topics": 48,
+  "profile": 44,
+  "legacy_duplicate_groups": 40,
+  "legacy_decision": "Preservar arquivo legado; consumidor principal MCM_CARTAS usa N2_CARTAS_FINAL. Não remover sem regressão.",
+  "changed": [
+    "js/n2-bdsm-lab.mjs"
+  ],
+  "pending": [
+    "Revisão semântica individual e nota editorial",
+    "Auditoria integral dos jogos",
+    "Sincronização real e acordos",
+    "Teste navegador/iPhone"
+  ]
+}
