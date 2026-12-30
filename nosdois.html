@@ -2255,7 +2255,7 @@ function quentesInit(){
       <button class="btn gold" type="submit">Começar</button>
     </form></section>`;
 }
-const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente|m\*sturb\*/i,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
+const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente|m\*sturb\*|masturbe-se|se masturba/i,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
 function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test((QUENTES_ORIGINAL[i]?.[1]??''))); return req.every(r=>liberado(r[1],C)); }
 function cartasNivel(){ const C=coincidencias(); for(let l=1;l<=K.max;l++){ const ids=QUENTES.map((c,i)=>c&&c[0]===l&&quentePode(i,C)?i:-1).filter(i=>i>=0); if(ids.length&&Nos2.deck.remaining("nd.q"+l,ids)>0) return [l,ids]; } return null; }
 function cartasComecar(deck,max,modo){
