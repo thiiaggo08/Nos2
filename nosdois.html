@@ -2285,10 +2285,15 @@ function cartasRender(){
   const c=K.c, quem=K.vez===0?eu():ele(), outro=K.vez===0?ele():eu();
   const txt = int ? c.t : c.t.replace(/seu par/g, esc(outro));
   if(!int){
+    const prompt=c.t.replace(/seu par/g,outro);
+    const time=prompt.match(/\n(?:(?:Duração sugerida: )?(\d+) minutos?\.?|(\d+) min sugeridos?\.)/)||
+      (c.id==="QUE-053"?prompt.match(/ por (\d+) minutos?(?=,)/):null);
+    const duration=time?Number(time[1]||time[2]):0;
+    const text=time?prompt.replace(time[0],"").trim():prompt;
     $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium"><h1>Cartas quentes</h1>
       <div class="eyebrow">Carta ${K.i} desta rodada</div>
       <p class="quentes-vez">Vez de ${esc(quem)}</p>
-      ${n2CardHTML({deck:"q",id:c.id,category:nivelTxt(c.l),title:c.titulo,text:c.t.replace(/seu par/g,outro),level:c.l})}
+      ${n2CardHTML({deck:"q",id:c.id,category:nivelTxt(c.l),title:c.titulo,text,level:c.l,duration})}
       <div class="two"><button class="btn gold" onclick="cartasProx()">Feito</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
       <p class="muted">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
       <div class="quentes-controles">${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="quentesInit()">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>

@@ -58,3 +58,5 @@
 .n2-card[data-baralho="cinco-sentidos"]{--carta-luz:#353047;--carta-sombra:#171322}
 .n2-card:is([data-baralho="verdade"],[data-baralho="preliminares"],[data-baralho="espero"],[data-baralho="conversa"],[data-baralho="cinco-sentidos"])::after{display:none}
 #session #card .n2-card .n2-text{line-height:1.38}
+
+.n2-card .n2-duration{display:block;max-width:100%;padding:5px 0 0;border-top:1px solid #9b7447;color:#e1bc78;font:600 12px/1.4 system-ui,sans-serif}
