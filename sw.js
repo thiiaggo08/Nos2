@@ -1,5 +1,5 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-baralhos-padrao-compartilhado";
+const VERSION = "nos2-design-premium-02-baralhos-padrao-lab-cache";
 const FILES = [
   "./js/n2-pacto-editorial.mjs",
   "./css/n2-renovacao.css",
@@ -524,7 +524,16 @@ self.addEventListener("install", event => {
   // Atomic precache: a missing asset must not replace the working version.
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
-    try { await cache.addAll(FILES.map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}))); }
+    try {
+      for(let i=0;i<FILES.length;i+=24){
+        const batch=FILES.slice(i,i+24).map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}));
+        await cache.addAll(batch);
+      }
+      // Only the protected lab advances immediately, after its full cache is ready.
+      if(["https://nos2-lab-privado.vercel.app","https://nos2-lab-privado-git-homologacao-premium-02-thiago-8340.vercel.app"].includes(scope.origin)){
+        await self.skipWaiting();
+      }
+    }
     catch(error){ await caches.delete(VERSION); throw error; }
   })());
 });
