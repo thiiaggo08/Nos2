@@ -705,6 +705,33 @@ window.N2_CARTAS_FINAL={
       "level": 3,
       "order": 0,
       "index": 45
+    },
+    {
+      "id": "QUE-047",
+      "text": "Mostre ao seu par como você gostaria de receber um toque. Se os dois quiserem, guie a mão dele e diga quando mudar o ritmo ou parar.\n2 min sugeridos.",
+      "title": "Guie minha mão",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 46
+    },
+    {
+      "id": "QUE-048",
+      "text": "Quem está na vez escolhe se quer se tocar enquanto o par observa. Quem observa espera um convite para se aproximar.\n2 min sugeridos.",
+      "title": "Só olhar",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 47
+    },
+    {
+      "id": "QUE-049",
+      "text": "Sussurre um desejo que você gostaria de experimentar a dois. Seu par pode dizer se também tem vontade, se prefere conversar depois ou se quer só ouvir.\n1 min sugerido.",
+      "title": "Diga no meu ouvido",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 48
     }
   ]
 };
