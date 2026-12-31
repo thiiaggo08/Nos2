@@ -31,3 +31,7 @@ O aceite do piloto Envelope particular foi confirmado no iPhone. As demais artes
 ## Pilotos por baralho
 
 A prancha Três cartas para momentos de conexão foi aprovada. Pilotos C05 (Me Conta Mais), INT-018 (Cartas Íntimas) e QUE-053 (Cartas Quentes, Ousado). A última usa o mesmo tratamento Art Déco da prancha e foi escolhida para revisar o nível que faltava. A rota de laboratório pilotocartas.html permite comparar os três sem sortear cartas nem alterar histórico. Os textos são lidos do catálogo.
+
+## Aplicação após o aceite dos três pilotos
+
+O usuário confirmou no iPhone os pilotos C05, INT-018 e QUE-053. A frente ilustrada de cada piloto passa a ser a frente das cartas do seu baralho. Me Conta Mais usa verde-petróleo e dourado, Cartas Íntimas usa ameixa e ouro rosado, Cartas Quentes usa ônix, rubi e moldura Art Déco. Texto, código, duração e nível vêm do fluxo normal de cada rodada. Nenhuma mudança no catálogo ou na lógica das rodadas. A face de Nosso Pacto segue independente.

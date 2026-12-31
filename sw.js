@@ -1,5 +1,5 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-tres-pilotos";
+const VERSION = "nos2-design-premium-02-baralhos-ilustrados";
 const FILES = [
   "./media/cartas/piloto-mcm.webp",
   "./media/cartas/piloto-int.webp",
