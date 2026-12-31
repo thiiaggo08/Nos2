@@ -1,2 +1,0 @@
-MASTER-08 — integração local V80 r04
-Arquivos originais: 501. Alterados: ['sw.js', 'cinco-sentidos.html', 'nosso-pacto.html']. Novos: 15. HTML original recuperável removendo apenas link CSS. JS de negócio intacto. Service worker alterado apenas para cache isolado e novos ativos. Chromium bloqueou navegação ERR_BLOCKED_BY_ADMINISTRATOR; sem homologação visual/funcional. Não publicar.

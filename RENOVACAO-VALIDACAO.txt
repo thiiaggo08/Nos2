@@ -1,1 +1,0 @@
-Renovação integrada: 9 HTML com link CSS apenas; 1 CSS novo; SW versão e precache apenas. Todos os demais arquivos originais idênticos. Sem teste funcional em navegador, sem deploy.

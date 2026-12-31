@@ -1,5 +1,12 @@
-Nós 2 V80 r04 — código-fonte integral
-Commit: 5e1a09f55d67c6a459c43f186ed3be66a6e02c10 (branch claude/relaxed-curie-tx5gf5, link oficial https://thiiaggo08.github.io/Nos2/)
-Versão: nos2-v80-recuperacao-r04
-Excluída apenas a pasta homologacao-v80/ (cópia idêntica deste app).
-Fotos das 490 posições não estão no código: ficam no servidor de fotos (Worker).
+Nós 2 — versão oficial consolidada · Luxo Vermelho
+Site oficial: https://thiiaggo08.github.io/Nos2/
+Atualizador oficial: https://thiiaggo08.github.io/Nos2/atualizar.html
+Branch de publicação: claude/relaxed-curie-tx5gf5
+Versão funcional homologada no iPhone: bd4f09998758d1e7f1e1f18823e6e68fea6857f6
+Ponto de retorno antes da limpeza: rollback/nos2-oficial-antes-da-limpeza
+Ponto de retorno anterior ao Luxo Vermelho: rollback/nos2-pre-luxo-vermelho
+
+A raiz contém os arquivos oficiais do app. homologacao-v80 contém somente
+o redirecionamento histórico e o service worker que deixa de servir a cópia antiga.
+As mídias canônicas estão em media/. Fotos de Posições continuam no servidor de fotos.
+SHA256SUMS.txt permite verificar os arquivos desta pasta.
