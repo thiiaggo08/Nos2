@@ -27,3 +27,7 @@ O aceite do piloto Envelope particular foi confirmado no iPhone. As demais artes
 | Depois da meia-noite | A mensagem incompleta (NP04-P02) | Cartas do Pacto, Mistério & Antecipação |
 | Vestígio de perfume | Jardim noturno | Histórias, Pistas sensoriais opcionais |
 | Toque da descoberta | Veludo e seda | Histórias, Pistas sensoriais opcionais |
+
+## Pilotos por baralho
+
+A prancha Três cartas para momentos de conexão foi aprovada. Pilotos C05 (Me Conta Mais), INT-018 (Cartas Íntimas) e QUE-053 (Cartas Quentes, Ousado). A última usa o mesmo tratamento Art Déco da prancha e foi escolhida para revisar o nível que faltava. A rota de laboratório pilotocartas.html permite comparar os três sem sortear cartas nem alterar histórico. Os textos são lidos do catálogo.
