@@ -35,3 +35,7 @@ A prancha Três cartas para momentos de conexão foi aprovada. Pilotos C05 (Me C
 ## Aplicação após o aceite dos três pilotos
 
 O usuário confirmou no iPhone os pilotos C05, INT-018 e QUE-053. A frente ilustrada de cada piloto passa a ser a frente das cartas do seu baralho. Me Conta Mais usa verde-petróleo e dourado, Cartas Íntimas usa ameixa e ouro rosado, Cartas Quentes usa ônix, rubi e moldura Art Déco. Texto, código, duração e nível vêm do fluxo normal de cada rodada. Nenhuma mudança no catálogo ou na lógica das rodadas. A face de Nosso Pacto segue independente.
+
+## Luxo vermelho nos baralhos
+
+A direção escolhida usa bordô, ouro e a composição do Nosso Pacto, com ilustração distinta por jogo. A frente do Nosso Pacto continua no renderizador anterior. Esta mudança atua sobre os oito baralhos do componente compartilhado, em Me Conta Mais, Cartas Íntimas, Cartas Quentes, Verdade ou Desafio, Preliminares, Espero Você, Conversa e Cinco Sentidos. O catálogo e as regras continuam como no checkpoint anterior. A revisão visual é feita por baralho, inclusive com a carta mais longa disponível na rodada.

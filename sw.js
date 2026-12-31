@@ -1,9 +1,14 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-baralhos-ilustrados";
+const VERSION = "nos2-design-premium-02-luxo-vermelho";
 const FILES = [
-  "./media/cartas/piloto-mcm.webp",
-  "./media/cartas/piloto-int.webp",
-  "./media/cartas/piloto-q.webp",
+  "./media/cartas/luxo-mcm.webp",
+  "./media/cartas/luxo-int.webp",
+  "./media/cartas/luxo-q.webp",
+  "./media/cartas/luxo-vd.webp",
+  "./media/cartas/luxo-prel.webp",
+  "./media/cartas/luxo-espero.webp",
+  "./media/cartas/luxo-conversa.webp",
+  "./media/cartas/luxo-cinco.webp",
   "./media/cartas/pacto-perto.webp",
   "./media/cartas/pacto-ritual.webp",
   "./media/cartas/pacto-meianoite.webp",

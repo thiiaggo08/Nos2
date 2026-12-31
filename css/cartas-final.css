@@ -62,16 +62,13 @@
 .n2-card .n2-duration{display:block;max-width:100%;padding:5px 0 0;border-top:1px solid #9b7447;color:#e1bc78;font:600 12px/1.4 system-ui,sans-serif}
 
 
-/* Faces homologadas para Me Conta Mais, Cartas Íntimas e Cartas Quentes. */
+/* Luxo vermelho: paleta comum e uma ilustração própria por baralho. */
 .n2-card.n2-illustrated-card {
   display:block; min-height:0; padding:0; border:0; border-radius:5%; overflow:hidden;
   container-type:inline-size; background:#150a0d var(--deck-art) center / 100% 100% no-repeat;
 }
 .n2-card.n2-illustrated-card::before,.n2-card.n2-illustrated-card::after,.n2-card.n2-illustrated-card .n2-marca { display:none; }
-.n2-illustrated-card[data-baralho="me-conta-mais"] { --deck-art:url("../media/cartas/piloto-mcm.webp"); }
-.n2-illustrated-card[data-baralho="intimas"] { --deck-art:url("../media/cartas/piloto-int.webp"); }
-.n2-illustrated-card[data-baralho="quentes"] { --deck-art:url("../media/cartas/piloto-q.webp"); }
-.n2-illustrated-card .n2-cat { display:block; margin:72cqw 9% 8px; }
+.n2-illustrated-card .n2-cat { display:block; margin:80cqw 9% 8px; }
 .n2-illustrated-card .n2-title { margin:0 9% 8px; font-size:clamp(20px,7cqw,28px); }
 .n2-illustrated-card .n2-text { margin:0 9% 9px; font-size:clamp(17px,5.7cqw,21px); }
 .n2-illustrated-card .n2-duration { margin:0 12% 8px; }
@@ -80,6 +77,14 @@
 .n2-pilot-page button,.n2-pilot-page a { min-height:44px; padding:10px 16px; }
 
 .n2-card.n2-illustrated-card{aspect-ratio:2/3}
-.n2-illustrated-card[data-baralho="quentes"] .n2-cat{margin-top:81cqw}
 
 .n2-illustrated-card .n2-text,.n2-illustrated-card .n2-title { text-shadow: 0 1px 4px #080308; }
+
+.n2-illustrated-card[data-baralho="me-conta-mais"] { --deck-art:url("../media/cartas/luxo-mcm.webp"); }
+.n2-illustrated-card[data-baralho="intimas"] { --deck-art:url("../media/cartas/luxo-int.webp"); }
+.n2-illustrated-card[data-baralho="quentes"] { --deck-art:url("../media/cartas/luxo-q.webp"); }
+.n2-illustrated-card[data-baralho="verdade"] { --deck-art:url("../media/cartas/luxo-vd.webp"); }
+.n2-illustrated-card[data-baralho="preliminares"] { --deck-art:url("../media/cartas/luxo-prel.webp"); }
+.n2-illustrated-card[data-baralho="espero"] { --deck-art:url("../media/cartas/luxo-espero.webp"); }
+.n2-illustrated-card[data-baralho="conversa"] { --deck-art:url("../media/cartas/luxo-conversa.webp"); }
+.n2-illustrated-card[data-baralho="cinco-sentidos"] { --deck-art:url("../media/cartas/luxo-cinco.webp"); }
