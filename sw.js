@@ -1,5 +1,5 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-design-premium-02-luxo-vermelho";
+const VERSION = "nos2-luxo-vermelho-atualizacao-1";
 const FILES = [
   "./media/cartas/luxo-mcm.webp",
   "./media/cartas/luxo-int.webp",
@@ -543,7 +543,8 @@ self.addEventListener("install", event => {
     try {
       for(let i=0;i<FILES.length;i+=24){
         const batch=FILES.slice(i,i+24).map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}));
-        await cache.addAll(batch);
+        try { await cache.addAll(batch); }
+        catch { await cache.addAll(batch); }
       }
       // Only the protected lab advances immediately, after its full cache is ready.
       if(["https://nos2-lab-privado.vercel.app","https://nos2-lab-privado-git-homologacao-premium-02-thiago-8340.vercel.app"].includes(scope.origin)){
@@ -554,10 +555,11 @@ self.addEventListener("install", event => {
   })());
 });
 self.addEventListener("message", event => {
-  if(event.data?.tipo!=="atualizar" || !event.source?.url) return;
+  if(!event.source?.url) return;
   const source=new URL(event.source.url);
   if(source.origin!==scope.origin || !source.pathname.startsWith(scope.pathname)) return;
-  event.waitUntil(self.skipWaiting());
+  if(event.data?.tipo==="versao"){ event.ports?.[0]?.postMessage(VERSION); return; }
+  if(event.data?.tipo==="atualizar")event.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate", event => {
   // Do not touch IndexedDB, localStorage, or the previous release cache.
