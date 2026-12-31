@@ -1,8 +1,25 @@
 /* Nós 2 — candidato PWA isolado, não publicado. Nenhum cache de dados privados. */
-const VERSION = "nos2-v80-r04-pacto-editorial-lab-r4";
+const VERSION = "nos2-design-premium-02-luxo-vermelho";
 const FILES = [
+  "./media/cartas/luxo-mcm.webp",
+  "./media/cartas/luxo-int.webp",
+  "./media/cartas/luxo-q.webp",
+  "./media/cartas/luxo-vd.webp",
+  "./media/cartas/luxo-prel.webp",
+  "./media/cartas/luxo-espero.webp",
+  "./media/cartas/luxo-conversa.webp",
+  "./media/cartas/luxo-cinco.webp",
+  "./media/cartas/pacto-perto.webp",
+  "./media/cartas/pacto-ritual.webp",
+  "./media/cartas/pacto-meianoite.webp",
+  "./media/cartas/pacto-perfume.webp",
+  "./media/cartas/pacto-toque.webp",
+  "./media/cartas/pacto-envelope-particular.webp",
+  "./media/cartas/pacto-moldura-premium.webp",
+  "./media/cartas/pacto-emblema-premium.webp",
   "./js/n2-pacto-editorial.mjs",
   "./css/n2-renovacao.css",
+  "./css/n2-premium-global.css",
   "./css/n2-master-07.css",
   "./css/ativos/tato.webp",
   "./css/ativos/visao.webp",
@@ -523,7 +540,16 @@ self.addEventListener("install", event => {
   // Atomic precache: a missing asset must not replace the working version.
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
-    try { await cache.addAll(FILES.map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}))); }
+    try {
+      for(let i=0;i<FILES.length;i+=24){
+        const batch=FILES.slice(i,i+24).map(path=>new Request(new URL(path,scope),{cache:"reload",credentials:"same-origin"}));
+        await cache.addAll(batch);
+      }
+      // Only the protected lab advances immediately, after its full cache is ready.
+      if(["https://nos2-lab-privado.vercel.app","https://nos2-lab-privado-git-homologacao-premium-02-thiago-8340.vercel.app"].includes(scope.origin)){
+        await self.skipWaiting();
+      }
+    }
     catch(error){ await caches.delete(VERSION); throw error; }
   })());
 });
@@ -556,7 +582,8 @@ self.addEventListener("fetch",event=>{
   const req=event.request,url=new URL(req.url);
   if(req.method!=="GET" || url.origin!==scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const navigation=req.mode==="navigate";
-  if(url.search&&(!navigation||!(url.pathname.endsWith(".html")||url.pathname===scope.pathname))) return;
+  const envelopeAsset=url.search==="?v=pactosix"&&["./css/n2-renovacao.css","./js/n2-pacto-editorial.mjs","./js/cinco-sentidos/gate.mjs"].some(path=>new URL(path,scope).pathname===url.pathname);
+  if(url.search&&!envelopeAsset&&(!navigation||!(url.pathname.endsWith(".html")||url.pathname===scope.pathname))) return;
   url.search="";url.hash="";
   if(!staticURLs.has(url.href))return;
   event.respondWith(caches.open(VERSION).then(c=>c.match(url.href)).then(hit=>serveStatic(req,hit)));

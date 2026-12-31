@@ -185,7 +185,7 @@ body:has(#fantCard,#posCard){background:#101012}
 #lista:has(#posCard) .acoes-fixas button:last-child:nth-child(odd){grid-column:1/-1}
 #bar{background:#d6ba85}
 </style><link rel="stylesheet" href="./css/cartas-premium.css"><link rel="stylesheet" href="./css/n2-dock.css"><link rel="stylesheet" href="css/n2-ui-integrado.css">
-<link rel="stylesheet" href="css/n2-renovacao.css"></head>
+<link rel="stylesheet" href="css/n2-premium-global.css"></head>
 <body>
 <div class="wrap">
 <div class="topbar n2-header"><a class="n2-back" href="index.html" aria-label="Voltar ao início"><span class="n2-back-icon" aria-hidden="true"></span><span>Voltar</span></a><button class="n2-lock" onclick="Nos2.lock.lock()"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;flex:none"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Trancar</button></div>
@@ -684,7 +684,7 @@ const QUENTES_ORIGINAL=[
  [2,"Tire uma peça do seu par usando só a boca."],[2,"Beije o corpo do seu par, dos pés até a cintura."],[2,"Massageie as costas do seu par com óleo por 2 minutos."],[2,"Vende os olhos do seu par e beije três lugares-surpresa."],[2,"Beije a parte interna das coxas do seu par."],[2,"Tire a sua roupa íntima de um jeito provocante e entregue ao seu par."],[2,"Provoque seu par por cima da roupa íntima por 1 minuto."],[2,"Deixe seu par guiar sua mão, mostrando como gosta."],[2,"Fique com as mãos para trás enquanto seu par te beija por 1 minuto."],[2,"Passe gelo pelo corpo do seu par e aqueça com a boca."],[2,"Morda de leve onde o seu par pedir."],[2,"Beije os dedos do seu par, um de cada vez."],[2,"Conte uma fantasia sua enquanto toca seu par."],[2,"Seu par fica parado(a) enquanto você provoca por 1 minuto."],[2,"Escolham uma posição do guia e experimentem por 2 minutos."],
  [3,"Faça oral no seu par por 1 minuto."],[3,"Peça para o seu par fazer oral em você por 1 minuto."],[3,"Vende os olhos do seu par e faça oral."],[3,"Mande seu par beijar todo o seu corpo, dos pés à cabeça."],[3,"Leve seu par quase ao limite e pare."],[3,"Se toque na frente do seu par por 1 minuto."],[3,"Use um brinquedo no seu par por 2 minutos."],[3,"Você escolhe onde e como vai ser a próxima transa."],[3,"Mãos presas, com soltura rápida combinada: seu par decide os próximos 3 minutos."],[3,"Diga em voz alta, em detalhes, o que você vai fazer com seu par."],[3,"Sorteiem uma posição de nível 3 do guia."],[3,"Seu par manda: obedeça à próxima ordem."],[3,"Deixe seu par excitado(a) sem usar as mãos."],[3,"Façam um 69 por 2 minutos."],[3,"Última carta: os dois decidem juntos como o jogo termina."],
 ];
-const QUENTES=Array(45).fill(null); window.N2_CARTAS_FINAL.q.forEach(c=>{ QUENTES[c.index]=[c.level,c.text,c.id,c.title]; });
+const QUENTES=Array(QUENTES_ORIGINAL.length).fill(null); window.N2_CARTAS_FINAL.q.forEach(c=>{ QUENTES[c.index]=[c.level,c.text,c.id,c.title]; });
 const QUENTES_IDS=QUENTES.map((c,i)=>c?i:-1).filter(i=>i>=0);
 
 const ZONAS = [
@@ -1666,7 +1666,7 @@ function vdRender(){
     h+=`<div class="gcard"><div class="k">Vez de ${vdNome(V.vez)}</div><div class="v">Verdade ou desafio?</div></div>
     <div class="two"><button class="btn gold" onclick="vdTirar('v')">Verdade</button><button class="btn primary" onclick="vdTirar('d')">Desafio</button></div>`;
   } else {
-    h+=`<div class="gcard carta-premium" data-baralho="verdade"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${V.carta.tipo==="v"?"Verdade":"Desafio"} · ${vdNome(V.vez)}</div><div class="v">${V.carta.t}</div></div>
+    h+=`${n2CardHTML({deck:"vd",category:V.carta.tipo==="v"?"Verdade":"Desafio",text:V.carta.t,level:V.nivel})}
     <div class="two"><button class="btn gold" onclick="vdFeito()">Feito</button><button class="btn ghost" onclick="vdFeito()">Passo</button></div>
     <p class="muted" style="text-align:center">Passar encerra a rodada sem castigo.</p>`;
   }
@@ -1743,10 +1743,8 @@ function prelRender(){
     <button class="btn primary" onclick="pararTimer();prelProxima()">Próxima carta</button>
     <button class="btn ghost" id="btnPausa" onclick="pausarTimer()">${T&&!T.run?"Continuar":"Pausar"}</button>`;
   } else {
-    h+=`<div class="gcard carta-premium" data-baralho="preliminares" style="min-height:220px;position:relative"><span class="carta-premium-marca" aria-hidden="true">◎</span><div class="k">${esc(quemC)} conduz · ${esc(quemR)} recebe</div><div class="v">${c.t}</div>
-      ${c.d?`<div class="muted" style="margin-top:10px;font-size:14px">${c.d}</div>`:""}${c.v?`<div class="muted" style="margin-top:6px;font-size:12px">Só com a soltura rápida combinada</div>`:""}
-      <div style="position:absolute;right:14px;bottom:12px">${dots(c.nivel)}</div>
-      <button onclick="prelFav()" aria-label="Favoritar" style="position:absolute;left:10px;bottom:6px;background:none;border:0;font-size:22px;color:${fav?"#c43a52":"#5a4e48"}">${fav?"♥":"♡"}</button></div>
+    h+=`${n2CardHTML({deck:"prel",category:`${quemC} conduz · ${quemR} recebe`,title:c.t,text:[c.d,c.v?"Só com a soltura rápida combinada":""].filter(Boolean).join("\n"),level:c.nivel})}
+    <button class="btn ghost" onclick="prelFav()" aria-pressed="${fav}" aria-label="Favoritar">${fav?"♥":"♡"}</button>
     <div class="timer" id="tmr"></div>
     <div class="two"><button class="btn ghost" id="btnPausa" onclick="pausarTimer()">${T&&!T.run?"Continuar":"Pausar"}</button><button class="btn ghost" onclick="prelTrocar()">Trocar carta</button></div>
     <button class="btn primary" onclick="pararTimer();prelTempo()">Terminamos esta</button>
@@ -2225,7 +2223,7 @@ const MCM_EXEMPLO={carta:"Que coisa pequena você queria me contar e acabou deix
 function mcmExemplo(passo){
   const A=Nos2.settings.name("A"), B=Nos2.settings.name("B"), E=MCM_EXEMPLO;
   const fala=(quem,t)=>`<div class="match"><div class="eyebrow">${esc(quem)}</div><div class="t" style="margin-top:6px">“${esc(t)}”</div></div>`;
-  let corpo=`<div class="gcard" style="min-height:180px"><div class="k">Exemplo</div><div class="v">${esc(E.carta)}</div></div>
+  let corpo=`${n2CardHTML({deck:"mcm",category:"Exemplo",text:E.carta})}
    <p class="muted" style="text-align:center">Vez de ${esc(A)}: quem está na vez lê a carta e começa. O par também pode responder.</p>`;
   if(passo>=1) corpo+=fala(A,E.a);
   if(passo>=2) corpo+=fala(B,E.b);
@@ -2257,8 +2255,8 @@ function quentesInit(){
       <button class="btn gold" type="submit">Começar</button>
     </form></section>`;
 }
-const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente/,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
-function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test(QUENTES_ORIGINAL[i][1])); return req.every(r=>liberado(r[1],C)); }
+const QUENTE_REQ=[[/69/,["or2"]],[/oral/i,["or1"]],[/Vende/,["tq2"]],[/brinquedo/,["br1","br3","br4"]],[/quase ao limite/,["rt1","pd3"]],[/Mãos presas/,["pd2","el3","el4","el8"]],[/gelo/i,["tq3"]],[/Se toque na frente|m\*sturb\*|masturbe-se|se masturba/i,["ol3"]],[/obedeça/,["pd1","pd4","pd6","el8"]],[/em detalhes, o que você vai fazer/,["pd5","pv3"]]];
+function quentePode(i,C){ if(!K||K.so===false) return true; const req=QUENTE_REQ.filter(([re])=>re.test(QUENTES[i][1])||re.test((QUENTES_ORIGINAL[i]?.[1]??''))); return req.every(r=>liberado(r[1],C)); }
 function cartasNivel(){ const C=coincidencias(); for(let l=1;l<=K.max;l++){ const ids=QUENTES.map((c,i)=>c&&c[0]===l&&quentePode(i,C)?i:-1).filter(i=>i>=0); if(ids.length&&Nos2.deck.remaining("nd.q"+l,ids)>0) return [l,ids]; } return null; }
 function cartasComecar(deck,max,modo){
   mcmFechar();
@@ -2287,10 +2285,15 @@ function cartasRender(){
   const c=K.c, quem=K.vez===0?eu():ele(), outro=K.vez===0?ele():eu();
   const txt = int ? c.t : c.t.replace(/seu par/g, esc(outro));
   if(!int){
+    const prompt=c.t.replace(/seu par/g,outro);
+    const time=prompt.match(/\n(?:(?:Duração sugerida: )?(\d+) minutos?\.?|(\d+) min sugeridos?\.)/)||
+      (c.id==="QUE-053"?prompt.match(/ por (\d+) minutos?(?=,)/):null);
+    const duration=time?Number(time[1]||time[2]):0;
+    const text=time?prompt.replace(time[0],"").trim():prompt;
     $("jogoArea").innerHTML=`${voltar}<section class="quentes-premium"><h1>Cartas quentes</h1>
       <div class="eyebrow">Carta ${K.i} desta rodada</div>
       <p class="quentes-vez">Vez de ${esc(quem)}</p>
-      ${n2CardHTML({deck:"q",id:c.id,category:nivelTxt(c.l),title:c.titulo,text:c.t.replace(/seu par/g,outro),level:c.l})}
+      ${n2CardHTML({deck:"q",id:c.id,category:nivelTxt(c.l),title:c.titulo,text,level:c.l,duration})}
       <div class="two"><button class="btn gold" onclick="cartasProx()">Feito</button><button class="btn ghost" onclick="cartasProx()">Passo</button></div>
       <p class="muted">Passar não tem castigo. A vez vai para ${esc(outro)}.</p>
       <div class="quentes-controles">${ROT&&K.lim?`<button class="btn ghost" onclick="sairJogo()">Pular para a próxima etapa</button>`:`<button class="btn ghost" onclick="quentesInit()">Trocar de baralho</button><button class="btn ghost" onclick="sairJogo()">Encerrar</button>`}</div>

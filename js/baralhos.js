@@ -674,8 +674,8 @@ window.N2_CARTAS_FINAL={
       "id": "QUE-038",
       "text": "Cada um sugere uma atividade romântica simples; escolham apenas uma que os dois queiram fazer.",
       "title": "Escolha em comum",
-      "category": "3",
-      "level": 3,
+      "category": "2",
+      "level": 2,
       "order": 0,
       "index": 37
     },
@@ -683,8 +683,8 @@ window.N2_CARTAS_FINAL={
       "id": "QUE-040",
       "text": "Inventem juntos o início de uma história romântica, uma frase por vez. Podem parar quando quiserem.",
       "title": "História a dois",
-      "category": "3",
-      "level": 3,
+      "category": "2",
+      "level": 2,
       "order": 0,
       "index": 39
     },
@@ -692,10 +692,226 @@ window.N2_CARTAS_FINAL={
       "id": "QUE-045",
       "text": "Perguntem um ao outro se preferem continuar, conversar ou terminar por hoje. Respeitem qualquer escolha.",
       "title": "Escolha final",
+      "category": "2",
+      "level": 2,
+      "order": 0,
+      "index": 44
+    },
+    {
+      "id": "QUE-046",
+      "text": "Ela se m*sturb* de 4 pra você.\nDuração sugerida: 2 minutos. Qualquer pessoa pode passar ou parar.",
+      "title": "Dois minutos",
       "category": "3",
       "level": 3,
       "order": 0,
-      "index": 44
+      "index": 45
+    },
+    {
+      "id": "QUE-047",
+      "text": "Coloque a mão do seu par sobre os seus genitais e guie os primeiros movimentos. Mostre a pressão e o ritmo com a sua mão. Se os dois quiserem, deixe o par continuar.\n2 min sugeridos.",
+      "title": "Guie minha mão",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 46
+    },
+    {
+      "id": "QUE-048",
+      "text": "Quem está na vez escolhe se quer se tocar enquanto o par observa. Quem observa espera um convite para se aproximar.\n2 min sugeridos.",
+      "title": "Só olhar",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 47
+    },
+    {
+      "id": "QUE-049",
+      "text": "Sussurre um desejo que você gostaria de experimentar a dois. Seu par pode dizer se também tem vontade, se prefere conversar depois ou se quer só ouvir.\n1 min sugerido.",
+      "title": "Diga no meu ouvido",
+      "category": "2",
+      "level": 2,
+      "order": 0,
+      "index": 48
+    },
+    {
+      "id": "QUE-050",
+      "text": "Apoie a mão na cintura do seu par e dê um beijo lento na lateral do pescoço. Faça uma pausa antes do próximo beijo. Se os dois quiserem continuar, troquem de vez.\n2 min sugeridos.",
+      "title": "Mais perto",
+      "category": "2",
+      "level": 2,
+      "order": 0,
+      "index": 49
+    },
+    {
+      "id": "QUE-051",
+      "text": "Pouse as duas mãos na cintura do seu par, por cima da roupa. Deslize devagar até a parte baixa das costas e volte à cintura. Repita mais uma vez e troquem de vez se os dois quiserem.\n2 min sugeridos.",
+      "title": "No meu ritmo",
+      "category": "2",
+      "level": 2,
+      "order": 0,
+      "index": 50
+    },
+    {
+      "id": "QUE-052",
+      "text": "Se os dois quiserem, quem está na vez afasta a gola da própria roupa para liberar um ombro. O par toca o topo desse ombro com a ponta dos dedos e desliza até a base do pescoço. Façam uma pausa e troquem de vez se quiserem.\n1 min sugerido.",
+      "title": "Uma camada a menos",
+      "category": "2",
+      "level": 2,
+      "order": 0,
+      "index": 51
+    },
+    {
+      "id": "QUE-053",
+      "text": "Chupe os seios do seu par por 2 minutos, se os dois quiserem. Comece devagar e ajuste a pressão conforme seu par pedir.",
+      "title": "Devagar nos seios",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 52
+    },
+    {
+      "id": "QUE-054",
+      "text": "Deslize a mão pela parte interna da coxa do seu par até a virilha. Toque os genitais por cima da roupa com movimentos lentos. Ajuste a pressão conforme seu par pedir.\n2 min sugeridos.",
+      "title": "Por cima da roupa",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 53
+    },
+    {
+      "id": "QUE-055",
+      "text": "Beije a parte interna da coxa do seu par, começando perto do joelho e subindo até a virilha. Termine com um beijo por cima da roupa e faça uma pausa ali.\n2 min sugeridos.",
+      "title": "Beijos que descem",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 54
+    },
+    {
+      "id": "QUE-056",
+      "text": "Acaricie um mamilo com a ponta dos dedos enquanto beija o outro. Troque de lado na metade do tempo e diminua a pressão se seu par pedir.\n2 min sugeridos.",
+      "title": "Do lado do outro mamilo",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 55
+    },
+    {
+      "id": "QUE-057",
+      "text": "Se seu par tem clitóris e quer esse toque, faça círculos lentos ao redor dele com um dedo lubrificado. Peça que indique se prefere manter o ritmo ou ir mais devagar.\n2 min sugeridos.",
+      "title": "Círculos ao redor",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 56
+    },
+    {
+      "id": "QUE-058",
+      "text": "Se seu par tem pênis e quer esse toque, use a mão lubrificada para acariciar da base em direção à glande. Mantenha o aperto leve e ajuste conforme ele pedir.\n2 min sugeridos.",
+      "title": "Da base à ponta",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 57
+    },
+    {
+      "id": "QUE-059",
+      "text": "Se seu par tem clitóris e quer sexo oral, comece com movimentos lentos da língua ao redor dele. Quando seu par indicar um movimento que gostou, repita-o.\n2 min sugeridos.",
+      "title": "Língua devagar",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 58
+    },
+    {
+      "id": "QUE-060",
+      "text": "Se seu par tem pênis e quer sexo oral, comece com beijos na glande e passe a língua devagar ao redor dela. Faça uma pausa para seu par indicar se quer continuar.\n2 min sugeridos.",
+      "title": "Beijos na glande",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 59
+    },
+    {
+      "id": "QUE-061",
+      "text": "Sentem-se de frente um para o outro. Masturbe-se enquanto seu par faz o mesmo. Comecem no próprio ritmo e, se quiserem, acompanhem o ritmo um do outro.\n2 min sugeridos.",
+      "title": "De frente, ao mesmo tempo",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 60
+    },
+    {
+      "id": "QUE-062",
+      "text": "Deitem-se de lado, com uma pessoa atrás da outra. Quem está atrás alcança os genitais do par pela frente e começa a tocar com movimentos curtos e lentos. Troquem de posição se quiserem.\n2 min sugeridos.",
+      "title": "De lado, com a mão",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 61
+    },
+    {
+      "id": "QUE-063",
+      "text": "Beije a boca do seu par enquanto acaricia os genitais dele com a mão. Comece com uma carícia leve e pare por um instante quando o beijo terminar. Retomem juntos se quiserem.\n2 min sugeridos.",
+      "title": "Beijo e carícia",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 62
+    },
+    {
+      "id": "QUE-064",
+      "text": "Com o convite do seu par, deslize a mão por dentro da roupa íntima e toque a região genital. Comece por fora, sem penetração, e deixe seu par indicar a pressão.\n1 min sugerido.",
+      "title": "Por baixo da roupa",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 63
+    },
+    {
+      "id": "QUE-065",
+      "text": "Acaricie os genitais do seu par por 30 segundos. Pare mantendo a mão na parte interna da coxa. Se seu par pedir para voltar, retome no mesmo ritmo.\n2 min sugeridos.",
+      "title": "Pausa e volta",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 64
+    },
+    {
+      "id": "QUE-066",
+      "text": "Enquanto seu par se masturba, beije um dos mamilos dele e acaricie o outro com a mão. Siga o ritmo que ele pedir e pare junto quando quiser encerrar.\n2 min sugeridos.",
+      "title": "Mão e mamilo",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 65
+    },
+    {
+      "id": "QUE-067",
+      "text": "De frente para um espelho, quem está na vez se masturba enquanto o par observa pelo reflexo. Quem observa pode dizer em voz baixa o que gosta de ver, se a outra pessoa quiser ouvir.\n2 min sugeridos.",
+      "title": "Espelho",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 66
+    },
+    {
+      "id": "QUE-068",
+      "text": "Acaricie os genitais do seu par com a mão por um minuto. Depois, retire a mão e troquem de vez. Quem recebe na segunda rodada indica a velocidade logo no começo.\n2 min sugeridos.",
+      "title": "Troca de vez",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 67
+    },
+    {
+      "id": "QUE-069",
+      "text": "Toque os genitais do seu par com a mão. Comece devagar e mude o ritmo apenas quando ouvir o pedido do seu par: mais lento, mais rápido ou pausa.\n2 min sugeridos.",
+      "title": "Ritmo combinado",
+      "category": "3",
+      "level": 3,
+      "order": 0,
+      "index": 68
     }
   ]
 };
